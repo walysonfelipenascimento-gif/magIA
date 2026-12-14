@@ -333,3 +333,111 @@ body{background:radial-gradient(ellipse at 50% -15%,#32118a 0,transparent 48%),#
 @media(max-width:850px){.ia-intro-redesign{grid-template-columns:1fr;padding-top:35px}.ia-mentor-column{max-width:520px;width:100%;margin:0 auto}.ia-question-redesign{grid-template-columns:1fr}.ia-question-mentor{position:relative;top:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}.ia-question-mentor .mentor-stage{grid-row:span 2;min-height:220px}.ia-question-topic{align-self:end}.ia-mentor-caption{align-self:start}.ia-question-main{max-width:none}}
 @media(max-width:620px){.quiz-dialog.is-fullscreen{width:calc(100% - 10px);height:96vh;max-height:96vh;border-radius:18px}.ia-redesigned .ia-topline{padding:14px 15px}.ia-top-status{font-size:7px}.ia-intro-copy h1{font-size:clamp(32px,9vw,44px);letter-spacing:-1.8px}.ia-intro-redesign{padding:25px 17px 35px;gap:25px}.mentor-stage{min-height:235px;padding:18px 14px}.mentor-head{width:128px;height:128px}.mentor-head svg{width:104px;height:104px}.ia-question-redesign{padding:20px 14px 35px;gap:18px}.ia-question-mentor{grid-template-columns:1fr}.ia-question-mentor .mentor-stage{min-height:195px;grid-row:auto}.ia-question-topic{width:100%}.ia-answer-list,.answer-list{grid-template-columns:1fr}.ia-question-card{padding:20px 15px}.ia-question-card h1{font-size:23px}.ia-redesigned .ia-progress-head{padding:0 15px;font-size:7px}.ia-redesigned .ia-progress-track{max-width:calc(100% - 30px)}.ia-report-head{align-items:flex-start}.ia-report-stamp{display:none}.ia-redesigned .ia-intro-bottom{font-size:7px;flex-wrap:wrap}.quiz-experience{padding:20px 14px;border-radius:16px}.quiz-experience-grid{grid-template-columns:1fr}.quiz-side-orb{display:none}.quiz-main-panel .mentor-stage{width:100%;grid-template-columns:90px 1fr;min-height:150px;padding:12px}.quiz-main-panel .mentor-head{width:82px;height:82px}.quiz-main-panel .mentor-head svg{width:68px;height:68px}.quiz-main-panel .mentor-orbit{width:145px;height:60px}.quiz-question-label{font-size:7px}.quiz-question-actions{align-items:flex-start;flex-direction:column}.quiz-question-actions .primary-button{width:100%;justify-content:space-between}.quiz-result-score>strong{font-size:52px}}
 @media(prefers-reduced-motion:reduce){.mentor-stage,.mentor-head,.mentor-eye,.mentor-spark,.mentor-signal i,.ia-floating-fact,.answer-option,.ia-answer{animation:none!important;transition:none!important}}
+
+
+
+/* =========================================================
+   magIA 2.0 · ETAPA 2 — Núcleo holográfico da investigação IA
+   Componentes exclusivos do quiz de Inteligência Artificial.
+   ========================================================= */
+.ia-cosmos{--cosmos-cyan:#79f5ff;--cosmos-blue:#718dff;--cosmos-violet:#a77bff;position:relative;isolation:isolate;overflow:hidden;min-height:100%;background:radial-gradient(ellipse at 73% 42%,#25235a 0%,#151738 35%,#090d22 76%,#070a19 100%);color:#f5f5ff}
+.ia-cosmos:before,.ia-cosmos:after{content:"";position:absolute;pointer-events:none;z-index:-1;border-radius:50%;filter:blur(2px)}
+.ia-cosmos:before{width:520px;height:520px;right:-170px;top:-240px;background:radial-gradient(circle,#8c5cff28,transparent 68%)}
+.ia-cosmos:after{width:440px;height:440px;left:-220px;bottom:-240px;background:radial-gradient(circle,#36d9ff1c,transparent 70%)}
+.ia-cosmos .ia-topline{position:relative;z-index:3;border-bottom:1px solid #b7caff16;background:#080d20a8;backdrop-filter:blur(18px)}
+.ia-cosmos .ia-brand small{display:block;color:#8794bd;font-size:8px;letter-spacing:1.8px;margin-top:4px}
+.ia-cosmos .ia-top-status{color:#9da9ce;letter-spacing:1.4px}
+.ia-cosmos .ia-top-status i,.ia-cosmos .ia-live-label i,.ia-companion-heading i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#6ef6d7;box-shadow:0 0 12px #6ef6d7;vertical-align:middle;margin-right:8px}
+.ia-cosmos-hero{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,1.05fr);align-items:center;gap:20px;max-width:1320px;min-height:610px;margin:auto;padding:45px clamp(25px,5vw,78px) 35px}
+.ia-cosmos-copy{position:relative;z-index:2;max-width:600px}
+.ia-cosmos .ia-eyebrow{color:#a6a9ff;font-size:9px;letter-spacing:2.4px;font-weight:800;margin-bottom:25px}
+.ia-cosmos .ia-live-label{display:inline-flex;align-items:center;padding:9px 13px;border:1px solid #71eaff42;border-radius:30px;background:#54dff010;color:#a9f8ff;font-size:8px;letter-spacing:1.5px;margin-bottom:25px}
+.ia-cosmos .ia-intro-overline{display:block;color:#8194c8;font-size:9px;letter-spacing:3px;margin:0 0 15px}
+.ia-cosmos-copy h1{font:700 clamp(39px,5.1vw,68px)/1.02 var(--display);letter-spacing:-2.8px;margin:0 0 22px;max-width:650px}
+.ia-cosmos-copy h1 em{font-style:normal;background:linear-gradient(100deg,#80f7ff 0%,#8e9dff 48%,#d39aff 100%);color:transparent;background-clip:text;-webkit-background-clip:text}
+.ia-cosmos .ia-narrator{max-width:560px;color:#b8c2e1;font-size:14px;line-height:1.85}
+.ia-cosmos .ia-intro-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:30px}
+.ia-cosmos .ia-primary{border:1px solid #a6a0ff77;border-radius:13px;padding:16px 21px;background:linear-gradient(105deg,#6755e9,#397cda 58%,#36bdc9);box-shadow:0 8px 32px #5368ff45,inset 0 1px #ffffff55;color:#fff;font-size:10px;font-weight:800;letter-spacing:1.2px;cursor:pointer;transition:transform .25s,box-shadow .25s,filter .25s}
+.ia-cosmos .ia-primary:hover:not(:disabled){transform:translateY(-3px);filter:brightness(1.12);box-shadow:0 13px 38px #5368ff75}
+.ia-cosmos .ia-primary:disabled{opacity:.38;cursor:not-allowed;filter:saturate(.5)}
+.ia-cosmos .ia-privacy-note{font-size:10px;color:#7f8bad}
+.ia-cosmos .ia-intro-bottom{display:flex;gap:24px;flex-wrap:wrap;margin-top:55px;padding-top:17px;border-top:1px solid #b8caff20;color:#8190b7;font-size:8px;letter-spacing:1.5px}
+.ia-cosmos-visual{position:relative;min-height:490px;display:grid;place-items:center;isolation:isolate}
+.ia-hologram{position:relative;width:min(100%,560px);height:440px;display:grid;place-items:center;isolation:isolate;overflow:hidden}
+.ia-holo-grid{position:absolute;inset:8% 0 0;background:linear-gradient(transparent 96%,#62dfff16 97%),linear-gradient(90deg,transparent 96%,#62dfff16 97%);background-size:28px 28px;mask-image:radial-gradient(ellipse,#000 12%,transparent 72%);transform:perspective(420px) rotateX(62deg) translateY(20%);transform-origin:center bottom;opacity:.7}
+.ia-holo-core{position:relative;z-index:2;width:78%;max-width:430px;filter:drop-shadow(0 0 16px #5ceeff75);animation:ia-brain-hover 5s ease-in-out infinite}
+.ia-holo-core svg{display:block;width:100%;overflow:visible}
+.ia-brain-pulse{position:absolute;inset:14%;border-radius:50%;background:#69eaff18;filter:blur(32px);animation:ia-brain-aura 3.8s ease-in-out infinite}
+.ia-holo-orbit{position:absolute;z-index:1;width:78%;height:31%;border:1px solid #73efff55;border-radius:50%;box-shadow:0 0 18px #54dfff20,inset 0 0 18px #54dfff16}
+.ia-holo-orbit-a{transform:rotate(-13deg);animation:ia-orbit-spin 17s linear infinite}
+.ia-holo-orbit-b{width:88%;height:43%;border-color:#b18bff55;transform:rotate(28deg);animation:ia-orbit-spin 23s linear infinite reverse}
+.ia-holo-hands{position:absolute;z-index:2;bottom:13%;left:19%;right:19%;height:20%;pointer-events:none;filter:drop-shadow(0 0 12px #66eaff55)}
+.ia-holo-hands span{position:absolute;bottom:0;width:42%;height:75%;border:2px solid #78eaff88;border-bottom:0;border-radius:75% 75% 12% 12%;background:linear-gradient(0deg,#4a65b322,transparent);transform:skewY(-13deg) rotate(-7deg)}
+.ia-holo-hands span:first-child{left:0}.ia-holo-hands span:last-child{right:0;transform:skewY(13deg) rotate(7deg)}
+.ia-holo-caption{position:absolute;z-index:4;bottom:7%;display:flex;align-items:center;gap:9px;color:#9cefff;font-size:8px;letter-spacing:2px;text-shadow:0 0 12px #4feaff}
+.ia-holo-caption i{width:6px;height:6px;border-radius:50%;background:#7dfff0;box-shadow:0 0 10px #7dfff0}
+.ia-holo-node{position:absolute;z-index:4;padding:9px 12px;border:1px solid #87eaff55;border-radius:9px;background:#101b3bbd;backdrop-filter:blur(10px);color:#a8c8ee;font-size:7px;letter-spacing:1.2px;box-shadow:0 8px 25px #0004;animation:ia-node-float 4s ease-in-out infinite}
+.ia-holo-node b{color:#7dfff0;margin-left:8px}.ia-holo-node.node-one{top:17%;left:1%}.ia-holo-node.node-two{right:0;bottom:25%;animation-delay:-2s}
+.ia-cosmos-chip{position:absolute;z-index:5;display:flex;align-items:center;gap:11px;padding:12px 15px;border:1px solid #9aaeff35;border-radius:13px;background:linear-gradient(130deg,#202c50d9,#171a3bd9);box-shadow:0 14px 36px #0005;backdrop-filter:blur(14px);animation:ia-node-float 5s ease-in-out infinite}
+.ia-cosmos-chip i{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#6e74ff2b;color:#9ffaff;font-size:18px}
+.ia-cosmos-chip b,.ia-cosmos-chip small{display:block}.ia-cosmos-chip b{font-size:8px;letter-spacing:1px;color:#dceaff}.ia-cosmos-chip small{font-size:9px;color:#8496bf;margin-top:4px}
+.ia-cosmos-chip.chip-a{top:10%;right:3%}.ia-cosmos-chip.chip-b{bottom:12%;left:0;animation-delay:-2.5s}
+.ia-cosmos-footer{position:relative;z-index:2;display:flex;justify-content:space-between;gap:15px;padding:15px clamp(20px,5vw,75px);border-top:1px solid #aabfff19;color:#64769f;font-size:8px;letter-spacing:1.5px}
+.ia-progress-head{position:relative;z-index:2;display:flex;justify-content:space-between;gap:15px;max-width:1250px;margin:22px auto 10px;padding:0 30px;color:#91a2cc;font-size:8px;letter-spacing:1.6px}
+.ia-cosmos .ia-progress-track{position:relative;z-index:2;max-width:calc(1250px - 60px);height:4px;margin:0 auto;background:#ffffff12;border-radius:10px;overflow:hidden}
+.ia-cosmos .ia-progress-track span{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#45e7ee,#7b8dff,#c28aff);box-shadow:0 0 14px #71cfff;transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.ia-question-cosmos-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(280px,.78fr) minmax(0,1.35fr);gap:clamp(20px,4vw,55px);max-width:1250px;margin:0 auto;padding:28px 30px 55px;align-items:start}
+.ia-question-companion{position:sticky;top:18px;min-width:0;padding:17px;border:1px solid #7ce9ff26;border-radius:20px;background:linear-gradient(150deg,#19244bd9,#11152fd9);box-shadow:0 22px 60px #0004,inset 0 1px #ffffff12;overflow:hidden}
+.ia-companion-heading{display:flex;align-items:center;gap:7px;color:#8fa4d1;font-size:7px;letter-spacing:1.3px}
+.ia-companion-heading span{margin-right:auto;color:#b4a4ff;font-weight:800}
+.ia-companion-heading i{width:5px;height:5px;margin:0}
+.ia-question-companion .ia-hologram{height:270px;width:100%;margin:5px auto 0}
+.ia-question-companion .ia-holo-core{width:76%}
+.ia-question-companion .ia-holo-hands{bottom:12%;left:16%;right:16%}
+.ia-question-companion .ia-holo-node{font-size:6px;padding:7px}
+.ia-question-companion .ia-holo-caption{font-size:6px;bottom:5%}
+.ia-companion-message{padding:12px 13px;border:1px solid #8d9dff35;border-radius:12px 12px 12px 3px;background:#6876ff13;color:#d1dbf8;font-size:11px;line-height:1.6}
+.ia-question-companion .mentor-stage{margin-top:12px;min-height:120px;padding:10px 12px;grid-template-columns:76px 1fr;gap:10px;border-color:#81eaff22;background:#111b37a8}
+.ia-question-companion .mentor-head{width:68px;height:68px}.ia-question-companion .mentor-head svg{width:56px;height:56px}
+.ia-question-companion .mentor-copy{font-size:9px}.ia-question-companion .mentor-signal{font-size:6px}
+.ia-companion-meta{display:flex;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid #a8c8ff18;color:#8194be;font-size:7px;letter-spacing:1.2px}
+.ia-companion-meta b{color:#8ef4ff}
+.ia-question-main{min-width:0;animation:ia-panel-enter .55s both}
+.ia-question-main .ia-narrator-tag{color:#a7a4ff;font-size:8px;letter-spacing:1.8px;margin:0 0 10px}
+.ia-question-main .ia-short{margin:0 0 22px;font-size:12px}
+.ia-cosmos .ia-question-card{padding:clamp(20px,3vw,34px);border:1px solid #8ba8ff35;border-radius:21px;background:linear-gradient(145deg,#1c2344ed,#12182feF);box-shadow:0 25px 65px #0005,inset 0 1px #ffffff13}
+.ia-cosmos .ia-question-index{color:#8defff;font-size:8px;letter-spacing:1.7px;margin-bottom:16px}
+.ia-cosmos .ia-question-card h1{font:700 clamp(22px,2.6vw,32px)/1.22 var(--display);letter-spacing:-.7px;color:#f4f5ff;margin:0 0 25px}
+.ia-cosmos .ia-answer-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ia-cosmos .ia-answer{position:relative;display:flex;align-items:center;gap:12px;min-height:83px;padding:14px;text-align:left;border:1px solid #8a9de83d;border-radius:15px;background:linear-gradient(130deg,#27345b99,#22234a88);color:#e7edff;font-size:11px;line-height:1.55;cursor:pointer;overflow:hidden;transition:transform .25s,border-color .25s,background .25s,box-shadow .25s;animation:ia-answer-arrive .48s both}
+.ia-cosmos .ia-answer:nth-child(2){animation-delay:.07s}.ia-cosmos .ia-answer:nth-child(3){animation-delay:.14s}.ia-cosmos .ia-answer:nth-child(4){animation-delay:.21s}
+.ia-cosmos .ia-answer:before{content:"";position:absolute;inset:0;opacity:0;background:linear-gradient(110deg,transparent,#8b8aff20,transparent);transform:translateX(-100%);transition:opacity .2s}
+.ia-cosmos .ia-answer:hover:not(:disabled){transform:translateY(-4px);border-color:#7ceeffa8;box-shadow:0 12px 30px #536cff30}
+.ia-cosmos .ia-answer:hover:not(:disabled):before{opacity:1;animation:ia-answer-sheen .8s}
+.ia-cosmos .ia-answer:disabled{cursor:default;opacity:.62}.ia-cosmos .ia-answer.is-selected{opacity:1;border-color:#83f3ff;background:linear-gradient(120deg,#6154c77a,#237e9a6b);box-shadow:0 0 0 1px #83f3ff35,0 0 28px #5e9cff40}
+.ia-cosmos .ia-answer-letter{position:relative;z-index:1;flex:0 0 31px;width:31px;height:31px;display:grid;place-items:center;border:1px solid #9aa5ff65;border-radius:10px;background:#7e81ff1c;color:#aefaff;font:700 10px var(--display)}
+.ia-cosmos .ia-answer>span:nth-child(2){position:relative;z-index:1;flex:1}
+.ia-cosmos .ia-answer-mark{position:relative;z-index:1;color:#86f5ff;font-size:16px}
+.ia-cosmos .ia-feedback{margin-top:18px;padding:17px;border-radius:14px;animation:ia-panel-enter .4s both}
+.ia-cosmos .ia-feedback.feedback-good{border:1px solid #5de6c766;background:#32cfae12}
+.ia-cosmos .ia-feedback.feedback-learn{border:1px solid #a88cff66;background:#8867ff13}
+.ia-cosmos .ia-feedback-title{font-size:9px;letter-spacing:1px;color:#9cf5e4}
+.ia-cosmos .ia-feedback p{font-size:11px;line-height:1.75;color:#d0d8ed}
+.ia-cosmos .ia-fact{padding-top:12px;border-top:1px solid #ffffff1b;color:#aabce0;font-size:10px;line-height:1.65}
+.ia-cosmos .ia-fact b{color:#8ceeff;letter-spacing:1px}
+.ia-cosmos .ia-question-footer{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:22px;padding-top:18px;border-top:1px solid #ffffff18}
+.ia-cosmos .ia-question-footer>span{color:#8192ba;font-size:7px;letter-spacing:1.1px}
+.ia-cosmos .ia-hologram.ia-hologram-celebrating .ia-holo-core{animation:ia-brain-celebrate .8s ease-in-out 2}
+.ia-cosmos .ia-hologram.ia-hologram-thinking .ia-holo-core{filter:drop-shadow(0 0 22px #b18bffb0)}
+.ia-cosmos .ia-hologram.ia-hologram-listening .ia-brain-pulse{animation-duration:2.1s}
+@keyframes ia-brain-hover{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+@keyframes ia-brain-aura{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:.9;transform:scale(1.18)}}
+@keyframes ia-orbit-spin{from{rotate:0deg}to{rotate:360deg}}
+@keyframes ia-node-float{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes ia-panel-enter{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ia-answer-arrive{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes ia-answer-sheen{to{transform:translateX(100%)}}
+@keyframes ia-brain-celebrate{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(-15px) scale(1.06)}70%{transform:translateY(2px) scale(.98)}}
+@media(max-width:900px){.ia-cosmos-hero{grid-template-columns:1fr;gap:0;padding-top:38px}.ia-cosmos-copy{max-width:760px}.ia-cosmos-visual{min-height:430px}.ia-question-cosmos-grid{grid-template-columns:1fr}.ia-question-companion{position:relative;top:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.ia-companion-heading,.ia-companion-meta{grid-column:1/-1}.ia-question-companion .ia-hologram{grid-row:span 2;height:245px}.ia-question-companion .mentor-stage{align-self:end}.ia-companion-message{align-self:start}}
+@media(max-width:620px){.ia-cosmos .ia-topline{padding:13px 14px}.ia-cosmos .ia-brand small{font-size:6px;letter-spacing:1px}.ia-cosmos .ia-top-status{font-size:6px}.ia-cosmos-hero{min-height:0;padding:32px 19px 15px}.ia-cosmos-copy h1{font-size:clamp(36px,10vw,49px);letter-spacing:-1.8px}.ia-cosmos .ia-narrator{font-size:12px}.ia-cosmos .ia-intro-bottom{margin-top:30px;font-size:7px}.ia-cosmos-visual{min-height:330px;margin:0 -10px}.ia-cosmos-visual>.ia-hologram{height:330px}.ia-cosmos-chip{padding:9px 10px;gap:7px}.ia-cosmos-chip i{width:27px;height:27px}.ia-cosmos-chip b{font-size:6px}.ia-cosmos-chip small{font-size:7px}.ia-cosmos-chip.chip-a{right:0;top:3%}.ia-cosmos-chip.chip-b{left:0;bottom:5%}.ia-holo-node{font-size:5px;padding:6px 7px}.ia-holo-caption{font-size:6px;letter-spacing:1px}.ia-cosmos-footer{font-size:6px;padding:13px 16px}.ia-cosmos .ia-progress-head{padding:0 15px;font-size:6px}.ia-cosmos .ia-progress-track{max-width:calc(100% - 30px)}.ia-question-cosmos-grid{padding:18px 13px 35px;gap:15px}.ia-question-companion{grid-template-columns:1fr;padding:12px}.ia-companion-heading,.ia-companion-meta{grid-column:auto}.ia-question-companion .ia-hologram{grid-row:auto;height:220px}.ia-question-companion .mentor-stage{min-height:100px}.ia-question-main .ia-short{font-size:11px}.ia-cosmos .ia-question-card{padding:19px 15px}.ia-cosmos .ia-question-card h1{font-size:23px}.ia-cosmos .ia-answer-list{grid-template-columns:1fr;gap:9px}.ia-cosmos .ia-answer{min-height:67px;padding:11px;font-size:10px}.ia-cosmos .ia-question-footer{align-items:stretch;flex-direction:column}.ia-cosmos .ia-question-footer .ia-primary{width:100%}}
+@media(prefers-reduced-motion:reduce){.ia-cosmos *, .ia-cosmos *:before,.ia-cosmos *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
