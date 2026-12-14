@@ -1,0 +1,134 @@
+# magIA 2.0 — Plano de execução em quatro etapas
+
+Documento de continuidade do projeto. Este arquivo é a referência operacional entre conversas; atualizar o status aqui ao concluir cada etapa.
+
+## Objetivo
+
+Evoluir a interface real da magIA preservando sua plataforma educativa, os conteúdos válidos e as funcionalidades existentes. A referência do cérebro holográfico enviado pelo usuário é específica do quiz de Inteligência Artificial. As referências futuristas adicionais orientam a qualidade visual geral (fundos, iluminação, cartões, animações e relatórios), não substituem o projeto nem autorizam criar um aplicativo diferente.
+
+## Regras que não podem ser alteradas
+
+1. Não substituir o projeto por uma landing page ou protótipo visual.
+2. O cérebro holográfico e a personagem/companheira de IA pertencem somente à investigação de Inteligência Artificial.
+3. Bullying e Identidade recebem o mesmo nível de acabamento visual, mas não recebem a personagem de IA.
+4. Preservar o Magnetor e integrar sua presença sem removê-lo ou torná-lo um enfeite desconectado.
+5. Perguntas, feedback, pontuação, explicações, pesquisas e fontes devem continuar funcionais e coerentes.
+6. Não usar imagens estáticas como substituto de animações funcionais.
+7. Alterar os componentes e estilos de origem; não empilhar remendos, duplicar renderizadores ou depender de MutationObserver para inserir partes da interface.
+8. Não declarar concluído por causa de commit ou merge: a versão precisa estar publicada e conferida no site real, em desktop e celular.
+9. Atualizar o Service Worker/cache junto com os arquivos de produção.
+10. Manter mudanças em quatro etapas, com status e evidências atualizados neste documento.
+
+## Inventário técnico auditado na main (14/12/2026)
+
+Repositório: `walysonfelipenascimento-gif/magIA`  
+Branch de produção: `main`  
+Arquivos de aplicação identificados: `index.html`, `app.js`, `styles.css`, `sw.js`, `manifest.webmanifest`, `assets/icon.svg`, `README.md`.
+
+### Estrutura atual
+
+- Aplicação estática em HTML/CSS/JavaScript, sem framework de interface aparente.
+- `index.html` concentra a página inicial, navegação, áreas Explorar/Sobre/Fontes e os diálogos de quiz e perfil.
+- `app.js` contém os dados dos quizzes, o fluxo de perfil, renderização e eventos.
+- `styles.css` contém a identidade global e os estilos dos quizzes.
+- `sw.js` faz cache do shell da aplicação; cache observado na auditoria: `magia-shell-v6`.
+- `manifest.webmanifest` configura a experiência instalável/PWA.
+
+### Fluxo de quiz encontrado
+
+- `openQuiz(id)` seleciona o quiz e abre o diálogo.
+- A investigação de IA usa fluxo próprio: `renderIAIntro()`, `renderIAQuestion()` e `renderIAResult()`.
+- O conjunto específico `iaQuestions` possui oito etapas, com contexto, pergunta, alternativas, resposta correta, explicação e curiosidade.
+- O relatório da IA calcula pontuação e apresenta explicações e links de fontes definidos em `iaSources`.
+- Bullying e Identidade usam o fluxo genérico `renderQuestion()` e `renderResult()`.
+- Foi encontrada uma segunda definição de perguntas de IA dentro de `quizSets.ia` (três perguntas), enquanto a rota especial da IA usa `iaQuestions`. Isso é duplicação de fonte de verdade e deve ser resolvido com cuidado na etapa de arquitetura/refatoração, sem perder conteúdo.
+- O fluxo genérico atual também chama `mentorMarkup()`; isso conflita com a decisão do projeto de reservar a personagem de IA ao quiz de Inteligência Artificial. Corrigir na etapa de refatoração dos quizzes não-IA.
+- A marcação da personagem é atualmente SVG inline com animações CSS; ainda não equivale ao cérebro holográfico central da referência do usuário. O cérebro da tela de apresentação e sua composição visual precisam ser construídos como parte real da interface da investigação de IA.
+
+### Pontos de atenção encontrados
+
+1. A interface da IA já possui um caminho de renderização separado, o que permite construir a experiência holográfica sem contaminar os outros quizzes.
+2. Há lógica e dados redundantes para o quiz de IA; estabelecer uma única fonte de dados antes de reformular as perguntas.
+3. A personagem aparece também no fluxo genérico; separar os componentes por tipo de quiz.
+4. `styles.css` cresceu por acréscimos sucessivos: auditoria encontrou múltiplos blocos media repetidos e seletores de redesign repetidos. Consolidar regras ao modificar a arquitetura, evitando mais sobrescritas no final do arquivo.
+5. A aplicação depende do cache PWA; qualquer release deve mudar a versão do cache e validar atualização em navegador já utilizado.
+6. O repositório não apresentou suíte de testes automatizados no inventário. Planejar validação de sintaxe, fluxos funcionais e inspeção visual real.
+
+### Situação de publicação observada na auditoria
+
+O Render informou como LIVE o deploy `dep-dcg2l9bncjis73elho4g`, associado ao commit `09a90b340689240bb8824e058d0c4a40bb014e19`. Isso confirma a publicação da versão técnica anterior, não a conclusão do redesign magIA 2.0.
+
+## Execução em quatro etapas
+
+### ETAPA 1 — Auditoria, arquitetura e base visual (EM ANDAMENTO / auditoria concluída)
+
+Objetivo: conhecer o projeto real, localizar as fontes de verdade, mapear dependências e preparar uma base que não cause regressões.
+
+Entregáveis:
+- inventário de arquivos, fluxos e funções;
+- mapa das telas e estados;
+- identificação de duplicações e estilos conflitantes;
+- definição de componentes compartilhados e componentes exclusivos do quiz de IA;
+- plano de testes e critérios de aceite;
+- registro neste documento para continuidade entre conversas.
+
+Não redesenhar a produção às cegas. Antes de concluir a etapa, fechar a arquitetura de dados/renderização e preparar a primeira implementação em branch de trabalho.
+
+### ETAPA 2 — Experiência completa do quiz de Inteligência Artificial
+
+Objetivo: implementar a referência principal enviada pelo usuário.
+
+Entregáveis:
+- tela de apresentação com cérebro holográfico central, mãos digitais/elementos de interação, painéis flutuantes, luz volumétrica e fundo azul-marinho/violeta;
+- personagem de IA integrada ao quiz, com estados coerentes (curiosa, ouvindo, processando, reagindo, explicando e celebrando);
+- transições de entrada entre contexto, pergunta, resposta, feedback e próxima etapa;
+- alternativas em cartões/balões translúcidos, com estados de foco, seleção, confirmação e feedback;
+- oito etapas ou novo conjunto de perguntas aprovado, com uma única fonte de dados;
+- relatório final com pontuação calculada, aproveitamento, gráficos por tema, revisão de respostas, explicações, curiosidades e fontes verificáveis;
+- responsividade e acessibilidade, incluindo respeito a prefers-reduced-motion.
+
+Critério de aceite: a experiência deve funcionar de ponta a ponta; cérebro e personagem precisam estar integrados ao fluxo real, não apenas decorativos.
+
+### ETAPA 3 — Sistema visual geral, outros quizzes e áreas de descoberta
+
+Objetivo: levar a mesma qualidade visual às demais áreas sem misturar suas identidades.
+
+Entregáveis:
+- sistema visual compartilhado (tokens, tipografia, fundo, iluminação, cartões, botões, títulos com linha gradiente);
+- Bullying e Identidade redesenhados, sem personagem/cabeça de IA;
+- Magnetor preservado e integrado de forma funcional;
+- telas finais dos demais quizzes com resultados proporcionais aos dados realmente coletados;
+- refinamento das seções Explorar, Descobertas, Pesquisas, Estatísticas, Fontes e Curiosidades;
+- preservação da página inicial, navegação, perfil opcional e demais funcionalidades.
+
+Critério de aceite: coerência visual e funcional entre as áreas, sem transformar tudo em uma única tela genérica.
+
+### ETAPA 4 — Validação integral, publicação e conferência real
+
+Objetivo: entregar o produto no Render e verificar o que o estudante realmente vê.
+
+Checklist:
+- validar sintaxe e referências de elementos/eventos;
+- percorrer todos os caminhos de cada quiz, incluindo resposta, feedback, avanço, resultado e refazer;
+- conferir pontuação, cálculos, explicações e links de fontes;
+- testar desktop, tablet e celular;
+- conferir overflow, foco/teclado, contraste, movimento reduzido e diálogos;
+- verificar que a personagem de IA não aparece nos quizzes de Bullying/Identidade;
+- validar atualização do Service Worker/cache e ausência de versão antiga;
+- criar PR com resumo e evidências, mesclar somente após revisão;
+- confirmar no Render o commit exato como LIVE;
+- abrir a URL publicada e inspecionar visualmente os fluxos reais antes de declarar concluído.
+
+Critério de aceite: nenhum item crítico pendente; commit de produção e deploy LIVE correspondentes; site real conferido.
+
+## Status atual
+
+- Etapa 1: inventário técnico e auditoria inicial concluídos; arquitetura de implementação e branch de trabalho ainda precisam ser fechadas.
+- Etapa 2: não iniciada.
+- Etapa 3: não iniciada.
+- Etapa 4: não iniciada para a versão magIA 2.0.
+- Última referência de produção confirmada: commit `09a90b340689240bb8824e058d0c4a40bb014e19`, deploy `dep-dcg2l9bncjis73elho4g` (LIVE na consulta de 14/12/2026).
+
+## Como retomar em outra conversa
+
+Abrir este arquivo primeiro e continuar a etapa que estiver marcada como em andamento. Não recomeçar o planejamento, não resumir os requisitos em algo genérico e não marcar etapas como concluídas sem evidências.
