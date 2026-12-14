@@ -77,3 +77,7 @@ const externalUrls = [...app.matchAll(/url:"(https?:\/\/[^"]+)"/g)].map((match) 
 check("quiz source URLs use HTTPS", externalUrls.length > 0 && externalUrls.every((url) => url.startsWith("https://")));
 
 console.log("magIA static validation completed.");
+
+check("all quiz journeys use the shared panel frame", app.includes("quiz-shared-panel") && app.includes("quiz-magnetor-experience"));
+check("AI quiz no longer forces a separate fullscreen experience", app.includes("const isFullscreen=false;"));
+check("shared AI panel has compact mobile and landscape layouts", css.includes(".quiz-shared-panel .ia-question-cosmos-grid") && css.includes("orientation:landscape") && css.includes("max-width:680px"));
