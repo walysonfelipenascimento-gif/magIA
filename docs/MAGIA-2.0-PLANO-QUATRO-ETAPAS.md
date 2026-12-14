@@ -191,3 +191,9 @@ Continuação executada na branch `feat/magia-2-stage-3-discovery-quizzes`, sem 
 - A barra de aproveitamento do relatório genérico agora informa seu percentual como região de progresso acessível.
 - Validação estática após as alterações: parse de JavaScript aprovado com new Function; pontos de inserção confirmados; nenhuma alteração em main, nenhum merge e nenhum deploy.
 - A validação em navegador real continua pendente, inclusive inspeção visual e teste ponta a ponta em celular e desktop.
+## Preparação de validação automatizada (14/12/2026)
+
+- Adicionado `scripts/validate-magia.mjs`, sem dependências externas, para verificar sintaxe do JavaScript, oito perguntas da trilha de IA, separação entre Magnetor e companheira de IA, segurança do nome de perfil, limites das estatísticas, foco acessível, semântica ARIA, responsividade, movimento reduzido, fontes HTTPS e existência dos arquivos essenciais do Service Worker.
+- Adicionado `.github/workflows/magia-validation.yml` para executar a validação em pull requests e pushes da branch de trabalho/produção, além de permitir acionamento manual.
+- A automação está preparada no branch; é necessário aguardar o GitHub Actions executar e conferir o resultado real antes de considerar a checagem automatizada aprovada.
+- Nenhum merge, alteração na `main` ou deploy no Render foi realizado.
