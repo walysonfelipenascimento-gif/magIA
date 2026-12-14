@@ -91,6 +91,16 @@ const iaSources = [
  {name:"UNESCO — Referencial de competências em IA para estudantes (2024)",detail:"12 competências em quatro dimensões: visão centrada no ser humano, ética, técnicas e aplicações, e concepção de sistemas.",url:"https://www.unesco.org/en/articles/ai-competency-framework-students"},
  {name:"Stanford HAI — AI Index 2025: Educação",detail:"Nos EUA, 81% dos professores de ciência da computação consultados concordaram que IA deve integrar a formação básica em computação; menos da metade se sentia preparada para ensiná-la.",url:"https://hai.stanford.edu/ai-index/2025-ai-index-report/education"}
 ];
+function renderFeaturedCuriosities(){
+ const host=$("#curiosityGrid");if(!host)return;
+ const items=[
+  {theme:"INTELIGÊNCIA ARTIFICIAL",title:"Confiança não é comprovação",text:iaQuestions[1].fact,source:"UNESCO · Guia de IA na educação",url:iaSources[0].url,mark:"✳"},
+  {theme:"BULLYING E CONVIVÊNCIA",title:"O ambiente digital também importa",text:quizSets.bullying.questions[2].fact,source:"Lei nº 14.811/2024",url:"https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14811.htm",mark:"◎"},
+  {theme:"IDENTIDADE E RESPEITO",title:"Identidade é um direito",text:quizSets.identidade.questions[0].fact,source:"Estatuto da Criança e do Adolescente",url:"https://www.planalto.gov.br/ccivil_03/leis/l8069.htm",mark:"✦"}
+ ];
+ host.innerHTML=items.map(item=>'<article class="curiosity-card"><div class="curiosity-card-top"><span>'+item.theme+'</span><i>'+item.mark+'</i></div><h3>'+item.title+'</h3><p>'+item.text+'</p><a href="'+item.url+'" target="_blank" rel="noopener noreferrer">FONTE: '+item.source+' ↗</a></article>').join("");
+}
+renderFeaturedCuriosities();
 const LEARNING_STATS_KEY="magia-learning-stats-v1";
 const statTracks=$("#statTracks"),statQuestions=$("#statQuestions");
 function readLearningStats(){
