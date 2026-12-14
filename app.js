@@ -17,10 +17,24 @@ const $=s=>document.querySelector(s);
 const quizDialog=$("#quizDialog"),profileDialog=$("#profileDialog"),quizContent=$("#quizContent");
 $("#year").textContent=new Date().getFullYear();
 
-function renderQuestion(){const q=activeQuiz.questions[questionIndex];const progress=(questionIndex/activeQuiz.questions.length)*100;quizContent.innerHTML=`<div class="quiz-kicker">${activeQuiz.category} · PERGUNTA ${questionIndex+1} DE ${activeQuiz.questions.length}</div><div class="quiz-progress"><span style="width:${progress}%"></span></div><h2 class="quiz-question">${q.q}</h2><p class="quiz-hint">Escolha a alternativa que melhor responde à pergunta.</p><div class="answer-list">${q.a.map((a,i)=>`<button class="answer-option ${answers[questionIndex]===i?'selected':''}" data-answer="${i}"><span class="letter">${String.fromCharCode(65+i)}</span><span>${a}</span></button>`).join("")}</div><button class="primary-button quiz-next" id="quizNext" ${answers[questionIndex]===undefined?'disabled':''}>${questionIndex===activeQuiz.questions.length-1?'Ver meu resultado':'Próxima pergunta'} <span>→</span></button>`;
-quizContent.querySelectorAll("[data-answer]").forEach(b=>b.addEventListener("click",()=>{answers[questionIndex]=Number(b.dataset.answer);renderQuestion()}));
-$("#quizNext").addEventListener("click",()=>{if(answers[questionIndex]===undefined)return;if(questionIndex<activeQuiz.questions.length-1){questionIndex++;renderQuestion()}else renderResult()})}
-function renderResult(){const score=activeQuiz.questions.reduce((n,q,i)=>n+(answers[i]===q.correct?1:0),0);const total=activeQuiz.questions.length;const title=score===total?"Mandou muito bem!":score>=2?"Boa descoberta!":"Toda descoberta começa com uma pergunta.";quizContent.innerHTML=`<div class="quiz-result"><div class="result-symbol">✦</div><div class="quiz-kicker">SUA DESCOBERTA</div><h2>${title}</h2><p>Você acertou <strong>${score} de ${total}</strong> perguntas nesta primeira experiência de ${activeQuiz.title.toLowerCase()}.</p><div class="result-note"><b>Uma informação importante</b><p>${activeQuiz.questions.map((q,i)=>q.why).join(" ")}</p></div><div class="result-note"><b>Uma mensagem da magIA</b><p>Conhecimento não termina quando o quiz acaba. Questione, confira as informações e respeite diferentes experiências. Aprender também é transformar a realidade ao nosso redor.</p></div><p><small>Esta atividade é educativa e não representa avaliação psicológica, diagnóstico ou medida definitiva de conhecimento.</small></p><button class="primary-button quiz-next" id="quizAgain">Refazer quiz <span>↻</span></button><button class="skip-button" id="quizDone">Voltar para a página inicial</button></div>` ;$("#quizAgain").addEventListener("click",()=>openQuiz(Object.keys(quizSets).find(k=>quizSets[k]===activeQuiz)));$("#quizDone").addEventListener("click",()=>quizDialog.close())}
+function mentorMarkup(mood, message, label){
+ return '<div class="mentor-stage mentor-'+mood+'" role="status" aria-live="polite"><div class="mentor-orbit orbit-one"></div><div class="mentor-orbit orbit-two"></div><div class="mentor-aura"></div><div class="mentor-head"><svg viewBox="0 0 120 120" role="img" aria-label="Personagem holográfico da magIA"><defs><linearGradient id="mentorFace" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b7ffff"/><stop offset=".48" stop-color="#7f8dff"/><stop offset="1" stop-color="#b65bff"/></linearGradient></defs><path d="M26 55c0-25 14-39 34-39s34 14 34 39v13c0 21-15 37-34 37S26 89 26 68V55Z" fill="#17163b" stroke="url(#mentorFace)" stroke-width="3"/><path d="M31 48c11-2 20-10 25-21 10 12 22 18 34 18" fill="none" stroke="#aafaff" stroke-width="4" stroke-linecap="round"/><path class="mentor-eye" d="M42 63h10m16 0h10" stroke="#eaffff" stroke-width="6" stroke-linecap="round"/><path d="M53 78q7 7 14 0" fill="none" stroke="#8ffaff" stroke-width="3" stroke-linecap="round"/><path d="M18 61q-8 0-8 12t13 16m79-28q8 0 8 12t-13 16" fill="none" stroke="#8b70ff" stroke-width="4"/><path d="M60 7v8m-4-4h8" stroke="#b7ffff" stroke-width="2" stroke-linecap="round"/></svg><i class="mentor-spark">✦</i></div><div class="mentor-copy"><span class="mentor-label">'+label+'</span><b>'+message+'</b><span class="mentor-subtitle">MAGIA · NÚCLEO DE DESCOBERTAS</span></div><div class="mentor-signal"><i></i><i></i><i></i><i></i><i></i></div></div>';
+}
+function renderQuestion(){
+ const q=activeQuiz.questions[questionIndex],chosen=answers[questionIndex],progress=Math.round((questionIndex+1)/activeQuiz.questions.length*100);
+ const mentor=mentorMarkup(chosen===undefined?'listening':'celebrating',chosen===undefined?'Vamos pensar juntos?':'Escolha registrada! Vamos aprender com ela.','MAGIA · SUA COMPANHEIRA');
+ quizContent.innerHTML='<div class="quiz-experience"><div class="quiz-experience-top"><div><span class="quiz-kicker">'+activeQuiz.category+' / INVESTIGAÇÃO</span><small>ETAPA '+String(questionIndex+1).padStart(2,'0')+' DE '+String(activeQuiz.questions.length).padStart(2,'0')+'</small></div><span class="quiz-live"><i></i> AO VIVO</span></div><div class="quiz-progress"><span style="width:'+progress+'%"></span></div><div class="quiz-experience-grid"><aside class="quiz-side-orb"><div class="quiz-orb"><span>m✳</span></div><b>LABORATÓRIO<br>DE DESCOBERTAS</b><small>UMA PERGUNTA DE CADA VEZ</small><div class="quiz-side-line"></div><span class="quiz-side-count">'+String(questionIndex+1).padStart(2,'0')+' <i>/</i> '+String(activeQuiz.questions.length).padStart(2,'0')+'</span></aside><section class="quiz-main-panel">'+mentor+'<div class="quiz-question-label"><span>✦ DESAFIO DA VEZ</span><span>ESCOLHA UMA RESPOSTA</span></div><h2 class="quiz-question">'+q.q+'</h2><p class="quiz-hint">Não precisa ter pressa. Leia as opções e escolha a que faz mais sentido para você.</p><div class="answer-list">'+q.a.map((a,i)=>'<button class="answer-option '+(chosen===i?'selected':'')+'" data-answer="'+i+'" '+(chosen!==undefined?'disabled':'')+'><span class="letter">'+String.fromCharCode(65+i)+'</span><span class="answer-text">'+a+'</span><span class="answer-chevron">'+(chosen===i?'✓':'＋')+'</span></button>').join('')+'</div>'+(chosen===undefined?'':'<div class="quiz-learning-note"><b>✦ RESPOSTA REGISTRADA</b><p>'+q.why+'</p></div>')+'<div class="quiz-question-actions"><span>SUAS RESPOSTAS NÃO SÃO ENVIADAS</span><button class="primary-button quiz-next" id="quizNext" '+(chosen===undefined?'disabled':'')+'>'+(questionIndex===activeQuiz.questions.length-1?'Ver descobertas':'Continuar')+' <span>→</span></button></div></section></div></div>';
+ quizContent.querySelectorAll("[data-answer]").forEach(b=>b.addEventListener("click",()=>{answers[questionIndex]=Number(b.dataset.answer);renderQuestion();}));
+ $("#quizNext").addEventListener("click",()=>{if(answers[questionIndex]===undefined)return;if(questionIndex<activeQuiz.questions.length-1){questionIndex++;renderQuestion();}else renderResult();});
+}
+function renderResult(){
+ const score=activeQuiz.questions.reduce((n,q,i)=>n+(answers[i]===q.correct?1:0),0),total=activeQuiz.questions.length,pct=Math.round(score/total*100);
+ const title=score===total?"Mandou muito bem!":score>=Math.ceil(total/2)?"Boa descoberta!":"Toda descoberta começa com uma pergunta.";
+ const details=activeQuiz.questions.map((q,i)=>'<article class="quiz-result-row"><span>'+(answers[i]===q.correct?'✓':'↗')+'</span><div><b>ETAPA '+String(i+1).padStart(2,'0')+'</b><p>'+q.why+'</p></div></article>').join('');
+ quizContent.innerHTML='<div class="quiz-experience quiz-result-experience"><div class="quiz-experience-top"><span class="quiz-kicker">RELATÓRIO DA SUA DESCOBERTA</span><span class="quiz-live"><i></i> CONCLUÍDO</span></div><section class="quiz-result-hero">'+mentorMarkup('celebrating','Você chegou ao final! Cada pergunta abriu uma nova possibilidade.','MAGIA · CELEBRANDO SUA JORNADA')+'<div class="quiz-result-score"><strong>'+score+'</strong><span>/ '+total+'</span><div><b>'+pct+'%</b><small>DE RESPOSTAS CORRETAS</small></div></div><h2>'+title+'</h2><p>Esse resultado mostra apenas suas respostas nesta atividade. Ele não mede inteligência, personalidade ou capacidade.</p></section><section class="quiz-result-details"><div class="quiz-question-label"><span>✦ O QUE VOCÊ DESCOBRIU</span><span>REVISÃO DA JORNADA</span></div>'+details+'<div class="quiz-learning-note"><b>UMA MENSAGEM DA magIA</b><p>Conhecimento não termina quando o quiz acaba. Questione, confira as informações e respeite diferentes experiências. Aprender também é transformar a realidade ao nosso redor.</p></div><button class="primary-button quiz-next" id="quizAgain">Refazer experiência <span>↻</span></button><button class="skip-button" id="quizDone">Voltar para a página inicial</button></section></div>';
+ $("#quizAgain").addEventListener("click",()=>openQuiz(Object.keys(quizSets).find(k=>quizSets[k]===activeQuiz)));
+ $("#quizDone").addEventListener("click",()=>quizDialog.close());
+}
 document.querySelectorAll("[data-quiz]").forEach(el=>el.addEventListener("click",event=>{event.stopPropagation();openQuiz(el.dataset.quiz);}));
 $("#quizClose").addEventListener("click",()=>quizDialog.close());
 $("#profileOpen").addEventListener("click",()=>profileDialog.showModal());
@@ -82,39 +96,3 @@ function renderIAResult(){
  $("#iaRestart").addEventListener("click",()=>{iaStep=0;iaAnswers=[];renderIAIntro();});
  $("#iaFinish").addEventListener("click",iaClose);
 }
-
-
-/* Holographic AI companion + evidence-based personal result visualization */
-(()=>{
- const face='<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M15 27c0-12 8-20 17-20s17 8 17 20v9c0 10-8 18-17 18S15 46 15 36v-9Z" stroke="#d7ffff" stroke-width="2.2"/><path d="M20 23c5-1 8-4 10-8 5 6 10 8 15 8" stroke="#b7ffff" stroke-width="2" stroke-linecap="round"/><path d="M23 31h5m8 0h5" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M29 39l3 3 3-3" stroke="#baffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 31c-3 10 1 19 8 24m40-24c3 10-1 19-8 24" stroke="#a68aff" stroke-width="1.5" stroke-linecap="round"/><circle cx="32" cy="3" r="2" fill="#fff"/></svg>';
- const messages={
-  intro:["Oi! Eu sou a presença digital da magIA.","Vamos explorar esse tema juntos."],
-  question:["Estou acompanhando sua investigação.","Pense com calma. Cada escolha ensina algo."],
-  result:["Investigação concluída!","Agora vamos observar o que você descobriu."]
- };
- function companion(){
-  const app=document.querySelector("#quizContent .ia-app");if(!app||app.querySelector(".ia-companion"))return;
-  const report=app.querySelector(".ia-report-app .ia-report-wrap");const target=app.querySelector(".ia-question-main")||app.querySelector(".ia-intro-main")||(report?report:app.querySelector(".ia-report-head"));
-  if(!target)return;
-  const isReport=app.classList.contains("ia-report-app"),isIntro=!!app.querySelector(".ia-intro-main");
-  const msg=isReport?messages.result:isIntro?messages.intro:messages.question;
-  const node=document.createElement("div");node.className="ia-companion";node.innerHTML='<div class="ia-companion-face">'+face+'</div><div class="ia-companion-copy"><b>magIA · COMPANHEIRA DE DESCOBERTAS</b><span>'+msg[0]+' '+msg[1]+' <i class="companion-wave"></i><i class="companion-wave"></i><i class="companion-wave"></i></span></div>';
-  if(report&&target===report){const head=report.querySelector(".ia-report-head");report.insertBefore(node,head||report.firstChild);}else target.insertBefore(node,target.firstChild);
- }
- const observer=new MutationObserver(()=>requestAnimationFrame(companion));
- const start=()=>{const root=document.getElementById("quizContent");if(root)observer.observe(root,{childList:true,subtree:true});companion();};
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
- function addReportChart(){
-  const wrap=document.querySelector("#quizContent .ia-report-wrap");if(!wrap||wrap.querySelector(".ia-report-chart"))return;
-  const scoreRows=Array.from(wrap.querySelectorAll(".ia-report-row"));
-  if(!scoreRows.length)return;
-  const labels=["Como funciona","Checagem","Aprendizagem","Vieses","Privacidade","Conteúdo digital","Responsabilidade","Uso consciente"];
-  const values=scoreRows.map((row,i)=>({label:labels[i]||"Etapa "+(i+1),ok:row.querySelector(".row-ok")!==null}));
-  const chart=document.createElement("section");chart.className="ia-report-chart";
-  chart.innerHTML='<h2>Mapa da sua investigação</h2><p>Veja em quais etapas você acertou e quais conceitos merecem uma nova leitura. Cada barra representa uma resposta sua, não uma avaliação de capacidade.</p>'+values.map(v=>'<div class="ia-topic-bar"><label>'+v.label+'</label><div class="ia-topic-track"><span style="--bar-width:'+(v.ok?100:28)+'%;width:'+(v.ok?100:28)+'%;opacity:'+(v.ok?1:.42)+'"></span></div><strong>'+(v.ok?"OK":"REVER")+'</strong></div>').join("");
-  const firstSection=wrap.querySelector(".ia-report-section");if(firstSection)firstSection.parentNode.insertBefore(chart,firstSection);
- }
- const reportObserver=new MutationObserver(()=>requestAnimationFrame(addReportChart));
- const observeReport=()=>{const root=document.getElementById("quizContent");if(root)reportObserver.observe(root,{childList:true,subtree:true});};
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",observeReport,{once:true});else observeReport();
-})();
