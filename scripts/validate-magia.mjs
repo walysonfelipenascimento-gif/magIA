@@ -58,6 +58,11 @@ check("three category images use lazy loading", (html.match(/loading="lazy"/g) |
 check("responsive layouts and reduced motion are defined",
   /@media\s*\(max-width:/.test(css) && css.includes("prefers-reduced-motion"));
 
+check("adaptive viewport detects layout, input and motion preferences",
+  app.includes("root.dataset.layout=layout") &&
+  app.includes("root.dataset.input=coarse.matches") &&
+  app.includes("root.dataset.motion=reduced.matches"));
+
 const coreMatch = sw.match(/const CORE=\[([\s\S]*?)\];/);
 assert.ok(coreMatch, "Service Worker CORE list exists");
 const core = JSON.parse("[" + coreMatch[1] + "]");
