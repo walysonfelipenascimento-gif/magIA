@@ -169,3 +169,16 @@ Branch: `feat/magia-2-stage-3-discovery-quizzes` (baseada na branch da Etapa 2; 
 ## Como retomar em outra conversa
 
 Abrir este arquivo primeiro e continuar a etapa que estiver marcada como em andamento. Não recomeçar o planejamento, não resumir os requisitos em algo genérico e não marcar etapas como concluídas sem evidências.
+
+
+## Início da Etapa 4 — robustez e acessibilidade (14/12/2026)
+
+Continuação executada na branch `feat/magia-2-stage-3-discovery-quizzes`, sem alterar `main` e sem publicar no Render.
+
+- Corrigido o fallback da imagem da trilha Identidade: o código anterior tentava carregar exatamente a mesma URL quando a imagem falhava, podendo repetir o evento de erro indefinidamente. O fallback repetitivo foi removido.
+- As três imagens dos cartões de trilha agora usam carregamento tardio (`loading="lazy"`) e decodificação assíncrona para reduzir trabalho inicial da página.
+- Barras de progresso dos quizzes de Magnetor e IA agora expõem semântica de progresso para leitores de tela, com rótulo e valor de 0 a 100.
+- Barra de aproveitamento por trilha no painel de estatísticas também expõe seu valor acessível.
+- Os títulos das perguntas recebem foco após a atualização de cada etapa, ajudando a orientar a navegação por teclado e tecnologias assistivas.
+- Validação estática após as alterações: parse completo de `app.js` aprovado; fallback repetitivo ausente; três imagens com lazy loading; semântica ARIA das três famílias de progresso confirmada; foco das perguntas confirmado; Magnetor preservado no fluxo genérico e personagem/companheira da IA ausente dos quizzes genéricos; cache do Service Worker permanece em `magia-shell-v9`.
+- Ainda pendente: inspeção real no navegador em desktop e celular, execução ponta a ponta dos três quizzes, revisão visual do Magnetor contra a referência original, merge e confirmação do commit LIVE no Render.
