@@ -71,7 +71,7 @@ for (const item of core) {
   assert.ok(existsSync(new URL(path, import.meta.url)), "Missing Service Worker asset: " + item);
 }
 check("all Service Worker core assets exist", true);
-check("Service Worker cache version is updated", /const CACHE="magia-shell-v10"/.test(sw));
+check("Service Worker cache version is updated", /const CACHE="magia-shell-v11"/.test(sw));
 
 const externalUrls = [...app.matchAll(/url:"(https?:\/\/[^"]+)"/g)].map((match) => match[1]);
 check("quiz source URLs use HTTPS", externalUrls.length > 0 && externalUrls.every((url) => url.startsWith("https://")));
