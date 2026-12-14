@@ -60,7 +60,7 @@ O Render informou como LIVE o deploy `dep-dcg2l9bncjis73elho4g`, associado ao co
 
 ## Execução em quatro etapas
 
-### ETAPA 1 — Auditoria, arquitetura e base visual (EM ANDAMENTO / auditoria concluída)
+### ETAPA 1 — Auditoria, arquitetura e base visual (CONCLUÍDA)
 
 Objetivo: conhecer o projeto real, localizar as fontes de verdade, mapear dependências e preparar uma base que não cause regressões.
 
@@ -74,7 +74,7 @@ Entregáveis:
 
 Não redesenhar a produção às cegas. Antes de concluir a etapa, fechar a arquitetura de dados/renderização e preparar a primeira implementação em branch de trabalho.
 
-### ETAPA 2 — Experiência completa do quiz de Inteligência Artificial
+### ETAPA 2 — Experiência completa do quiz de Inteligência Artificial (IMPLEMENTAÇÃO INICIAL EM REVISÃO)
 
 Objetivo: implementar a referência principal enviada pelo usuário.
 
@@ -123,12 +123,13 @@ Critério de aceite: nenhum item crítico pendente; commit de produção e deplo
 
 ## Status atual
 
-- Etapa 1: inventário técnico e auditoria inicial concluídos; arquitetura de implementação e branch de trabalho ainda precisam ser fechadas.
-- Etapa 2: não iniciada.
+- Etapa 1: concluída — inventário, auditoria, arquitetura de implementação, critérios de aceite e branch de trabalho definidos.
+- Etapa 2: em revisão — implementação criada em `feat/magia-2-stage-2-ai-quiz`; abertura holográfica, renderização de perguntas, cartões de resposta, cérebro SVG animado, estados de interação, layout responsivo, relatório com cérebro e cache PWA v7 implementados; revisão funcional e visual real ainda pendente.
 - Etapa 3: não iniciada.
 - Etapa 4: não iniciada para a versão magIA 2.0.
 - Última referência de produção confirmada: commit `09a90b340689240bb8824e058d0c4a40bb014e19`, deploy `dep-dcg2l9bncjis73elho4g` (LIVE na consulta de 14/12/2026).
 
-## Como retomar em outra conversa
+## Registro de implementação da Etapa 2 (14/12/2026)\n\nBranch: `feat/magia-2-stage-2-ai-quiz`.\n\n- `app.js`: substituídos os renderizadores de abertura e perguntas do quiz IA por uma composição holográfica com cérebro SVG vetorial, órbitas, halo, painéis de contexto e estados (curioso, atento, pensando e celebrando). A personagem existente acompanha o cérebro no fluxo IA; o relatório final também recebe o cérebro holográfico. As oito perguntas originais, alternativas, explicações, curiosidades e fontes foram preservadas. O avanço usa `iaQuestions.length`, sem assumir índice final fixo.\n- `styles.css`: adicionada camada visual exclusiva `.ia-cosmos`, com fundo azul-marinho, luz ciano/violeta, cartões de vidro, entrada escalonada das alternativas, hover/seleção, painel de companheira, layouts responsivos e `prefers-reduced-motion`.\n- `sw.js`: cache atualizado para `magia-shell-v7`.\n- Validação executada: parse completo do JavaScript com `new Function`; confirmada existência de oito etapas; confirmado que os renderizadores da investigação usam o cérebro SVG e que a camada CSS mobile/reduced-motion está presente.\n- Revisão adicional: o relatório agora mostra a resposta escolhida e, quando necessário, a resposta indicada; os rótulos do relatório usam `q.topic` para permanecer iguais aos das perguntas; pontuação e total usam `iaQuestions.length` em vez de depender de `/8` fixo.
+- Pendências antes de aprovar: executar fluxo completo no navegador real (apresentação → oito respostas → relatório → refazer/fechar), inspecionar celular/desktop e corrigir qualquer problema visual ou funcional. A implementação não está publicada no Render. A revisão estática adicional identificou e corrigiu no branch a ausência da alternativa escolhida/resposta indicada no relatório e a divergência de rótulos entre perguntas e relatório; validação visual ponta a ponta ainda pendente.\n\n## Como retomar em outra conversa
 
 Abrir este arquivo primeiro e continuar a etapa que estiver marcada como em andamento. Não recomeçar o planejamento, não resumir os requisitos em algo genérico e não marcar etapas como concluídas sem evidências.
