@@ -60,7 +60,7 @@ O Render informou como LIVE o deploy `dep-dcg2l9bncjis73elho4g`, associado ao co
 
 ## Execução em quatro etapas
 
-### ETAPA 1 — Auditoria, arquitetura e base visual (EM ANDAMENTO / auditoria concluída)
+### ETAPA 1 — Auditoria, arquitetura e base visual (CONCLUÍDA)
 
 Objetivo: conhecer o projeto real, localizar as fontes de verdade, mapear dependências e preparar uma base que não cause regressões.
 
@@ -123,8 +123,8 @@ Critério de aceite: nenhum item crítico pendente; commit de produção e deplo
 
 ## Status atual
 
-- Etapa 1: inventário técnico e auditoria inicial concluídos; arquitetura de implementação e branch de trabalho ainda precisam ser fechadas.
-- Etapa 2: implementação inicial criada em `feat/magia-2-stage-2-ai-quiz`; abertura holográfica, renderização de perguntas, cartões de resposta, cérebro SVG animado, estados de interação, layout responsivo, relatório com cérebro e cache PWA v7 implementados; revisão funcional e visual real ainda pendente.
+- Etapa 1: concluída — inventário, auditoria, arquitetura de implementação, critérios de aceite e branch de trabalho definidos.
+- Etapa 2: em revisão — implementação criada em `feat/magia-2-stage-2-ai-quiz`; abertura holográfica, renderização de perguntas, cartões de resposta, cérebro SVG animado, estados de interação, layout responsivo, relatório com cérebro e cache PWA v7 implementados; revisão funcional e visual real ainda pendente.
 - Etapa 3: não iniciada.
 - Etapa 4: não iniciada para a versão magIA 2.0.
 - Última referência de produção confirmada: commit `09a90b340689240bb8824e058d0c4a40bb014e19`, deploy `dep-dcg2l9bncjis73elho4g` (LIVE na consulta de 14/12/2026).
