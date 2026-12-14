@@ -182,3 +182,12 @@ Continuação executada na branch `feat/magia-2-stage-3-discovery-quizzes`, sem 
 - Os títulos das perguntas recebem foco após a atualização de cada etapa, ajudando a orientar a navegação por teclado e tecnologias assistivas.
 - Validação estática após as alterações: parse completo de `app.js` aprovado; fallback repetitivo ausente; três imagens com lazy loading; semântica ARIA das três famílias de progresso confirmada; foco das perguntas confirmado; Magnetor preservado no fluxo genérico e personagem/companheira da IA ausente dos quizzes genéricos; cache do Service Worker permanece em `magia-shell-v9`.
 - Ainda pendente: inspeção real no navegador em desktop e celular, execução ponta a ponta dos três quizzes, revisão visual do Magnetor contra a referência original, merge e confirmação do commit LIVE no Render.
+## Continuação da Etapa 4 — robustez de dados e foco acessível (14/12/2026)
+
+- O nome opcional informado no perfil agora é inserido com textContent e elementos DOM criados explicitamente, em vez de interpolado em innerHTML. Isso evita que texto digitado seja interpretado como marcação HTML.
+- A leitura das estatísticas locais agora valida o formato do objeto, aceita somente números finitos, limita valores extremos e impede que o total de respostas corretas ultrapasse o total de questões.
+- Ao abrir um quiz, o foco do teclado é direcionado ao título da experiência depois que o diálogo está aberto; antes disso, o foco tentado durante a renderização poderia não surtir efeito.
+- Ao concluir os quizzes de Magnetor e IA, o foco passa para o título do relatório.
+- A barra de aproveitamento do relatório genérico agora informa seu percentual como região de progresso acessível.
+- Validação estática após as alterações: parse de JavaScript aprovado com new Function; pontos de inserção confirmados; nenhuma alteração em main, nenhum merge e nenhum deploy.
+- A validação em navegador real continua pendente, inclusive inspeção visual e teste ponta a ponta em celular e desktop.
