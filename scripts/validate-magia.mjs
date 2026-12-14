@@ -58,6 +58,11 @@ check("three category images use lazy loading", (html.match(/loading="lazy"/g) |
 check("responsive layouts and reduced motion are defined",
   /@media\s*\(max-width:/.test(css) && css.includes("prefers-reduced-motion"));
 
+check("adaptive viewport detects layout, input and motion preferences",
+  app.includes("root.dataset.layout=layout") &&
+  app.includes("root.dataset.input=coarse.matches") &&
+  app.includes("root.dataset.motion=reduced.matches"));
+
 const coreMatch = sw.match(/const CORE=\[([\s\S]*?)\];/);
 assert.ok(coreMatch, "Service Worker CORE list exists");
 const core = JSON.parse("[" + coreMatch[1] + "]");
@@ -66,9 +71,13 @@ for (const item of core) {
   assert.ok(existsSync(new URL(path, import.meta.url)), "Missing Service Worker asset: " + item);
 }
 check("all Service Worker core assets exist", true);
-check("Service Worker cache version is updated", /const CACHE="magia-shell-v9"/.test(sw));
+check("Service Worker cache version is updated", /const CACHE="magia-shell-v11"/.test(sw));
 
 const externalUrls = [...app.matchAll(/url:"(https?:\/\/[^"]+)"/g)].map((match) => match[1]);
 check("quiz source URLs use HTTPS", externalUrls.length > 0 && externalUrls.every((url) => url.startsWith("https://")));
 
 console.log("magIA static validation completed.");
+
+check("all quiz journeys use the shared panel frame", app.includes("quiz-shared-panel") && app.includes("quiz-magnetor-experience"));
+check("AI quiz no longer forces a separate fullscreen experience", app.includes("const isFullscreen=false;"));
+check("shared AI panel has compact mobile and landscape layouts", css.includes(".quiz-shared-panel .ia-question-cosmos-grid") && css.includes("orientation:landscape") && css.includes("max-width:680px"));
