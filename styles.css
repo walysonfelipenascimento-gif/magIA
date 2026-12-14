@@ -766,7 +766,7 @@ img,svg,video,canvas{max-width:100%}
 .mascot-visual{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1;min-width:0;isolation:isolate}
 .mascot-halo{position:absolute;inset:9%;border-radius:50%;background:radial-gradient(circle,rgba(36,198,255,.22),rgba(111,75,255,.12) 48%,transparent 72%);filter:blur(8px);z-index:-1}
 .quiz-mascot-gif{display:block;width:100%;height:100%;max-width:180px;max-height:180px;object-fit:contain;object-position:center;border-radius:22px;filter:drop-shadow(0 0 15px rgba(32,184,255,.26))}
-.mascot-fallback{width:74%;height:74%;border:1px solid rgba(110,205,255,.5);border-radius:28px;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#263f82,#10132e 70%);color:#9cf5ff;font-size:clamp(32px,5vw,58px);box-shadow:0 0 35px rgba(42,150,255,.22)}
+.mascot-fallback[hidden]{display:none}.mascot-fallback{width:74%;height:74%;border:1px solid rgba(110,205,255,.5);border-radius:28px;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#263f82,#10132e 70%);color:#9cf5ff;font-size:clamp(32px,5vw,58px);box-shadow:0 0 35px rgba(42,150,255,.22)}
 .mascot-bullying .mascot-halo{background:radial-gradient(circle,rgba(0,205,255,.25),rgba(87,84,255,.12) 52%,transparent 72%)}
 .mascot-identidade .mascot-halo{background:radial-gradient(circle,rgba(116,110,255,.25),rgba(30,194,255,.12) 52%,transparent 72%)}
 .magnetor-guide-copy{min-width:0}
