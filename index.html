@@ -18,7 +18,7 @@
   <header class="topbar">
     <a class="brand" href="/" aria-label="magIA início"><span class="brand-mark">m<span>✳</span></span><span>mag<span class="brand-ai">IA</span></span></a>
     <nav class="desktop-nav" aria-label="Navegação principal">
-      <a href="#explorar">Explorar</a><a href="#sobre">Sobre a magIA</a><a href="#fontes">Fontes e pesquisas</a>
+      <a href="#explorar">Explorar</a><a href="#estatisticas">Estatísticas</a><a href="#sobre">Sobre a magIA</a><a href="#fontes">Fontes e pesquisas</a>
     </nav>
     <button class="profile-button" id="profileOpen"><span class="profile-dot"></span><span>Começar</span><span aria-hidden="true">↗</span></button>
   </header>
@@ -80,12 +80,36 @@
       <div class="discovery-total"><span><b id="statQuestions">14</b> etapas disponíveis</span><i></i><span>Conteúdo educativo, não diagnóstico</span></div>
     </section>
 
+    <section class="learning-dashboard section-wrap" id="estatisticas">
+      <div class="section-heading learning-heading">
+        <div><div class="eyebrow">SEU CAMINHO DE APRENDIZAGEM</div><h2>Pequenas descobertas.<br><span>Novos caminhos.</span></h2><p>Acompanhe suas jornadas concluídas nesta experiência. Seus dados ficam somente neste dispositivo.</p></div>
+        <div class="learning-heading-mark" aria-hidden="true"><span>✳</span><i></i></div>
+      </div>
+      <div class="learning-summary">
+        <article class="learning-summary-card"><span>TRILHAS CONCLUÍDAS</span><strong id="learningCompleted">00</strong><small>de 03 disponíveis</small></article>
+        <article class="learning-summary-card"><span>JORNADAS REALIZADAS</span><strong id="learningAttempts">00</strong><small>quizzes concluídos</small></article>
+        <article class="learning-summary-card"><span>APROVEITAMENTO</span><strong id="learningAverage">—</strong><small>média das respostas</small></article>
+      </div>
+      <div class="learning-stats-panel">
+        <div class="learning-panel-heading"><div><span class="eyebrow">VISÃO POR TEMA</span><h3>Seu progresso</h3></div><span class="learning-private"><i></i> SALVO NESTE DISPOSITIVO</span></div>
+        <div id="learningStatsGrid" class="learning-stats-grid" aria-live="polite"></div>
+        <div class="learning-panel-footer"><span>As estatísticas não medem inteligência nem capacidade. Elas apenas resumem suas respostas nos quizzes.</span><button id="clearLearningStats" type="button" class="learning-clear">Limpar estatísticas</button></div>
+      </div>
+    </section>
+
     <section class="manifesto" id="sobre">
       <div class="manifesto-orb"><span>m</span><i>✳</i></div>
       <div class="manifesto-copy"><div class="eyebrow">MAIS DO QUE UM QUIZ</div><h2>Informação de verdade.<br><span>Consciência para transformar.</span></h2><p>A magIA conecta perguntas importantes a conhecimento confiável. Aqui, os resultados não são diagnósticos nem verdades absolutas: são pontos de partida, explicados com responsabilidade e apoiados por pesquisas.</p><div class="manifesto-points"><span><i>✓</i> Conteúdo fundamentado</span><span><i>✓</i> Respeito a cada pessoa</span><span><i>✓</i> Acesso sem cadastro obrigatório</span></div></div>
     </section>
 
-    <section class="sources-strip" id="fontes"><div class="sources-title"><span class="eyebrow">CONHECIMENTO COM ORIGEM</span><h2>Fontes que dão<br><span>fundamento.</span></h2><p>As informações dos quizzes serão acompanhadas por referências verificáveis, pesquisas e instituições responsáveis.</p></div><div class="source-logos"><div class="source-logo"><strong>UNESCO</strong><small>Educação e tecnologia</small></div><div class="source-logo"><strong>UNICEF</strong><small>Direitos e proteção</small></div><div class="source-logo"><strong>Fiocruz</strong><small>Saúde e pesquisa</small></div><div class="source-logo"><strong>USP</strong><small>Pesquisa acadêmica</small></div></div></section>
+    <section class="sources-strip" id="fontes"><div class="sources-title"><span class="eyebrow">CONHECIMENTO COM ORIGEM</span><h2>Fontes que dão<br><span>fundamento.</span></h2><p>As informações dos quizzes serão acompanhadas por referências verificáveis, pesquisas e instituições responsáveis.</p></div><div class="source-logos source-library">
+        <a class="source-logo" href="https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research" target="_blank" rel="noopener noreferrer"><strong>UNESCO</strong><small>Guia de IA generativa na educação · 2023</small><span>ABRIR REFERÊNCIA ↗</span></a>
+        <a class="source-logo" href="https://www.unesco.org/en/articles/ai-competency-framework-students" target="_blank" rel="noopener noreferrer"><strong>UNESCO</strong><small>Competências em IA para estudantes · 2024</small><span>ABRIR REFERÊNCIA ↗</span></a>
+        <a class="source-logo" href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13185.htm" target="_blank" rel="noopener noreferrer"><strong>PLANALTO</strong><small>Lei nº 13.185/2015 · Combate ao bullying</small><span>ABRIR LEI ↗</span></a>
+        <a class="source-logo" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14811.htm" target="_blank" rel="noopener noreferrer"><strong>PLANALTO</strong><small>Lei nº 14.811/2024 · Proteção e cyberbullying</small><span>ABRIR LEI ↗</span></a>
+        <a class="source-logo" href="https://www.planalto.gov.br/ccivil_03/leis/l8069.htm" target="_blank" rel="noopener noreferrer"><strong>ECA</strong><small>Lei nº 8.069/1990 · Direitos e identidade</small><span>ABRIR LEI ↗</span></a>
+        <a class="source-logo" href="https://hai.stanford.edu/ai-index/2025-ai-index-report/education" target="_blank" rel="noopener noreferrer"><strong>STANFORD HAI</strong><small>AI Index 2025 · Educação e tecnologia</small><span>ABRIR PESQUISA ↗</span></a>
+      </div></section>
 
     <section class="final-cta"><div><span class="eyebrow">SUA DESCOBERTA COMEÇA AQUI</span><h2>Uma pergunta pode<br>mudar sua perspectiva.</h2></div><a href="#explorar" class="primary-button">Quero descobrir <span>→</span></a></section>
   </main>
