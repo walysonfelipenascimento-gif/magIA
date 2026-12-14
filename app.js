@@ -94,12 +94,12 @@ function renderIAResult(){
  };
  function companion(){
   const app=document.querySelector("#quizContent .ia-app");if(!app||app.querySelector(".ia-companion"))return;
-  const target=app.querySelector(".ia-question-main")||app.querySelector(".ia-intro-main")||app.querySelector(".ia-report-head");
+  const report=app.querySelector(".ia-report-app .ia-report-wrap");const target=app.querySelector(".ia-question-main")||app.querySelector(".ia-intro-main")||(report?report:app.querySelector(".ia-report-head"));
   if(!target)return;
   const isReport=app.classList.contains("ia-report-app"),isIntro=!!app.querySelector(".ia-intro-main");
   const msg=isReport?messages.result:isIntro?messages.intro:messages.question;
   const node=document.createElement("div");node.className="ia-companion";node.innerHTML='<div class="ia-companion-face">'+face+'</div><div class="ia-companion-copy"><b>magIA · COMPANHEIRA DE DESCOBERTAS</b><span>'+msg[0]+' '+msg[1]+' <i class="companion-wave"></i><i class="companion-wave"></i><i class="companion-wave"></i></span></div>';
-  target.insertBefore(node,target.firstChild);
+  if(report&&target===report){const head=report.querySelector(".ia-report-head");report.insertBefore(node,head||report.firstChild);}else target.insertBefore(node,target.firstChild);
  }
  const observer=new MutationObserver(()=>requestAnimationFrame(companion));
  const start=()=>{const root=document.getElementById("quizContent");if(root)observer.observe(root,{childList:true,subtree:true});companion();};
