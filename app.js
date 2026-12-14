@@ -135,8 +135,6 @@ renderLearningStats();
 const clearLearningStats=$("#clearLearningStats");
 if(clearLearningStats)clearLearningStats.addEventListener("click",()=>{try{localStorage.removeItem(LEARNING_STATS_KEY);}catch{}renderLearningStats();});
 
-if(statTracks)statTracks.textContent=String(1+Object.keys(quizSets).filter(key=>key!=="ia").length).padStart(2,"0");
-if(statQuestions)statQuestions.textContent=String(iaQuestions.length+quizSets.bullying.questions.length+quizSets.identidade.questions.length);
 let iaStep=0,iaAnswers=[];
 function openQuiz(id){
  activeQuiz=quizSets[id];if(!activeQuiz)return;
