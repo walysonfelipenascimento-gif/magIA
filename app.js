@@ -56,6 +56,7 @@ function renderResult(){
  const total=activeQuiz.questions.length;
  const score=activeQuiz.questions.reduce((sum,q,i)=>sum+(answers[i]===q.correct?1:0),0);
  const pct=Math.round(score/total*100);
+ recordQuizResult(Object.keys(quizSets).find(key=>quizSets[key]===activeQuiz),score,total);
  const title=score===total?"Jornada brilhante!":score>=Math.ceil(total/2)?"Você avançou em suas descobertas!":"Toda descoberta começa com uma pergunta.";
  const sources=(activeQuiz.sources||[]).map(source=>'<a class="quiz-source-link" href="'+source.url+'" target="_blank" rel="noopener noreferrer"><span>↗</span><div><b>'+source.name+'</b><small>'+source.detail+'</small></div></a>').join('');
  const sourceSection=sources?'<section class="quiz-source-section"><div class="quiz-question-label"><span>✦ FONTES E PESQUISAS</span><span>REFERÊNCIAS OFICIAIS</span></div>'+sources+'</section>':'';
@@ -90,7 +91,50 @@ const iaSources = [
  {name:"UNESCO — Referencial de competências em IA para estudantes (2024)",detail:"12 competências em quatro dimensões: visão centrada no ser humano, ética, técnicas e aplicações, e concepção de sistemas.",url:"https://www.unesco.org/en/articles/ai-competency-framework-students"},
  {name:"Stanford HAI — AI Index 2025: Educação",detail:"Nos EUA, 81% dos professores de ciência da computação consultados concordaram que IA deve integrar a formação básica em computação; menos da metade se sentia preparada para ensiná-la.",url:"https://hai.stanford.edu/ai-index/2025-ai-index-report/education"}
 ];
+const LEARNING_STATS_KEY="magia-learning-stats-v1";
 const statTracks=$("#statTracks"),statQuestions=$("#statQuestions");
+function readLearningStats(){
+ try{
+  const raw=JSON.parse(localStorage.getItem(LEARNING_STATS_KEY)||"{}");
+  const clean={};
+  ["ia","bullying","identidade"].forEach(key=>{
+   const item=raw[key]||{};
+   clean[key]={count:Math.max(0,Number(item.count)||0),correct:Math.max(0,Number(item.correct)||0),questions:Math.max(0,Number(item.questions)||0),best:Math.max(0,Math.min(100,Number(item.best)||0))};
+  });
+  return clean;
+ }catch{return {ia:{count:0,correct:0,questions:0,best:0},bullying:{count:0,correct:0,questions:0,best:0},identidade:{count:0,correct:0,questions:0,best:0}};}
+}
+function renderLearningStats(){
+ const host=$("#learningStatsGrid");if(!host)return;
+ const stats=readLearningStats(),labels={ia:"Inteligência artificial",bullying:"Bullying e convivência",identidade:"Identidade e respeito"};
+ const items=Object.keys(labels).map(key=>({key,label:labels[key],...stats[key]}));
+ const attempts=items.reduce((sum,item)=>sum+item.count,0);
+ const completed=items.filter(item=>item.count>0).length;
+ const correct=items.reduce((sum,item)=>sum+item.correct,0);
+ const questions=items.reduce((sum,item)=>sum+item.questions,0);
+ const average=questions?Math.round(correct/questions*100):null;
+ const completedEl=$("#learningCompleted"),attemptsEl=$("#learningAttempts"),averageEl=$("#learningAverage");
+ if(completedEl)completedEl.textContent=String(completed).padStart(2,"0");
+ if(attemptsEl)attemptsEl.textContent=String(attempts).padStart(2,"0");
+ if(averageEl)averageEl.textContent=average===null?"—":average+"%";
+ host.innerHTML=items.map(item=>{
+  const rate=item.questions?Math.round(item.correct/item.questions*100):0;
+  return '<article class="learning-stat-row"><div class="learning-stat-top"><div><span class="learning-stat-dot '+item.key+'"></span><b>'+item.label+'</b></div><small>'+item.count+' '+(item.count===1?"jornada":"jornadas")+'</small></div><div class="learning-stat-track"><span style="width:'+rate+'%"></span></div><div class="learning-stat-bottom"><span>'+(item.questions?rate+"% de acertos":"Ainda não iniciado")+'</span><span>'+(item.count?"Melhor resultado: "+item.best+"%":"Comece quando quiser")+'</span></div></article>';
+ }).join("");
+}
+function recordQuizResult(key,score,total){
+ const stats=readLearningStats(),item=stats[key];
+ if(!item||!Number.isFinite(score)||!Number.isFinite(total)||total<=0)return;
+ item.count++;item.correct+=score;item.questions+=total;item.best=Math.max(item.best,Math.round(score/total*100));
+ try{localStorage.setItem(LEARNING_STATS_KEY,JSON.stringify(stats));}catch{}
+ renderLearningStats();
+}
+if(statTracks)statTracks.textContent=String(1+Object.keys(quizSets).filter(key=>key!=="ia").length).padStart(2,"0");
+if(statQuestions)statQuestions.textContent=String(iaQuestions.length+quizSets.bullying.questions.length+quizSets.identidade.questions.length);
+renderLearningStats();
+const clearLearningStats=$("#clearLearningStats");
+if(clearLearningStats)clearLearningStats.addEventListener("click",()=>{try{localStorage.removeItem(LEARNING_STATS_KEY);}catch{}renderLearningStats();});
+
 if(statTracks)statTracks.textContent=String(1+Object.keys(quizSets).filter(key=>key!=="ia").length).padStart(2,"0");
 if(statQuestions)statQuestions.textContent=String(iaQuestions.length+quizSets.bullying.questions.length+quizSets.identidade.questions.length);
 let iaStep=0,iaAnswers=[];
@@ -129,6 +173,7 @@ function renderIAQuestion(){
 }
 function renderIAResult(){
  const total=iaQuestions.length,score=iaQuestions.reduce((n,q,i)=>n+(iaAnswers[i]===q.c?1:0),0),pct=Math.round(score/total*100);
+ recordQuizResult("ia",score,total);
  const label=score>=Math.ceil(total*.875)?"OLHAR CRÍTICO EM AÇÃO":score>=Math.ceil(total*.625)?"CURIOSIDADE BEM DIRECIONADA":"PRIMEIRAS DESCOBERTAS";
  const msg=score>=7?"Você identificou pontos essenciais para usar IA com responsabilidade. Continue conferindo, questionando e aprendendo.":score>=5?"Você já reconhece várias escolhas importantes. Revise os pontos abaixo e siga explorando.":"Tudo certo: aprender é justamente descobrir o que ainda não sabíamos. Veja o que cada etapa ensinou e leve essas ideias para a escola.";
  const rows=iaQuestions.map((q,i)=>{const correct=iaAnswers[i]===q.c;const picked=q.a[iaAnswers[i]]??"Resposta não registrada";return '<div class="ia-report-row"><span class="'+(correct?"row-ok":"row-review")+'">'+(correct?"✓":"↗")+'</span><div class="ia-report-row-content"><b>ETAPA '+String(i+1).padStart(2,"0")+' · '+q.topic+'</b><div class="ia-review-answer"><small>SUA RESPOSTA</small><span class="'+(correct?"answer-is-correct":"answer-needs-review")+'">'+picked+'</span></div>'+(correct?'':'<div class="ia-review-answer"><small>RESPOSTA INDICADA</small><span class="answer-is-correct">'+q.a[q.c]+'</span></div>')+'<p>'+q.why+'</p></div></div>';}).join("");
