@@ -195,5 +195,5 @@ Continuação executada na branch `feat/magia-2-stage-3-discovery-quizzes`, sem 
 
 - Adicionado `scripts/validate-magia.mjs`, sem dependências externas, para verificar sintaxe do JavaScript, oito perguntas da trilha de IA, separação entre Magnetor e companheira de IA, segurança do nome de perfil, limites das estatísticas, foco acessível, semântica ARIA, responsividade, movimento reduzido, fontes HTTPS e existência dos arquivos essenciais do Service Worker.
 - Adicionado `.github/workflows/magia-validation.yml` para executar a validação em pull requests e pushes da branch de trabalho/produção, além de permitir acionamento manual.
-- A automação está preparada no branch; é necessário aguardar o GitHub Actions executar e conferir o resultado real antes de considerar a checagem automatizada aprovada.
+- A automação executou no GitHub Actions: a validação estática passou no commit `0d757d8caa4385a507f6b05cc44545f9daa097f4` (execução push nº 4). A execução associada ao pull request também concluiu a etapa de validação com sucesso; o fechamento do job estava em andamento na última consulta.
 - Nenhum merge, alteração na `main` ou deploy no Render foi realizado.
