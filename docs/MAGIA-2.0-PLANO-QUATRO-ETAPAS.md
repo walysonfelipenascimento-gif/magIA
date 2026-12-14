@@ -125,11 +125,24 @@ Critério de aceite: nenhum item crítico pendente; commit de produção e deplo
 
 - Etapa 1: concluída — inventário, auditoria, arquitetura de implementação, critérios de aceite e branch de trabalho definidos.
 - Etapa 2: em revisão — implementação criada em `feat/magia-2-stage-2-ai-quiz`; abertura holográfica, renderização de perguntas, cartões de resposta, cérebro SVG animado, estados de interação, layout responsivo, relatório com cérebro e cache PWA v7 implementados; revisão funcional e visual real ainda pendente.
-- Etapa 3: não iniciada.
+- Etapa 3: em implementação — branch `feat/magia-2-stage-3-discovery-quizzes`, empilhada sobre a implementação da Etapa 2; revisão visual e validação completa ainda pendentes.
 - Etapa 4: não iniciada para a versão magIA 2.0.
 - Última referência de produção confirmada: commit `09a90b340689240bb8824e058d0c4a40bb014e19`, deploy `dep-dcg2l9bncjis73elho4g` (LIVE na consulta de 14/12/2026).
 
 ## Registro de implementação da Etapa 2 (14/12/2026)\n\nBranch: `feat/magia-2-stage-2-ai-quiz`.\n\n- `app.js`: substituídos os renderizadores de abertura e perguntas do quiz IA por uma composição holográfica com cérebro SVG vetorial, órbitas, halo, painéis de contexto e estados (curioso, atento, pensando e celebrando). A personagem existente acompanha o cérebro no fluxo IA; o relatório final também recebe o cérebro holográfico. As oito perguntas originais, alternativas, explicações, curiosidades e fontes foram preservadas. O avanço usa `iaQuestions.length`, sem assumir índice final fixo.\n- `styles.css`: adicionada camada visual exclusiva `.ia-cosmos`, com fundo azul-marinho, luz ciano/violeta, cartões de vidro, entrada escalonada das alternativas, hover/seleção, painel de companheira, layouts responsivos e `prefers-reduced-motion`.\n- `sw.js`: cache atualizado para `magia-shell-v7`.\n- Validação executada: parse completo do JavaScript com `new Function`; confirmada existência de oito etapas; confirmado que os renderizadores da investigação usam o cérebro SVG e que a camada CSS mobile/reduced-motion está presente.\n- Revisão adicional: o relatório agora mostra a resposta escolhida e, quando necessário, a resposta indicada; os rótulos do relatório usam `q.topic` para permanecer iguais aos das perguntas; pontuação e total usam `iaQuestions.length` em vez de depender de `/8` fixo.
-- Pendências antes de aprovar: executar fluxo completo no navegador real (apresentação → oito respostas → relatório → refazer/fechar), inspecionar celular/desktop e corrigir qualquer problema visual ou funcional. A implementação não está publicada no Render. A revisão estática adicional identificou e corrigiu no branch a ausência da alternativa escolhida/resposta indicada no relatório e a divergência de rótulos entre perguntas e relatório; validação visual ponta a ponta ainda pendente.\n\n## Como retomar em outra conversa
+- Pendências antes de aprovar: executar fluxo completo no navegador real (apresentação → oito respostas → relatório → refazer/fechar), inspecionar celular/desktop e corrigir qualquer problema visual ou funcional. A implementação não está publicada no Render. A revisão estática adicional identificou e corrigiu no branch a ausência da alternativa escolhida/resposta indicada no relatório e a divergência de rótulos entre perguntas e relatório; validação visual ponta a ponta ainda pendente.\n\n
+## Registro inicial da Etapa 3 (14/12/2026)
+
+Branch: `feat/magia-2-stage-3-discovery-quizzes` (baseada na branch da Etapa 2; não mesclada).
+
+- `app.js`: fluxo genérico de Bullying e Identidade reconstruído para usar Magnetor como guia da jornada, com presença visual abstrata de energia/órbita, sem inventar uma nova aparência física para o personagem. A personagem/companheira holográfica da investigação de IA foi restaurada e permanece exclusiva do quiz de IA.
+- Perguntas genéricas: estados de seleção e resposta, indicação visual de alternativa correta/incorreta, explicação após a escolha, avanço controlado e relatório final com resposta escolhida, resposta indicada e justificativa.
+- `index.html`: adicionada seção “Descobrir é um caminho”, explicando as etapas Perguntar, Compreender e Levar adiante; contadores de trilhas e perguntas são preenchidos a partir dos dados reais.
+- `styles.css`: identidade visual roxo/lilás/ciano aplicada ao fluxo Magnetor, com cartões, estados, animações, layout responsivo e suporte a movimento reduzido.
+- `sw.js`: cache PWA atualizado para `magia-shell-v8`.
+- Validação estática inicial: parse do JavaScript aprovado; renderizadores genéricos usam Magnetor e não chamam a personagem da IA; renderizadores holográficos da IA continuam presentes; revisão de respostas, seção de descoberta, estilos mobile e movimento reduzido confirmados.
+- Pendências: percorrer os quizzes no navegador real em desktop e celular; conferir visualmente a integração do Magnetor com a referência original do projeto; revisar conteúdos e fontes das trilhas; somente depois fechar a Etapa 3.
+
+## Como retomar em outra conversa
 
 Abrir este arquivo primeiro e continuar a etapa que estiver marcada como em andamento. Não recomeçar o planejamento, não resumir os requisitos em algo genérico e não marcar etapas como concluídas sem evidências.
