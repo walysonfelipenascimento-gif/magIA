@@ -81,6 +81,7 @@
 .ia-report-row>span{width:24px;height:24px;flex:none;border-radius:7px;display:grid;place-items:center;font-size:12px}
 .row-ok{background:#174d42;color:#7be4bd}.row-review{background:#493d68;color:#d2b5ff}
 .ia-report-row b{font-size:8px;letter-spacing:1px;color:#cfc8df}.ia-report-row p{font-size:10px;line-height:1.6;color:#9993aa;margin:6px 0 0}
+.ia-report-row-content{min-width:0;flex:1}.ia-review-answer{display:grid;gap:4px;margin-top:9px;padding:8px 10px;border:1px solid #ffffff12;border-radius:8px;background:#ffffff06}.ia-review-answer small{font-size:7px;font-weight:800;letter-spacing:1.2px;color:#8e89a3}.ia-review-answer span{font-size:10px;line-height:1.55;color:#c8c2d5}.ia-review-answer .answer-is-correct{color:#8ce8c6}.ia-review-answer .answer-needs-review{color:#d7c5ff}
 .ia-awareness{display:grid;grid-template-columns:52px 1fr;gap:18px;padding:25px;margin-top:34px;border:1px solid #4dd6df3b;border-radius:14px;background:linear-gradient(110deg,#6744aa2b,#1d6d7826)}
 .ia-awareness-icon{width:44px;height:44px;border-radius:13px;background:#8762d24a;display:grid;place-items:center;font-size:22px;color:#cdbaff}
 .ia-awareness .ia-section-heading{border:0;padding:0}.ia-awareness h2{font:600 21px/1.25 var(--display);margin:13px 0}.ia-awareness p{font-size:11px;line-height:1.8;color:#b1abc1;margin:0}
