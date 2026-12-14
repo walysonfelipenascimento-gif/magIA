@@ -12,6 +12,21 @@ const quizSets = {
     {q:"É possível ter dúvidas sobre sentimentos ou identidade?",a:["Sim. Cada pessoa tem seu tempo para compreender a si mesma","Não, todas as pessoas precisam ter respostas imediatas","Só durante uma idade específica","Isso significa que há algo errado"],correct:0,why:"Dúvidas e descobertas podem fazer parte da experiência humana. Não existe obrigação de escolher um rótulo ou compartilhar algo antes de se sentir confortável."},
     {q:"Qual atitude demonstra respeito à diversidade?",a:["Fazer piadas sobre diferenças","Pressionar alguém a se explicar","Respeitar limites, privacidade e a forma como cada pessoa se apresenta","Espalhar informações pessoais"],correct:2,why:"Respeito envolve escuta, privacidade, consentimento e não discriminação."}]}
 };
+
+// Conteúdo de apoio e fontes oficiais das trilhas que usam Magnetor.
+quizSets.bullying.questions[0].fact="A legislação brasileira define o bullying como intimidação sistemática, com repetição e desequilíbrio de poder.";
+quizSets.bullying.questions[1].fact="Pedir apoio a um adulto de confiança ajuda a escola a agir sem deixar a responsabilidade sobre quem presencia a situação.";
+quizSets.bullying.questions[2].fact="A Lei nº 14.811/2024 passou a tratar especificamente da intimidação sistemática virtual (cyberbullying) na legislação brasileira.";
+quizSets.bullying.sources=[
+ {name:"Lei nº 13.185/2015 — Programa de Combate à Intimidação Sistemática",detail:"Texto oficial da lei brasileira que institui medidas de prevenção e combate ao bullying.",url:"https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13185.htm"},
+ {name:"Lei nº 14.811/2024 — Proteção de crianças e adolescentes",detail:"Texto oficial com disposições sobre bullying e cyberbullying.",url:"https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14811.htm"}
+];
+quizSets.identidade.questions[0].fact="O Estatuto da Criança e do Adolescente protege a identidade, a autonomia, os valores e as ideias de crianças e adolescentes.";
+quizSets.identidade.questions[1].fact="Cada pessoa tem seu próprio tempo. Um quiz não pode determinar ou impor a identidade de ninguém.";
+quizSets.identidade.questions[2].fact="Respeitar a diversidade também significa proteger a privacidade e não pressionar alguém a se explicar.";
+quizSets.identidade.sources=[
+ {name:"Estatuto da Criança e do Adolescente — Lei nº 8.069/1990",detail:"O artigo 17 protege a integridade moral, a identidade, a autonomia, os valores, as ideias e as crenças.",url:"https://www.planalto.gov.br/ccivil_03/leis/l8069.htm"}
+];
 let activeQuiz=null,questionIndex=0,answers=[],visitor={name:"",school:""};
 const $=s=>document.querySelector(s);
 const quizDialog=$("#quizDialog"),profileDialog=$("#profileDialog"),quizContent=$("#quizContent");
@@ -27,7 +42,7 @@ function magnetorMarkup(state, message, label){
 function renderQuestion(){
  const q=activeQuiz.questions[questionIndex],chosen=answers[questionIndex],total=activeQuiz.questions.length;
  const progress=Math.round((questionIndex+1)/total*100),isAnswered=chosen!==undefined,isCorrect=isAnswered&&chosen===q.correct;
- const feedback=isAnswered?'<div class="quiz-learning-note '+(isCorrect?'is-correct':'needs-review')+'"><b>'+(isCorrect?'✦ BOA DESCOBERTA':'✦ VAMOS APRENDER COM ISSO')+'</b><p>'+(isCorrect?'Você identificou a alternativa correta. ':'Sua escolha foi registrada. A resposta indicada é: <strong>'+q.a[q.correct]+'</strong>. ')+q.why+'</p></div>':'';
+ const feedback=isAnswered?'<div class="quiz-learning-note '+(isCorrect?'is-correct':'needs-review')+'"><b>'+(isCorrect?'✦ BOA DESCOBERTA':'✦ VAMOS APRENDER COM ISSO')+'</b><p>'+(isCorrect?'Você identificou a alternativa correta. ':'Sua escolha foi registrada. A resposta indicada é: <strong>'+q.a[q.correct]+'</strong>. ')+q.why+'</p></div>'+(q.fact?'<div class="quiz-fact"><b>✦ CURIOSIDADE</b><p>'+q.fact+'</p></div>':''):'';
  const options=q.a.map((answer,i)=>{
   const selected=chosen===i,correct=i===q.correct;
   const state=isAnswered?(correct?'answer-correct':(selected?'answer-incorrect':'answer-muted')):'';
@@ -42,11 +57,13 @@ function renderResult(){
  const score=activeQuiz.questions.reduce((sum,q,i)=>sum+(answers[i]===q.correct?1:0),0);
  const pct=Math.round(score/total*100);
  const title=score===total?"Jornada brilhante!":score>=Math.ceil(total/2)?"Você avançou em suas descobertas!":"Toda descoberta começa com uma pergunta.";
+ const sources=(activeQuiz.sources||[]).map(source=>'<a class="quiz-source-link" href="'+source.url+'" target="_blank" rel="noopener noreferrer"><span>↗</span><div><b>'+source.name+'</b><small>'+source.detail+'</small></div></a>').join('');
+ const sourceSection=sources?'<section class="quiz-source-section"><div class="quiz-question-label"><span>✦ FONTES E PESQUISAS</span><span>REFERÊNCIAS OFICIAIS</span></div>'+sources+'</section>':'';
  const details=activeQuiz.questions.map((q,i)=>{
   const correct=answers[i]===q.correct;
-  return '<article class="quiz-result-row '+(correct?'result-correct':'result-review')+'"><span class="quiz-result-mark">'+(correct?'✓':'↗')+'</span><div class="quiz-result-copy"><b>ETAPA '+String(i+1).padStart(2,'0')+' · '+(correct?'RESPOSTA CORRETA':'PONTO PARA REVISAR')+'</b><h3>'+q.q+'</h3><div class="quiz-review-answer"><small>SUA RESPOSTA</small><p>'+q.a[answers[i]]+'</p></div>'+(correct?'':'<div class="quiz-review-answer correct-answer"><small>RESPOSTA INDICADA</small><p>'+q.a[q.correct]+'</p></div>')+'<p class="quiz-result-explanation">'+q.why+'</p></div></article>';
+  return '<article class="quiz-result-row '+(correct?'result-correct':'result-review')+'"><span class="quiz-result-mark">'+(correct?'✓':'↗')+'</span><div class="quiz-result-copy"><b>ETAPA '+String(i+1).padStart(2,'0')+' · '+(correct?'RESPOSTA CORRETA':'PONTO PARA REVISAR')+'</b><h3>'+q.q+'</h3><div class="quiz-review-answer"><small>SUA RESPOSTA</small><p>'+q.a[answers[i]]+'</p></div>'+(correct?'':'<div class="quiz-review-answer correct-answer"><small>RESPOSTA INDICADA</small><p>'+q.a[q.correct]+'</p></div>')+'<p class="quiz-result-explanation">'+q.why+'</p>'+(q.fact?'<div class="quiz-result-fact"><small>✦ CURIOSIDADE</small><p>'+q.fact+'</p></div>':'')+'</div></article>';
  }).join('');
- quizContent.innerHTML='<div class="quiz-experience quiz-result-experience quiz-magnetor-result"><div class="quiz-experience-top"><span class="quiz-kicker">RELATÓRIO DA SUA DESCOBERTA</span><span class="quiz-live"><i></i> JORNADA CONCLUÍDA</span></div><section class="quiz-result-hero">'+magnetorMarkup('celebrating','Você concluiu esta trilha. Leve as descobertas para além do quiz!','MAGNETOR · FIM DESTA JORNADA')+'<div class="quiz-result-score"><strong>'+score+'</strong><span>/ '+total+'</span><div><b>'+pct+'%</b><small>DE RESPOSTAS CORRETAS</small></div></div><div class="quiz-result-meter"><span style="width:'+pct+'%"></span></div><h2>'+title+'</h2><p>Este relatório resume somente as respostas desta atividade. Não define inteligência, personalidade ou capacidade.</p></section><section class="quiz-result-details"><div class="quiz-question-label"><span>✦ REVISÃO COMPLETA</span><span>'+total+' ETAPAS ANALISADAS</span></div>'+details+'<div class="quiz-learning-note magnetor-closing-note"><b>UMA ÚLTIMA DESCOBERTA</b><p>Conhecimento cresce quando fazemos perguntas, verificamos informações e respeitamos diferentes experiências. Continue curioso e compartilhe o que aprendeu com responsabilidade.</p></div><button class="primary-button quiz-next" id="quizAgain">Refazer jornada <span>↻</span></button><button class="skip-button" id="quizDone">Voltar para a página inicial</button></section></div>';
+ quizContent.innerHTML='<div class="quiz-experience quiz-result-experience quiz-magnetor-result"><div class="quiz-experience-top"><span class="quiz-kicker">RELATÓRIO DA SUA DESCOBERTA</span><span class="quiz-live"><i></i> JORNADA CONCLUÍDA</span></div><section class="quiz-result-hero">'+magnetorMarkup('celebrating','Você concluiu esta trilha. Leve as descobertas para além do quiz!','MAGNETOR · FIM DESTA JORNADA')+'<div class="quiz-result-score"><strong>'+score+'</strong><span>/ '+total+'</span><div><b>'+pct+'%</b><small>DE RESPOSTAS CORRETAS</small></div></div><div class="quiz-result-meter"><span style="width:'+pct+'%"></span></div><h2>'+title+'</h2><p>Este relatório resume somente as respostas desta atividade. Não define inteligência, personalidade ou capacidade.</p></section><section class="quiz-result-details"><div class="quiz-question-label"><span>✦ REVISÃO COMPLETA</span><span>'+total+' ETAPAS ANALISADAS</span></div>'+details+sourceSection+'<div class="quiz-learning-note magnetor-closing-note"><b>UMA ÚLTIMA DESCOBERTA</b><p>Conhecimento cresce quando fazemos perguntas, verificamos informações e respeitamos diferentes experiências. Continue curioso e compartilhe o que aprendeu com responsabilidade.</p></div><button class="primary-button quiz-next" id="quizAgain">Refazer jornada <span>↻</span></button><button class="skip-button" id="quizDone">Voltar para a página inicial</button></section></div>';
  $("#quizAgain").addEventListener("click",()=>openQuiz(Object.keys(quizSets).find(key=>quizSets[key]===activeQuiz)));
  $("#quizDone").addEventListener("click",()=>quizDialog.close());
 }
