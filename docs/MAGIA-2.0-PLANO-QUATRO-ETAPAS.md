@@ -125,11 +125,75 @@ Critério de aceite: nenhum item crítico pendente; commit de produção e deplo
 
 - Etapa 1: concluída — inventário, auditoria, arquitetura de implementação, critérios de aceite e branch de trabalho definidos.
 - Etapa 2: em revisão — implementação criada em `feat/magia-2-stage-2-ai-quiz`; abertura holográfica, renderização de perguntas, cartões de resposta, cérebro SVG animado, estados de interação, layout responsivo, relatório com cérebro e cache PWA v7 implementados; revisão funcional e visual real ainda pendente.
-- Etapa 3: não iniciada.
-- Etapa 4: não iniciada para a versão magIA 2.0.
+- Etapa 3: em implementação — branch `feat/magia-2-stage-3-discovery-quizzes`, empilhada sobre a implementação da Etapa 2; revisão visual e validação completa ainda pendentes.
+- Etapa 4: em andamento — hardening de dados, acessibilidade, foco e cache revisados estaticamente; inspeção visual em navegador e testes ponta a ponta ainda pendentes.
 - Última referência de produção confirmada: commit `09a90b340689240bb8824e058d0c4a40bb014e19`, deploy `dep-dcg2l9bncjis73elho4g` (LIVE na consulta de 14/12/2026).
 
-## Registro de implementação da Etapa 2 (14/12/2026)\n\nBranch: `feat/magia-2-stage-2-ai-quiz`.\n\n- `app.js`: substituídos os renderizadores de abertura e perguntas do quiz IA por uma composição holográfica com cérebro SVG vetorial, órbitas, halo, painéis de contexto e estados (curioso, atento, pensando e celebrando). A personagem existente acompanha o cérebro no fluxo IA; o relatório final também recebe o cérebro holográfico. As oito perguntas originais, alternativas, explicações, curiosidades e fontes foram preservadas. O avanço usa `iaQuestions.length`, sem assumir índice final fixo.\n- `styles.css`: adicionada camada visual exclusiva `.ia-cosmos`, com fundo azul-marinho, luz ciano/violeta, cartões de vidro, entrada escalonada das alternativas, hover/seleção, painel de companheira, layouts responsivos e `prefers-reduced-motion`.\n- `sw.js`: cache atualizado para `magia-shell-v7`.\n- Validação executada: parse completo do JavaScript com `new Function`; confirmada existência de oito etapas; confirmado que os renderizadores da investigação usam o cérebro SVG e que a camada CSS mobile/reduced-motion está presente.\n- Revisão adicional: o relatório agora mostra a resposta escolhida e, quando necessário, a resposta indicada; os rótulos do relatório usam `q.topic` para permanecer iguais aos das perguntas; pontuação e total usam `iaQuestions.length` em vez de depender de `/8` fixo.
-- Pendências antes de aprovar: executar fluxo completo no navegador real (apresentação → oito respostas → relatório → refazer/fechar), inspecionar celular/desktop e corrigir qualquer problema visual ou funcional. A implementação não está publicada no Render. A revisão estática adicional identificou e corrigiu no branch a ausência da alternativa escolhida/resposta indicada no relatório e a divergência de rótulos entre perguntas e relatório; validação visual ponta a ponta ainda pendente.\n\n## Como retomar em outra conversa
+## Registro de implementação da Etapa 2 (14/12/2026)
+
+Branch: `feat/magia-2-stage-2-ai-quiz`.
+
+- `app.js`: substituídos os renderizadores de abertura e perguntas do quiz IA por uma composição holográfica com cérebro SVG vetorial, órbitas, halo, painéis de contexto e estados (curioso, atento, pensando e celebrando). A personagem existente acompanha o cérebro no fluxo IA; o relatório final também recebe o cérebro holográfico. As oito perguntas originais, alternativas, explicações, curiosidades e fontes foram preservadas. O avanço usa `iaQuestions.length`, sem assumir índice final fixo.
+- `styles.css`: adicionada camada visual exclusiva `.ia-cosmos`, com fundo azul-marinho, luz ciano/violeta, cartões de vidro, entrada escalonada das alternativas, hover/seleção, painel de companheira, layouts responsivos e `prefers-reduced-motion`.
+- `sw.js`: cache atualizado para `magia-shell-v7`.
+- Validação executada: parse completo do JavaScript com `new Function`; confirmada existência de oito etapas; confirmado que os renderizadores da investigação usam o cérebro SVG e que a camada CSS mobile/reduced-motion está presente.
+- Revisão adicional: o relatório agora mostra a resposta escolhida e, quando necessário, a resposta indicada; os rótulos do relatório usam `q.topic` para permanecer iguais aos das perguntas; pontuação e total usam `iaQuestions.length` em vez de depender de `/8` fixo.
+- Pendências antes de aprovar: executar fluxo completo no navegador real (apresentação → oito respostas → relatório → refazer/fechar), inspecionar celular/desktop e corrigir qualquer problema visual ou funcional. A implementação não está publicada no Render. A revisão estática adicional identificou e corrigiu no branch a ausência da alternativa escolhida/resposta indicada no relatório e a divergência de rótulos entre perguntas e relatório; validação visual ponta a ponta ainda pendente.
+
+
+## Registro inicial da Etapa 3 (14/12/2026)
+
+Branch: `feat/magia-2-stage-3-discovery-quizzes` (baseada na branch da Etapa 2; não mesclada).
+
+- `app.js`: fluxo genérico de Bullying e Identidade reconstruído para usar Magnetor como guia da jornada, com presença visual abstrata de energia/órbita, sem inventar uma nova aparência física para o personagem. A personagem/companheira holográfica da investigação de IA foi restaurada e permanece exclusiva do quiz de IA.
+- Perguntas genéricas: estados de seleção e resposta, indicação visual de alternativa correta/incorreta, explicação após a escolha, avanço controlado e relatório final com resposta escolhida, resposta indicada e justificativa.
+- Conteúdo educativo: seis curiosidades (três por trilha) exibidas após as respostas e novamente no relatório; Bullying conta com duas referências legais oficiais do Planalto e Identidade com referência ao ECA (art. 17). Os links aparecem no relatório final.
+- `index.html`: adicionada seção “Descobrir é um caminho”, explicando as etapas Perguntar, Compreender e Levar adiante; contadores de trilhas e perguntas são preenchidos a partir dos dados reais.
+- `styles.css`: identidade visual roxo/lilás/ciano aplicada ao fluxo Magnetor, com cartões, estados, animações, layout responsivo e suporte a movimento reduzido.
+- `sw.js`: cache PWA atualizado para `magia-shell-v8`.
+- Validação estática inicial: parse do JavaScript aprovado; renderizadores genéricos usam Magnetor e não chamam a personagem da IA; renderizadores holográficos da IA continuam presentes; revisão de respostas, seção de descoberta, estilos mobile e movimento reduzido confirmados.
+- Pendências: percorrer os quizzes no navegador real em desktop e celular; conferir visualmente a integração do Magnetor com a referência original do projeto; revisar conteúdos e fontes das trilhas; somente depois fechar a Etapa 3.
+
+## Continuação da Etapa 3 — Explorar, Curiosidades, Estatísticas e Fontes (14/12/2026)
+
+- `index.html`: navegação ampliada com atalhos para Curiosidades e Estatísticas; adicionadas as seções de curiosidades em destaque, painel de progresso e biblioteca de fontes.
+- `app.js`: curiosidades da página inicial são derivadas dos próprios dados dos quizzes, evitando manter uma segunda cópia do conteúdo. Cada cartão leva à referência correspondente.
+- Painel de estatísticas: registra somente totais agregados de jornadas, respostas e melhor percentual por trilha. O armazenamento usa `localStorage` neste dispositivo; não grava nome, escola, respostas individuais ou dados em servidor. Inclui ação para limpar as estatísticas.
+- Painel apresenta trilhas concluídas, total de jornadas, aproveitamento agregado e barras por tema (IA, Bullying e Identidade). Os registros são atualizados ao concluir cada relatório.
+- Biblioteca de fontes: seis links diretos para documentos e pesquisas (UNESCO 2023, UNESCO 2024, Leis nº 13.185/2015 e nº 14.811/2024, ECA e Stanford HAI AI Index 2025), com abertura segura em nova aba.
+- `styles.css`: cartões de curiosidades, estatísticas e fontes com identidade azul-violeta-ciano, layouts responsivos e suporte a movimento reduzido.
+- `sw.js`: cache PWA atualizado para `magia-shell-v9`.
+- Validação estática desta continuação: parse de JavaScript aprovado; três pontos de registro (IA, Bullying e Identidade); seção e alvos do painel presentes; seis links de fonte com `rel="noopener noreferrer"`; responsividade e movimento reduzido presentes.
+- Não foi feita inspeção visual em navegador, merge ou deploy. A Etapa 2 e a Etapa 3 continuam em revisão.
+
+## Como retomar em outra conversa
 
 Abrir este arquivo primeiro e continuar a etapa que estiver marcada como em andamento. Não recomeçar o planejamento, não resumir os requisitos em algo genérico e não marcar etapas como concluídas sem evidências.
+
+
+## Início da Etapa 4 — robustez e acessibilidade (14/12/2026)
+
+Continuação executada na branch `feat/magia-2-stage-3-discovery-quizzes`, sem alterar `main` e sem publicar no Render.
+
+- Corrigido o fallback da imagem da trilha Identidade: o código anterior tentava carregar exatamente a mesma URL quando a imagem falhava, podendo repetir o evento de erro indefinidamente. O fallback repetitivo foi removido.
+- As três imagens dos cartões de trilha agora usam carregamento tardio (`loading="lazy"`) e decodificação assíncrona para reduzir trabalho inicial da página.
+- Barras de progresso dos quizzes de Magnetor e IA agora expõem semântica de progresso para leitores de tela, com rótulo e valor de 0 a 100.
+- Barra de aproveitamento por trilha no painel de estatísticas também expõe seu valor acessível.
+- Os títulos das perguntas recebem foco após a atualização de cada etapa, ajudando a orientar a navegação por teclado e tecnologias assistivas.
+- Validação estática após as alterações: parse completo de `app.js` aprovado; fallback repetitivo ausente; três imagens com lazy loading; semântica ARIA das três famílias de progresso confirmada; foco das perguntas confirmado; Magnetor preservado no fluxo genérico e personagem/companheira da IA ausente dos quizzes genéricos; cache do Service Worker permanece em `magia-shell-v9`.
+- Ainda pendente: inspeção real no navegador em desktop e celular, execução ponta a ponta dos três quizzes, revisão visual do Magnetor contra a referência original, merge e confirmação do commit LIVE no Render.
+## Continuação da Etapa 4 — robustez de dados e foco acessível (14/12/2026)
+
+- O nome opcional informado no perfil agora é inserido com textContent e elementos DOM criados explicitamente, em vez de interpolado em innerHTML. Isso evita que texto digitado seja interpretado como marcação HTML.
+- A leitura das estatísticas locais agora valida o formato do objeto, aceita somente números finitos, limita valores extremos e impede que o total de respostas corretas ultrapasse o total de questões.
+- Ao abrir um quiz, o foco do teclado é direcionado ao título da experiência depois que o diálogo está aberto; antes disso, o foco tentado durante a renderização poderia não surtir efeito.
+- Ao concluir os quizzes de Magnetor e IA, o foco passa para o título do relatório.
+- A barra de aproveitamento do relatório genérico agora informa seu percentual como região de progresso acessível.
+- Validação estática após as alterações: parse de JavaScript aprovado com new Function; pontos de inserção confirmados; nenhuma alteração em main, nenhum merge e nenhum deploy.
+- A validação em navegador real continua pendente, inclusive inspeção visual e teste ponta a ponta em celular e desktop.
+## Preparação de validação automatizada (14/12/2026)
+
+- Adicionado `scripts/validate-magia.mjs`, sem dependências externas, para verificar sintaxe do JavaScript, oito perguntas da trilha de IA, separação entre Magnetor e companheira de IA, segurança do nome de perfil, limites das estatísticas, foco acessível, semântica ARIA, responsividade, movimento reduzido, fontes HTTPS e existência dos arquivos essenciais do Service Worker.
+- Adicionado `.github/workflows/magia-validation.yml` para executar a validação em pull requests e pushes da branch de trabalho/produção, além de permitir acionamento manual.
+- A automação executou no GitHub Actions: a validação estática passou no commit `0d757d8caa4385a507f6b05cc44545f9daa097f4` (execução push nº 4). A execução associada ao pull request também concluiu a etapa de validação com sucesso; o fechamento do job estava em andamento na última consulta.
+- Nenhum merge, alteração na `main` ou deploy no Render foi realizado.
