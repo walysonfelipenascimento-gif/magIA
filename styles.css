@@ -605,3 +605,21 @@ body{background:radial-gradient(ellipse at 50% -15%,#32118a 0,transparent 48%),#
  .learning-heading-mark:before,.learning-heading-mark:after{animation:none}
  .source-library .source-logo,.learning-stat-track span{transition:none}
 }
+
+
+/* Stage 3 — featured curiosities linked to their references */
+.curiosities-section{padding-top:62px;padding-bottom:66px}
+.curiosity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.curiosity-card{position:relative;display:flex;flex-direction:column;min-height:220px;padding:21px;border:1px solid #9b7cff3b;border-radius:16px;background:linear-gradient(145deg,#21183fdd,#101c35ed);overflow:hidden;transition:transform .22s,border-color .22s,box-shadow .22s}
+.curiosity-card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,#9b6cff,#e16aff,#5deaff);opacity:.85}
+.curiosity-card:hover{transform:translateY(-4px);border-color:#7eeaff88;box-shadow:0 14px 32px #05091455,0 0 22px #865aff22}
+.curiosity-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.curiosity-card-top span{color:#9f9bb9;font-size:7px;font-weight:800;letter-spacing:1.15px}
+.curiosity-card-top i{width:30px;height:30px;display:grid;place-items:center;border:1px solid #9e82ff66;border-radius:10px;background:#8d69ff18;color:#aefaff;font-size:15px;font-style:normal}
+.curiosity-card h3{margin:19px 0 9px;color:#f1edff;font:600 17px/1.3 var(--display)}
+.curiosity-card p{margin:0 0 17px;color:#aaa5bd;font-size:10px;line-height:1.7}
+.curiosity-card>a{margin-top:auto;color:#81eaff;font-size:7px;font-weight:800;line-height:1.5;letter-spacing:.65px;text-decoration:none}
+.curiosity-card>a:hover{text-decoration:underline}
+.curiosity-card>a:focus-visible{outline:2px solid #69eaff;outline-offset:4px;border-radius:3px}
+@media(max-width:760px){.curiosities-section{padding-top:45px;padding-bottom:48px}.curiosity-grid{grid-template-columns:1fr;gap:10px}.curiosity-card{min-height:0;padding:18px}.curiosity-card h3{margin-top:13px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){.curiosity-card{transition:none}}
