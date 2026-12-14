@@ -2,9 +2,11 @@ name: magIA static quality checks
 
 on:
   pull_request:
+  workflow_dispatch:
   push:
     branches:
       - main
+      - feat/magia-2-stage-3-discovery-quizzes
 
 permissions:
   contents: read
