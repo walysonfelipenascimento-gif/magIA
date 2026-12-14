@@ -72,7 +72,21 @@ function renderResult(){
 document.querySelectorAll("[data-quiz]").forEach(el=>el.addEventListener("click",event=>{event.stopPropagation();openQuiz(el.dataset.quiz);}));
 $("#quizClose").addEventListener("click",()=>quizDialog.close());
 $("#profileOpen").addEventListener("click",()=>profileDialog.showModal());
-$("#saveProfile").addEventListener("click",()=>{visitor.name=$("#visitorName").value.trim();visitor.school=$("#visitorSchool").value.trim();profileDialog.close();$("#profileOpen").innerHTML='<span class="profile-dot"></span><span>'+ (visitor.name?('Olá, '+visitor.name):'Começar')+'</span><span aria-hidden="true">↗</span>';document.querySelector("#explorar").scrollIntoView({behavior:"smooth"})});
+$("#saveProfile").addEventListener("click",()=>{
+ visitor.name=$("#visitorName").value.trim();
+ visitor.school=$("#visitorSchool").value.trim();
+ profileDialog.close();
+ const profileButton=$("#profileOpen");
+ const dot=document.createElement("span");
+ dot.className="profile-dot";
+ const label=document.createElement("span");
+ label.textContent=visitor.name?("Olá, "+visitor.name):"Começar";
+ const arrow=document.createElement("span");
+ arrow.setAttribute("aria-hidden","true");
+ arrow.textContent="↗";
+ profileButton.replaceChildren(dot,label,arrow);
+ document.querySelector("#explorar").scrollIntoView({behavior:"smooth"});
+});
 $("#skipProfile").addEventListener("click",()=>{profileDialog.close();document.querySelector("#explorar").scrollIntoView({behavior:"smooth"})});
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
 
@@ -105,15 +119,19 @@ renderFeaturedCuriosities();
 const LEARNING_STATS_KEY="magia-learning-stats-v1";
 const statTracks=$("#statTracks"),statQuestions=$("#statQuestions");
 function readLearningStats(){
+ const empty={ia:{count:0,correct:0,questions:0,best:0},bullying:{count:0,correct:0,questions:0,best:0},identidade:{count:0,correct:0,questions:0,best:0}};
  try{
   const raw=JSON.parse(localStorage.getItem(LEARNING_STATS_KEY)||"{}");
+  if(!raw||typeof raw!=="object"||Array.isArray(raw))return empty;
   const clean={};
+  const safeCount=value=>Number.isFinite(Number(value))?Math.min(1000000000,Math.max(0,Math.floor(Number(value)))):0;
   ["ia","bullying","identidade"].forEach(key=>{
-   const item=raw[key]||{};
-   clean[key]={count:Math.max(0,Number(item.count)||0),correct:Math.max(0,Number(item.correct)||0),questions:Math.max(0,Number(item.questions)||0),best:Math.max(0,Math.min(100,Number(item.best)||0))};
+   const item=raw[key]&&typeof raw[key]==="object"?raw[key]:{};
+   const questions=safeCount(item.questions);
+   clean[key]={count:safeCount(item.count),correct:Math.min(questions,safeCount(item.correct)),questions,best:Math.min(100,safeCount(item.best))};
   });
   return clean;
- }catch{return {ia:{count:0,correct:0,questions:0,best:0},bullying:{count:0,correct:0,questions:0,best:0},identidade:{count:0,correct:0,questions:0,best:0}};}
+ }catch{return empty;}
 }
 function renderLearningStats(){
  const host=$("#learningStatsGrid");if(!host)return;
@@ -155,6 +173,8 @@ function openQuiz(id){
  if(isFullscreen){iaStep=0;iaAnswers=[];renderIAIntro();}
  else renderQuestion();
  if(!quizDialog.open)quizDialog.showModal();
+ const initialHeading=quizContent.querySelector(".quiz-question, .ia-cosmos-copy h1");
+ if(initialHeading){initialHeading.setAttribute("tabindex","-1");initialHeading.focus();}
 }
 quizDialog.addEventListener("close",()=>quizDialog.classList.remove("is-fullscreen"));
 function iaClose(){quizDialog.close();}
