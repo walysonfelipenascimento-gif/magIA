@@ -126,7 +126,7 @@ Critério de aceite: nenhum item crítico pendente; commit de produção e deplo
 - Etapa 1: concluída — inventário, auditoria, arquitetura de implementação, critérios de aceite e branch de trabalho definidos.
 - Etapa 2: em revisão — implementação criada em `feat/magia-2-stage-2-ai-quiz`; abertura holográfica, renderização de perguntas, cartões de resposta, cérebro SVG animado, estados de interação, layout responsivo, relatório com cérebro e cache PWA v7 implementados; revisão funcional e visual real ainda pendente.
 - Etapa 3: em implementação — branch `feat/magia-2-stage-3-discovery-quizzes`, empilhada sobre a implementação da Etapa 2; revisão visual e validação completa ainda pendentes.
-- Etapa 4: não iniciada para a versão magIA 2.0.
+- Etapa 4: em andamento — hardening de dados, acessibilidade, foco e cache revisados estaticamente; inspeção visual em navegador e testes ponta a ponta ainda pendentes.
 - Última referência de produção confirmada: commit `09a90b340689240bb8824e058d0c4a40bb014e19`, deploy `dep-dcg2l9bncjis73elho4g` (LIVE na consulta de 14/12/2026).
 
 ## Registro de implementação da Etapa 2 (14/12/2026)
