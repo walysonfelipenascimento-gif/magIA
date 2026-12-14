@@ -17,6 +17,10 @@ const $=s=>document.querySelector(s);
 const quizDialog=$("#quizDialog"),profileDialog=$("#profileDialog"),quizContent=$("#quizContent");
 $("#year").textContent=new Date().getFullYear();
 
+function mentorMarkup(mood, message, label){
+ return '<div class="mentor-stage mentor-'+mood+'" role="status" aria-live="polite"><div class="mentor-orbit orbit-one"></div><div class="mentor-orbit orbit-two"></div><div class="mentor-aura"></div><div class="mentor-head"><svg viewBox="0 0 120 120" role="img" aria-label="Personagem holográfico da magIA"><defs><linearGradient id="mentorFace" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b7ffff"/><stop offset=".48" stop-color="#7f8dff"/><stop offset="1" stop-color="#b65bff"/></linearGradient></defs><path d="M26 55c0-25 14-39 34-39s34 14 34 39v13c0 21-15 37-34 37S26 89 26 68V55Z" fill="#17163b" stroke="url(#mentorFace)" stroke-width="3"/><path d="M31 48c11-2 20-10 25-21 10 12 22 18 34 18" fill="none" stroke="#aafaff" stroke-width="4" stroke-linecap="round"/><path class="mentor-eye" d="M42 63h10m16 0h10" stroke="#eaffff" stroke-width="6" stroke-linecap="round"/><path d="M53 78q7 7 14 0" fill="none" stroke="#8ffaff" stroke-width="3" stroke-linecap="round"/><path d="M18 61q-8 0-8 12t13 16m79-28q8 0 8 12t-13 16" fill="none" stroke="#8b70ff" stroke-width="4"/><path d="M60 7v8m-4-4h8" stroke="#b7ffff" stroke-width="2" stroke-linecap="round"/></svg><i class="mentor-spark">✦</i></div><div class="mentor-copy"><span class="mentor-label">'+label+'</span><b>'+message+'</b><span class="mentor-subtitle">MAGIA · NÚCLEO DE DESCOBERTAS</span></div><div class="mentor-signal"><i></i><i></i><i></i><i></i><i></i></div></div>';
+}
+
 function magnetorMarkup(state, message, label){
  return '<div class="magnetor-guide magnetor-'+state+'" role="status" aria-live="polite"><div class="magnetor-emblem" aria-hidden="true"><span>M</span><i>✦</i><b></b></div><div class="magnetor-guide-copy"><span class="magnetor-guide-label">'+label+'</span><strong>'+message+'</strong><small>MAGNETOR · JORNADA DE DESCOBERTAS</small></div><div class="magnetor-guide-signal" aria-hidden="true"><i></i><i></i><i></i></div></div>';
 }
@@ -69,6 +73,9 @@ const iaSources = [
  {name:"UNESCO — Referencial de competências em IA para estudantes (2024)",detail:"12 competências em quatro dimensões: visão centrada no ser humano, ética, técnicas e aplicações, e concepção de sistemas.",url:"https://www.unesco.org/en/articles/ai-competency-framework-students"},
  {name:"Stanford HAI — AI Index 2025: Educação",detail:"Nos EUA, 81% dos professores de ciência da computação consultados concordaram que IA deve integrar a formação básica em computação; menos da metade se sentia preparada para ensiná-la.",url:"https://hai.stanford.edu/ai-index/2025-ai-index-report/education"}
 ];
+const statTracks=$("#statTracks"),statQuestions=$("#statQuestions");
+if(statTracks)statTracks.textContent=String(1+Object.keys(quizSets).filter(key=>key!=="ia").length).padStart(2,"0");
+if(statQuestions)statQuestions.textContent=String(iaQuestions.length+quizSets.bullying.questions.length+quizSets.identidade.questions.length);
 let iaStep=0,iaAnswers=[];
 function openQuiz(id){
  activeQuiz=quizSets[id];if(!activeQuiz)return;
