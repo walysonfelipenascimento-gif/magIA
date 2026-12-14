@@ -37,7 +37,10 @@ function mentorMarkup(mood, message, label){
 }
 
 function magnetorMarkup(state, message, label){
- return '<div class="magnetor-guide magnetor-'+state+'" role="status" aria-live="polite"><div class="magnetor-emblem" aria-hidden="true"><span>M</span><i>✦</i><b></b></div><div class="magnetor-guide-copy"><span class="magnetor-guide-label">'+label+'</span><strong>'+message+'</strong><small>MAGNETOR · JORNADA DE DESCOBERTAS</small></div><div class="magnetor-guide-signal" aria-hidden="true"><i></i><i></i><i></i></div></div>';
+ const quizKey=Object.keys(quizSets).find(key=>quizSets[key]===activeQuiz);
+ const mascot=quizKey==="bullying"?"/assets/mascot-bullying.gif":"/assets/mascot-identity.gif";
+ const alt=quizKey==="bullying"?"Mascote animado da trilha de convivência": "Mascote animado da trilha de identidade";
+ return '<div class="magnetor-guide magnetor-'+state+' mascot-guide mascot-'+quizKey+'" role="status" aria-live="polite"><div class="mascot-visual"><span class="mascot-halo"></span><img class="quiz-mascot-gif" src="'+mascot+'" alt="'+alt+'" width="180" height="180" loading="eager" decoding="async" fetchpriority="high" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="mascot-fallback" hidden aria-hidden="true">✦</span></div><div class="magnetor-guide-copy"><span class="magnetor-guide-label">'+label+'</span><strong>'+message+'</strong><small>MAGNETOR · JORNADA DE DESCOBERTAS</small></div><div class="magnetor-guide-signal" aria-hidden="true"><i></i><i></i><i></i></div></div>';
 }
 function renderQuestion(){
  const q=activeQuiz.questions[questionIndex],chosen=answers[questionIndex],total=activeQuiz.questions.length;
