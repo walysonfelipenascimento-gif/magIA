@@ -144,6 +144,18 @@ Branch: `feat/magia-2-stage-3-discovery-quizzes` (baseada na branch da Etapa 2; 
 - Validação estática inicial: parse do JavaScript aprovado; renderizadores genéricos usam Magnetor e não chamam a personagem da IA; renderizadores holográficos da IA continuam presentes; revisão de respostas, seção de descoberta, estilos mobile e movimento reduzido confirmados.
 - Pendências: percorrer os quizzes no navegador real em desktop e celular; conferir visualmente a integração do Magnetor com a referência original do projeto; revisar conteúdos e fontes das trilhas; somente depois fechar a Etapa 3.
 
+## Continuação da Etapa 3 — Explorar, Curiosidades, Estatísticas e Fontes (14/12/2026)
+
+- `index.html`: navegação ampliada com atalhos para Curiosidades e Estatísticas; adicionadas as seções de curiosidades em destaque, painel de progresso e biblioteca de fontes.
+- `app.js`: curiosidades da página inicial são derivadas dos próprios dados dos quizzes, evitando manter uma segunda cópia do conteúdo. Cada cartão leva à referência correspondente.
+- Painel de estatísticas: registra somente totais agregados de jornadas, respostas e melhor percentual por trilha. O armazenamento usa `localStorage` neste dispositivo; não grava nome, escola, respostas individuais ou dados em servidor. Inclui ação para limpar as estatísticas.
+- Painel apresenta trilhas concluídas, total de jornadas, aproveitamento agregado e barras por tema (IA, Bullying e Identidade). Os registros são atualizados ao concluir cada relatório.
+- Biblioteca de fontes: seis links diretos para documentos e pesquisas (UNESCO 2023, UNESCO 2024, Leis nº 13.185/2015 e nº 14.811/2024, ECA e Stanford HAI AI Index 2025), com abertura segura em nova aba.
+- `styles.css`: cartões de curiosidades, estatísticas e fontes com identidade azul-violeta-ciano, layouts responsivos e suporte a movimento reduzido.
+- `sw.js`: cache PWA atualizado para `magia-shell-v9`.
+- Validação estática desta continuação: parse de JavaScript aprovado; três pontos de registro (IA, Bullying e Identidade); seção e alvos do painel presentes; seis links de fonte com `rel="noopener noreferrer"`; responsividade e movimento reduzido presentes.
+- Não foi feita inspeção visual em navegador, merge ou deploy. A Etapa 2 e a Etapa 3 continuam em revisão.
+
 ## Como retomar em outra conversa
 
 Abrir este arquivo primeiro e continuar a etapa que estiver marcada como em andamento. Não recomeçar o planejamento, não resumir os requisitos em algo genérico e não marcar etapas como concluídas sem evidências.
