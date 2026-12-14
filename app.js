@@ -89,6 +89,34 @@ $("#saveProfile").addEventListener("click",()=>{
  document.querySelector("#explorar").scrollIntoView({behavior:"smooth"});
 });
 $("#skipProfile").addEventListener("click",()=>{profileDialog.close();document.querySelector("#explorar").scrollIntoView({behavior:"smooth"})});
+/* Adaptive device intelligence: layout follows the actual viewport and input capabilities. */
+(function initMagiaAdaptiveViewport(){
+ const root=document.documentElement;
+ const coarse=window.matchMedia("(pointer: coarse)");
+ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+ let frame=0;
+ function update(){
+  cancelAnimationFrame(frame);
+  frame=requestAnimationFrame(()=>{
+   const viewport=window.visualViewport;
+   const width=Math.round(viewport?.width||window.innerWidth);
+   const height=Math.round(viewport?.height||window.innerHeight);
+   const layout=width<=640?"mobile":width<=1024?"tablet":"desktop";
+   root.dataset.layout=layout;
+   root.dataset.input=coarse.matches?"touch":"pointer";
+   root.dataset.motion=reduced.matches?"reduced":"full";
+   root.style.setProperty("--magia-vh",Math.max(1,height)*0.01+"px");
+   root.style.setProperty("--magia-vw",Math.max(1,width)*0.01+"px");
+  });
+ }
+ update();
+ window.addEventListener("resize",update,{passive:true});
+ window.addEventListener("orientationchange",update,{passive:true});
+ window.visualViewport?.addEventListener("resize",update,{passive:true});
+ coarse.addEventListener?.("change",update);
+ reduced.addEventListener?.("change",update);
+})();
+
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
 
 /* IA DISCOVERY EXPERIENCE — fullscreen guided quiz */

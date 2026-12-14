@@ -1,4 +1,4 @@
-const CACHE="magia-shell-v9";
+const CACHE="magia-shell-v10";
 const CORE=["/","/index.html","/styles.css","/app.js","/manifest.webmanifest","/assets/icon.svg"];
 
 self.addEventListener("install",event=>{

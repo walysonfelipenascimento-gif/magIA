@@ -623,3 +623,100 @@ body{background:radial-gradient(ellipse at 50% -15%,#32118a 0,transparent 48%),#
 .curiosity-card>a:focus-visible{outline:2px solid #69eaff;outline-offset:4px;border-radius:3px}
 @media(max-width:760px){.curiosities-section{padding-top:45px;padding-bottom:48px}.curiosity-grid{grid-template-columns:1fr;gap:10px}.curiosity-card{min-height:0;padding:18px}.curiosity-card h3{margin-top:13px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){.curiosity-card{transition:none}}
+
+
+/* magIA 2.0 — responsive system, viewport-aware sizing and interaction comfort */
+:root{--magia-vh:1vh;--magia-vw:1vw;--magia-safe-top:env(safe-area-inset-top,0px);--magia-safe-bottom:env(safe-area-inset-bottom,0px)}
+html{min-height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-width:320px}
+button,a,input{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #70eaff;outline-offset:3px}
+.quiz-dialog:not(.is-fullscreen){width:min(980px,calc(100% - 40px));max-width:980px;max-height:min(92dvh,920px);overflow:auto;overscroll-behavior:contain}
+.quiz-shell{min-width:0;max-height:inherit;overflow:auto;overscroll-behavior:contain}
+.quiz-experience{width:100%;min-width:0}
+.quiz-experience-grid{display:grid;grid-template-columns:minmax(150px,.28fr) minmax(0,1fr);gap:clamp(16px,2.4vw,30px);align-items:start}
+.quiz-main-panel,.quiz-result-details,.quiz-result-copy,.answer-text{min-width:0;overflow-wrap:anywhere}
+.quiz-question{font-size:clamp(22px,2.5vw,32px);line-height:1.22;text-wrap:pretty}
+.answer-option{min-height:58px;line-height:1.5}
+.quiz-question-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.quiz-question-actions .primary-button{min-width:min(220px,100%)}
+.ia-app{min-height:100%;min-height:100dvh}
+#quizDialog.is-fullscreen{height:100vh;height:100dvh;max-height:none;padding-top:var(--magia-safe-top);padding-bottom:var(--magia-safe-bottom)}
+#quizDialog.is-fullscreen .quiz-shell{height:100%;max-height:100%;overflow:hidden}
+.ia-app,.ia-cosmos{overscroll-behavior:contain}
+.ia-topline{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+.ia-question-cosmos-grid,.ia-intro-redesign,.ia-question-redesign{min-width:0}
+.ia-question-main,.ia-question-companion,.ia-cosmos-copy,.ia-cosmos-visual{min-width:0}
+.ia-cosmos .ia-answer,.ia-answer{min-height:56px;line-height:1.5;overflow-wrap:anywhere}
+.ia-question-card h1,.ia-cosmos .ia-question-card h1{font-size:clamp(21px,2.4vw,31px);line-height:1.22;text-wrap:pretty}
+.quiz-result-experience{max-width:100%;overflow-wrap:anywhere}
+.quiz-result-hero,.quiz-result-details{min-width:0}
+img,svg,video,canvas{max-width:100%}
+@media(max-width:1024px){
+ .quiz-dialog:not(.is-fullscreen){width:min(900px,calc(100% - 28px))}
+ .quiz-experience-grid{grid-template-columns: minmax(0,150px) minmax(0,1fr)}
+ .quiz-side-orb{min-width:0}
+ .quiz-side-orb .magnetor-side-caption{overflow-wrap:anywhere}
+ .ia-intro-redesign{grid-template-columns:minmax(0,1fr) minmax(250px,.8fr);gap:24px}
+ .ia-question-cosmos-grid{grid-template-columns:minmax(220px,.7fr) minmax(0,1.3fr);gap:20px}
+}
+@media(max-width:760px){
+ .quiz-dialog:not(.is-fullscreen){width:calc(100% - 16px);max-height:calc(100dvh - 16px);margin:auto;border-radius:18px}
+ .quiz-shell{padding:22px 16px}
+ .quiz-experience{padding:17px 13px}
+ .quiz-experience-grid{grid-template-columns:minmax(0,1fr)}
+ .quiz-side-orb{display:none}
+ .quiz-question-actions{align-items:stretch;flex-direction:column}
+ .quiz-question-actions .primary-button{width:100%;min-height:50px}
+ .answer-option{min-height:60px;padding:13px;font-size:13px}
+ .quiz-result-hero h2{font-size:clamp(24px,7vw,32px)}
+ .quiz-result-score{flex-wrap:wrap}
+ .ia-intro-redesign{grid-template-columns:minmax(0,1fr);padding:26px 18px 36px;gap:24px}
+ .ia-mentor-column{max-width:100%}
+ .ia-question-cosmos-grid{grid-template-columns:minmax(0,1fr);padding:16px 14px 28px}
+ .ia-question-companion{grid-template-columns:minmax(0,1fr);padding:12px}
+ .ia-question-companion .ia-hologram{height:clamp(150px,36vw,220px)}
+ .ia-question-main{width:100%}
+ .ia-cosmos .ia-question-card{padding:18px 14px}
+ .ia-cosmos .ia-question-footer{align-items:stretch;flex-direction:column}
+ .ia-cosmos .ia-question-footer .ia-primary{width:100%;min-height:50px}
+ .ia-topline{min-height:62px;height:auto;gap:10px}
+ .ia-brand small{max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media(max-width:430px){
+ .topbar{padding-inline:16px}
+ .hero{padding-inline:18px}
+ .section-wrap{padding-inline:16px}
+ .quiz-shell{padding:18px 12px}
+ .quiz-experience{padding:14px 10px}
+ .quiz-experience-top{gap:8px;flex-wrap:wrap}
+ .quiz-kicker{font-size:8px;letter-spacing:1px}
+ .quiz-question-label{gap:8px;flex-wrap:wrap}
+ .quiz-question-label span:last-child{text-align:right}
+ .magnetor-guide{grid-template-columns:48px minmax(0,1fr);gap:9px;padding:10px}
+ .magnetor-emblem{width:46px;height:46px}
+ .magnetor-guide-copy strong{font-size:11px}
+ .ia-brand{font-size:15px}
+ .ia-brand-symbol{width:30px;height:30px}
+ .ia-top-status{display:none}
+ .ia-cosmos .ia-question-card h1{font-size:21px}
+ .ia-cosmos .ia-answer{font-size:12px;min-height:58px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #quizDialog.is-fullscreen{overflow:auto}
+ #quizDialog.is-fullscreen .quiz-shell{overflow:auto}
+ .ia-app{height:auto;min-height:100dvh;overflow-y:auto}
+ .ia-topline{min-height:52px;height:52px}
+ .ia-question-cosmos-grid{padding-top:12px;padding-bottom:18px}
+ .ia-question-companion .ia-hologram{height:150px}
+ .mentor-stage{min-height:180px}
+ .quiz-dialog:not(.is-fullscreen){max-height:calc(100dvh - 12px)}
+}
+@media(pointer:coarse){
+ .answer-option,.ia-answer,.primary-button,.ia-primary,.dialog-close,.ia-close{min-height:48px}
+ .answer-option:hover:not(:disabled),.ia-answer:hover:not(:disabled){transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
