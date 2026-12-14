@@ -82,3 +82,39 @@ function renderIAResult(){
  $("#iaRestart").addEventListener("click",()=>{iaStep=0;iaAnswers=[];renderIAIntro();});
  $("#iaFinish").addEventListener("click",iaClose);
 }
+
+
+/* Holographic AI companion + evidence-based personal result visualization */
+(()=>{
+ const face='<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M15 27c0-12 8-20 17-20s17 8 17 20v9c0 10-8 18-17 18S15 46 15 36v-9Z" stroke="#d7ffff" stroke-width="2.2"/><path d="M20 23c5-1 8-4 10-8 5 6 10 8 15 8" stroke="#b7ffff" stroke-width="2" stroke-linecap="round"/><path d="M23 31h5m8 0h5" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M29 39l3 3 3-3" stroke="#baffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 31c-3 10 1 19 8 24m40-24c3 10-1 19-8 24" stroke="#a68aff" stroke-width="1.5" stroke-linecap="round"/><circle cx="32" cy="3" r="2" fill="#fff"/></svg>';
+ const messages={
+  intro:["Oi! Eu sou a presença digital da magIA.","Vamos explorar esse tema juntos."],
+  question:["Estou acompanhando sua investigação.","Pense com calma. Cada escolha ensina algo."],
+  result:["Investigação concluída!","Agora vamos observar o que você descobriu."]
+ };
+ function companion(){
+  const app=document.querySelector("#quizContent .ia-app");if(!app||app.querySelector(".ia-companion"))return;
+  const target=app.querySelector(".ia-question-main")||app.querySelector(".ia-intro-main")||app.querySelector(".ia-report-head");
+  if(!target)return;
+  const isReport=app.classList.contains("ia-report-app"),isIntro=!!app.querySelector(".ia-intro-main");
+  const msg=isReport?messages.result:isIntro?messages.intro:messages.question;
+  const node=document.createElement("div");node.className="ia-companion";node.innerHTML='<div class="ia-companion-face">'+face+'</div><div class="ia-companion-copy"><b>magIA · COMPANHEIRA DE DESCOBERTAS</b><span>'+msg[0]+' '+msg[1]+' <i class="companion-wave"></i><i class="companion-wave"></i><i class="companion-wave"></i></span></div>';
+  target.insertBefore(node,target.firstChild);
+ }
+ const observer=new MutationObserver(()=>requestAnimationFrame(companion));
+ const start=()=>{const root=document.getElementById("quizContent");if(root)observer.observe(root,{childList:true,subtree:true});companion();};
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
+ function addReportChart(){
+  const wrap=document.querySelector("#quizContent .ia-report-wrap");if(!wrap||wrap.querySelector(".ia-report-chart"))return;
+  const scoreRows=Array.from(wrap.querySelectorAll(".ia-report-row"));
+  if(!scoreRows.length)return;
+  const labels=["Como funciona","Checagem","Aprendizagem","Vieses","Privacidade","Conteúdo digital","Responsabilidade","Uso consciente"];
+  const values=scoreRows.map((row,i)=>({label:labels[i]||"Etapa "+(i+1),ok:row.querySelector(".row-ok")!==null}));
+  const chart=document.createElement("section");chart.className="ia-report-chart";
+  chart.innerHTML='<h2>Mapa da sua investigação</h2><p>Veja em quais etapas você acertou e quais conceitos merecem uma nova leitura. Cada barra representa uma resposta sua, não uma avaliação de capacidade.</p>'+values.map(v=>'<div class="ia-topic-bar"><label>'+v.label+'</label><div class="ia-topic-track"><span style="--bar-width:'+(v.ok?100:28)+'%;width:'+(v.ok?100:28)+'%;opacity:'+(v.ok?1:.42)+'"></span></div><strong>'+(v.ok?"OK":"REVER")+'</strong></div>').join("");
+  const firstSection=wrap.querySelector(".ia-report-section");if(firstSection)firstSection.parentNode.insertBefore(chart,firstSection);
+ }
+ const reportObserver=new MutationObserver(()=>requestAnimationFrame(addReportChart));
+ const observeReport=()=>{const root=document.getElementById("quizContent");if(root)reportObserver.observe(root,{childList:true,subtree:true});};
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",observeReport,{once:true});else observeReport();
+})();
