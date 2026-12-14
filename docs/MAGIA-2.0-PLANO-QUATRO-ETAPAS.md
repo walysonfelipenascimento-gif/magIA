@@ -137,6 +137,7 @@ Branch: `feat/magia-2-stage-3-discovery-quizzes` (baseada na branch da Etapa 2; 
 
 - `app.js`: fluxo genérico de Bullying e Identidade reconstruído para usar Magnetor como guia da jornada, com presença visual abstrata de energia/órbita, sem inventar uma nova aparência física para o personagem. A personagem/companheira holográfica da investigação de IA foi restaurada e permanece exclusiva do quiz de IA.
 - Perguntas genéricas: estados de seleção e resposta, indicação visual de alternativa correta/incorreta, explicação após a escolha, avanço controlado e relatório final com resposta escolhida, resposta indicada e justificativa.
+- Conteúdo educativo: seis curiosidades (três por trilha) exibidas após as respostas e novamente no relatório; Bullying conta com duas referências legais oficiais do Planalto e Identidade com referência ao ECA (art. 17). Os links aparecem no relatório final.
 - `index.html`: adicionada seção “Descobrir é um caminho”, explicando as etapas Perguntar, Compreender e Levar adiante; contadores de trilhas e perguntas são preenchidos a partir dos dados reais.
 - `styles.css`: identidade visual roxo/lilás/ciano aplicada ao fluxo Magnetor, com cartões, estados, animações, layout responsivo e suporte a movimento reduzido.
 - `sw.js`: cache PWA atualizado para `magia-shell-v8`.
