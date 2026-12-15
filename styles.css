@@ -940,3 +940,16 @@ img,svg,video,canvas{max-width:100%}
 @keyframes insightReveal{from{transform:scale(.7) rotate(-35deg);opacity:.2}to{transform:scale(1) rotate(0);opacity:1}}
 @media(max-width:620px){.insight-summary{gap:16px;padding:15px;flex-direction:column}.insight-donut{width:148px;height:148px;flex-basis:148px}.insight-donut>div{width:98px;height:98px}.insight-legend{width:100%;min-width:0}.quiz-closing-choice{padding:16px}}
 @media(prefers-reduced-motion:reduce){.insight-donut{animation:none}}
+
+/* Robust dialog fallback for embedded browsers without HTMLDialogElement.showModal(). */
+#quizDialog.dialog-fallback-open{display:block;position:fixed;z-index:1000;inset:0;margin:auto;width:min(570px,calc(100% - 20px));max-height:calc(100dvh - 20px);overflow:auto}
+body.quiz-dialog-fallback{overflow:hidden}
+#quizDialog.dialog-fallback-open.is-fullscreen{width:100%;height:100%;max-width:none;max-height:none;inset:0;border:0;border-radius:0}
+#quizDialog.is-fullscreen{overscroll-behavior:contain}
+#quizDialog.is-fullscreen .quiz-shell{height:100%;overflow:auto}
+@media(max-width:650px){
+ #quizDialog:not(.is-fullscreen){width:calc(100% - 16px);max-width:none;max-height:calc(100dvh - 16px);margin:auto;border-radius:18px}
+ #quizDialog:not(.is-fullscreen) .quiz-shell{padding:24px 14px}
+ #quizDialog.is-fullscreen{width:100%;height:100%;max-width:none;max-height:none;border-radius:0}
+ #quizDialog.is-fullscreen .quiz-shell{padding:0}
+}
