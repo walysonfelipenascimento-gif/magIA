@@ -13,7 +13,7 @@ check("PANKARÁ journey is not scored or used to classify identity", app.include
 check("quiz no longer marks answers right or wrong", app.includes("function renderApproach(){") && app.includes("SUA ESCOLHA") && !app.includes("RESPOSTA CORRETA"));
 check("results include animated circular choice chart and final real-world approach", app.includes("insight-donut") && app.includes("quiz-closing-choice") && app.includes("UMA ABORDAGEM PARA A VIDA REAL"));
 check("all quizzes include a final action-choice step", app.includes("Interromper a situação com segurança") && app.includes("Ouvir os mais velhos") && app.includes("Conferir informações em fontes confiáveis"));
-check("PANKARÁ journey cites constitutional and Indigenous education references", app.includes("Constituição Federal de 1988") && app.includes("Lei nº 11.645/2008"));
+check("PANKARÁ journey cites constitutional and Indigenous education references", app.includes("Constituição Federal, artigo 231") && app.includes("Lei nº 11.645/2008"));
 check("bullying journey cites Brazilian legislation", app.includes("Lei nº 13.185/2015") && app.includes("Lei nº 14.811/2024"));
 check("all three cards show 12 discoveries", (html.match(/12 descobertas/g)||[]).length===3);
 check("PANKARÁ card has dedicated title and community-led framing", html.includes("Autorreconhecimento<br>PANKARÁ") && html.includes("vozes da comunidade"));
