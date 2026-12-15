@@ -1131,3 +1131,10 @@ body.quiz-dialog-fallback{overflow:hidden}
 .magia-checkin-result-row b{display:block;color:#a9dfea;font-size:.65rem;letter-spacing:.08em}
 .magia-checkin-result-row p{margin:5px 0 0;color:#e3e9f5;font-size:.76rem;line-height:1.5}
 @media(max-width:620px){.magia-checkin-actions{align-items:stretch}.magia-checkin-actions button{flex:1}}
+
+/* Relatórios por escolhas reais: animação suave e percentuais explícitos. */
+.magia-report-v3 .magia-mini-donut{animation:magiaDonutReveal .75s cubic-bezier(.2,.8,.2,1) both}
+@keyframes magiaDonutReveal{from{transform:scale(.72);opacity:.35}to{transform:scale(1);opacity:1}}
+.magia-report-v3 .magia-choice-distribution small{font-size:.58rem;color:#d8e8f7;opacity:.9}
+.magia-report-v3 .magia-report-explainer{max-width:760px}
+@media(prefers-reduced-motion:reduce){.magia-report-v3 .magia-mini-donut{animation:none}}
