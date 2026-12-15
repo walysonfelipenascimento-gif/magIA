@@ -481,3 +481,31 @@ function renderResult(){
  }
  iaQuestions.forEach((q,i)=>Object.assign(q,quizSets.ia.questions[i]));
 })();
+
+
+// Bullying: itens de autorrelato separados de perguntas de conhecimento.
+(function(){
+ const b=quizSets.bullying.questions;
+ const direct=[
+  {topic:"EXPERIÊNCIA PESSOAL · POSSÍVEL VITIMIZAÇÃO",discovery:"Além de reconhecer situações, é importante perceber se algo semelhante está acontecendo com você. Relatos de humilhação ou exclusão repetidas merecem acolhimento, sem julgamento e sem exposição.",q:"Nas últimas semanas, alguém ou algum grupo tem repetido humilhações, apelidos ofensivos ou exclusões dirigidas a você, mesmo depois de perceber que isso te incomoda?",a:["Não aconteceu comigo","Aconteceu uma vez ou em uma situação isolada","Aconteceu repetidamente ou continua acontecendo","Prefiro não responder"],why:"Uma resposta indicando repetição merece atenção e acolhimento. Isso não confirma, sozinha, que houve bullying: é importante ouvir o contexto e oferecer apoio seguro.",fact:"Lei nº 13.185/2015 — intimidação sistemática; ECA — direito ao respeito e à dignidade.",signalMap:["none","isolated","victim","skip"]},
+  {topic:"EXPERIÊNCIA PESSOAL · SEGURANÇA E APOIO",discovery:"Quando a intimidação se repete, a pessoa pode começar a evitar lugares, grupos ou atividades. Mudanças assim merecem escuta, não culpabilização.",q:"Por causa de comentários, ameaças ou exclusões de colegas, você já deixou de participar de uma atividade, conversar com alguém ou frequentar algum espaço da escola?",a:["Não, isso não aconteceu","Já aconteceu uma vez","Aconteceu mais de uma vez ou ainda acontece","Não me sinto à vontade para responder"],why:"Evitar espaços ou atividades por causa do comportamento de outras pessoas é um sinal importante para buscar apoio. Você não precisa lidar com isso sozinho.",fact:"A escola deve acolher relatos e promover um ambiente seguro, conforme a legislação de proteção de crianças e adolescentes.",signalMap:["none","isolated","victim","skip"]},
+  {topic:"AUTORRELATO · PARTICIPAÇÃO EM AGRESSÕES",discovery:"Participar de apelidos ofensivos, exclusões ou humilhações pode reforçar uma situação de violência, mesmo quando outras pessoas começaram. Reconhecer a própria participação permite interromper o comportamento.",q:"Você já participou de apelidos, comentários, exclusões ou compartilhamentos que tinham o objetivo ou o efeito de constranger um colega?",a:["Não, não me lembro de ter participado","Aconteceu uma vez","Aconteceu mais de uma vez","Não tenho certeza ou prefiro não responder"],why:"Relatar participação não define quem você é. Se aconteceu, o passo responsável é interromper, não repetir, reconhecer o impacto e procurar orientação para reparar a situação com segurança.",fact:"A Lei nº 13.185/2015 prevê ações educativas e de responsabilização para prevenir a intimidação sistemática.",signalMap:["none","isolated","participation","skip"]},
+  {topic:"AUTORRELATO · RESPEITO A LIMITES",discovery:"Uma atitude pode continuar prejudicando alguém mesmo quando quem a pratica diz que não teve intenção. O comportamento muda quando a pessoa respeita o limite comunicado.",q:"Quando alguém demonstra que um comentário ou brincadeira sua a deixou desconfortável, como você costuma reagir?",a:["Paro, escuto e procuro entender o impacto","Peço desculpas e evito repetir","Às vezes digo que era brincadeira e não considero o incômodo","Já continuei mesmo depois de a pessoa pedir para parar"],why:"Parar, escutar e não repetir são atitudes de responsabilização. Minimizar ou continuar depois de um limite comunicado merece atenção e mudança concreta.",fact:"Respeitar a dignidade e a integridade moral de crianças e adolescentes é um direito protegido pelo ECA.",signalMap:["accountability","accountability","minimization","boundary"] }
+ ];
+ direct.forEach((item,n)=>Object.assign(b[6+n],item));
+})();
+function magiaBullyingSignalMarkup(){
+ const b=quizSets.bullying.questions;
+ const victim=[6,7].map(i=>b[i].signalMap?.[answers[i]]).filter(Boolean);
+ const participation=[8,9].map(i=>b[i].signalMap?.[answers[i]]).filter(Boolean);
+ const witness=answers[10]!==undefined?answers[10]:null;
+ const victimCount=victim.filter(x=>x==="victim").length;
+ const participationCount=participation.filter(x=>x==="participation"||x==="boundary").length;
+ const concern=participation.filter(x=>x==="minimization").length;
+ const cards=[];
+ if(victimCount)cards.push('<article class="magia-signal-card signal-care"><b>SINAIS DE POSSÍVEL VITIMIZAÇÃO</b><p>Suas respostas indicam experiências repetidas de humilhação ou afastamento. Isso merece acolhimento e conversa privada com um adulto de confiança. Não é uma confirmação automática de bullying.</p></article>');
+ if(participationCount||concern)cards.push('<article class="magia-signal-card signal-reflect"><b>RESPOSTAS SOBRE PARTICIPAÇÃO EM AGRESSÕES</b><p>Você relatou situações que podem envolver participação, minimização do incômodo ou dificuldade em respeitar limites. Isso não define sua identidade: interromper a conduta, não retaliar e buscar orientação são passos importantes.</p></article>');
+ if(!victimCount&&!participationCount&&!concern)cards.push('<article class="magia-signal-card"><b>LEITURA SEM RÓTULOS</b><p>Suas respostas não apontaram autorrelatos repetidos nos itens pessoais. Isso não prova que não exista uma situação; você pode procurar apoio mesmo sem preencher um padrão.</p></article>');
+ cards.push('<p class="magia-signal-note">Este mapa depende de autorrelato e não identifica culpados, não confirma fatos e não substitui escuta protegida e avaliação responsável pela escola.</p>');
+ return '<section class="magia-bullying-signals"><div class="shared-report-intro"><span>LEITURA DE EXPERIÊNCIAS</span><b>INDICADORES DE ATENÇÃO</b></div>'+cards.join("")+'</section>';
+}
