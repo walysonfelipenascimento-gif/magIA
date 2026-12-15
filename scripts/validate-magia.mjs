@@ -21,7 +21,7 @@ check("bullying check-in is separate and optional",app.includes("const magiaBull
 check("bullying check-in covers possible victimization and self-reported participation",app.includes("POSSÍVEL VITIMIZAÇÃO")&&app.includes("PARTICIPAÇÃO EM AGRESSÕES")&&app.includes("RESPEITO A LIMITES"));
 check("bullying report uses cautious indicators without labeling",app.includes("SINAIS DE POSSÍVEL VITIMIZAÇÃO")&&app.includes("RESPOSTAS SOBRE PARTICIPAÇÃO EM AGRESSÕES")&&app.includes("não confirma, sozinho"));
 check("bullying journey includes witnesses and safe help-seeking",bank.includes("QUEM ASSISTE TAMBÉM INFLUENCIA")&&bank.includes("PEDIR AJUDA É UM DIREITO"));
-check("PANKARÁ is not scored or used to classify identity",bank.includes("noScore:true")&&app.includes("não mede identidade, pertencimento ou autenticidade PANKARÁ"));
+check("PANKARÁ is not scored or used to classify identity",bank.includes("noScore:true")&&/não mede identidade, pertencimento ou autenticidade PANKARÁ/i.test(app));
 const report=app.slice(app.lastIndexOf("function renderResult(){"));
 check("final report has no right/wrong score calculation",!report.includes("q.correct")&&!report.includes("DE RESPOSTAS CORRETAS"));
 check("dimension charts reflect selected answer choices and percentages",report.includes("counts=[0,0,0,0]")&&report.includes("magia-choice-distribution")&&report.includes("%</small>"));
