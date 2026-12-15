@@ -60,7 +60,7 @@ const iaDimensions=[
  {id:"tech",name:"Técnicas e aplicações de IA",short:"COMPREENDER A TECNOLOGIA",subtitle:"Capacidades, limites e verificação",icon:"⌘",description:"Entender padrões, limites, conteúdo gerado e avaliar quando uma ferramenta é adequada."},
  {id:"design",name:"Projeto de sistemas de IA",short:"CRIAR E AVALIAR SISTEMAS",subtitle:"Autoria, participação e melhoria",icon:"✳",description:"Pensar como sistemas são concebidos, avaliados e melhorados com participação humana."}
 ];
-const iaQuestionDimension=["tech","tech","tech","ethics","ethics","design","human","design","tech","human","ethics","design"];
+const iaQuestionDimension=["tech","human","tech","ethics","ethics","design","human","design","tech","human","ethics","design"];
 const iaDimensionById=Object.fromEntries(iaDimensions.map(d=>[d.id,d]));
 const iaQuestions=quizSets.ia.questions.map((q,i)=>({
  ...q,story:q.discovery,c:q.correct,fact:q.fact||q.discovery,
@@ -178,7 +178,23 @@ function renderIAQuestion(){
  $("#iaClose").addEventListener("click",iaClose);
  quizContent.querySelector(".ia-question-main h1")?.focus();
  quizContent.querySelectorAll("[data-ia-answer]").forEach(btn=>btn.addEventListener("click",()=>{iaAnswers[iaStep]=Number(btn.dataset.iaAnswer);renderIAQuestion();}));
- $("#iaNext").addEventListener("click",()=>{if(iaAnswers[iaStep]===undefined)return;if(iaStep<iaQuestions.length-1){iaStep++;renderIAQuestion();}else renderIAResult();});
+ $("#iaNext").addEventListener("click",()=>{if(iaAnswers[iaStep]===undefined)return;if(iaStep<iaQuestions.length-1){iaStep++;renderIAQuestion();}else renderIAApproach();});
+}
+function renderIAApproach(){
+ const choices=[
+  "Conferir uma informação gerada por IA em fontes independentes antes de compartilhar.",
+  "Usar a IA para compreender um tema e depois explicar a ideia com minhas próprias palavras.",
+  "Revisar quais dados estou prestes a compartilhar e proteger minha privacidade.",
+  "Pensar em quem pode ser afetado por uma solução de IA e ouvir diferentes perspectivas."
+ ];
+ const labels=["VERIFICAÇÃO E EVIDÊNCIAS","APRENDIZAGEM E AUTORIA","PRIVACIDADE E PROTEÇÃO","IMPACTO E PARTICIPAÇÃO"];
+ const opts=choices.map((v,i)=>'<button class="ia-answer '+(closingChoice===i?"is-selected":"")+'" data-ia-approach="'+i+'" aria-pressed="'+(closingChoice===i)+'"><span class="ia-answer-letter">'+String.fromCharCode(65+i)+'</span><span><b>'+labels[i]+'</b><br>'+v+'</span><span class="ia-answer-mark">'+(closingChoice===i?"✓":"＋")+'</span></button>').join("");
+ const brain=iaHologramMarkup("thinking","DECISÃO PARA A VIDA REAL");
+ quizContent.innerHTML='<div class="ia-app quiz-shared-panel ia-redesigned ia-cosmos ia-v2-question ia-v2-approach"><header class="ia-topline"><div class="ia-brand"><span class="ia-brand-symbol">m✳</span><span>magIA <small>INVESTIGAÇÃO · ETAPA FINAL</small></span></div><div class="ia-top-status"><i></i> REFLEXÃO PRÁTICA</div><button class="ia-close" id="iaClose" aria-label="Fechar">×</button></header><div class="ia-progress-head"><span>DOSSIÊ IA-012 · APLICAÇÃO</span><span>ETAPA FINAL</span></div><div class="ia-question-cosmos-grid"><aside class="ia-question-companion"><div class="ia-companion-heading"><span>NÚCLEO magIA</span><i></i> REFLEXÃO</div>'+brain+'<div class="ia-companion-message">Conhecimento ganha força quando vira uma atitude responsável.</div>'+mentorMarkup("thinking","Pense em uma ação pequena e realista que você pode colocar em prática.","magIA · PRÓXIMO PASSO")+'</aside><section class="ia-question-main"><div class="ia-narrator-tag">✦ ALÉM DAS 12 QUESTÕES</div><p class="ia-narrator ia-short">Você percorreu quatro dimensões de competência. Agora, escolha uma ação concreta para levar esse conhecimento para a escola, para a internet ou para sua comunidade.</p><div class="ia-question-card"><div class="ia-question-index">COMPROMISSO DE APRENDIZAGEM</div><h1 tabindex="-1">Qual atitude você pretende colocar em prática?</h1><p class="ia-v2-prompt">Não é uma avaliação sobre quem você é. É uma escolha de aplicação para esta jornada.</p><div class="ia-answer-list">'+opts+'</div><div class="ia-question-footer"><span>UMA ESCOLHA PARA A VIDA REAL</span><button class="ia-primary" id="iaApproachNext" '+(closingChoice===null?"disabled":"")+'>GERAR MEU RELATÓRIO <span>→</span></button></div></div></section></div></div>';
+ $("#iaClose").addEventListener("click",iaClose);
+ quizContent.querySelector(".ia-question-main h1")?.focus();
+ quizContent.querySelectorAll("[data-ia-approach]").forEach(btn=>btn.addEventListener("click",()=>{closingChoice=Number(btn.dataset.iaApproach);renderIAApproach();}));
+ $("#iaApproachNext").addEventListener("click",()=>{if(closingChoice!==null)renderIAResult();});
 }
 function renderIAResult(){
  const total=iaQuestions.length,score=iaQuestions.reduce((n,q,i)=>n+(iaAnswers[i]===q.c?1:0),0),pct=Math.round(score/total*100);
