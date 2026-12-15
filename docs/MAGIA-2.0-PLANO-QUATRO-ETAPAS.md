@@ -205,3 +205,23 @@ Continuação executada na branch `feat/magia-2-stage-3-discovery-quizzes`, sem 
 - Nova tela inicial e telas de pergunta com identidade visual por dimensão, progresso 12/12, contexto Você Sabia?, cérebro holográfico e feedback educativo sem rótulo imediato de certo/errado.
 - Relatório final com indicador geral, quatro barras/dimensões, escolhas reais, explicações, recomendações de aprendizagem e fontes primárias da UNESCO.
 - Limite metodológico explícito: atividade educativa autoral, rubrica de 12 itens, não é teste psicológico/psicométrico validado nem diagnóstico ou medida de personalidade.
+
+## Auditoria pré-exposição e correções (15/12/2026)
+
+A revisão do commit `209ffb6` identificou que o fluxo especial de IA estava sendo sobrescrito por declarações duplicadas, o Magnetor reutilizava o cérebro holográfico da IA, os cartões de curiosidades e o painel de estatísticas não eram inicializados, o botão/formulário de perfil não tinha eventos e o check-in pessoal de bullying aparecia automaticamente após a jornada pública.
+
+Correções preparadas em `fix/magia-expo-polish`:
+- restaurar a abertura e as perguntas holográficas exclusivas da investigação de IA; integrar o relatório de IA ao relatório compartilhado por evidências, sem gabarito;
+- manter o Magnetor como guia visual independente nas trilhas de Bullying e PANKARÁ, sem reutilizar o cérebro da IA;
+- preencher as três curiosidades a partir das perguntas e referências reais;
+- ativar estatísticas agregadas de jornadas e respostas, sem persistir nomes, escolas ou escolhas individuais;
+- ligar o formulário de perfil, mantendo os dados apenas na sessão do navegador;
+- retirar o check-in pessoal de bullying da jornada pública, evitando perguntas sensíveis em tela compartilhada;
+- adicionar validações estáticas específicas para esses fluxos.
+
+Critérios ainda obrigatórios antes de declarar pronto para a feira:
+- CI aprovada no PR;
+- percurso completo de IA, Bullying e PANKARÁ conferido no site publicado;
+- revisão visual em celular e computador, incluindo transições, gráficos, fontes e fechamento/reinício;
+- confirmação do commit exato como LIVE no Render;
+- validação do conteúdo cultural PANKARÁ por educadores ou representantes da comunidade antes de apresentar informações culturais específicas.
