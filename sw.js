@@ -1,4 +1,4 @@
-const CACHE="magia-shell-v16";
+const CACHE="magia-shell-v17";
 const CORE=["/","/index.html","/styles.css","/app.js","/manifest.webmanifest","/assets/icon.svg"];
 
 self.addEventListener("install",event=>{
@@ -19,11 +19,27 @@ self.addEventListener("activate",event=>{
 
 self.addEventListener("fetch",event=>{
   if(event.request.method!=="GET"||new URL(event.request.url).origin!==location.origin)return;
-  event.respondWith(
-    caches.match(event.request).then(cached=>cached||fetch(event.request).then(response=>{
-      const copy=response.clone();
-      caches.open(CACHE).then(cache=>cache.put(event.request,copy));
+  const url=new URL(event.request.url);
+  const refreshFirst=url.pathname==="/"||url.pathname==="/index.html"||url.pathname==="/app.js"||url.pathname==="/styles.css";
+  event.respondWith((async()=>{
+    const cache=await caches.open(CACHE);
+    if(refreshFirst){
+      try{
+        const response=await fetch(event.request,{cache:"no-store"});
+        if(response&&response.ok)await cache.put(event.request,response.clone());
+        return response;
+      }catch(error){
+        return (await cache.match(event.request))||(await cache.match("/index.html"));
+      }
+    }
+    const cached=await cache.match(event.request);
+    if(cached)return cached;
+    try{
+      const response=await fetch(event.request);
+      if(response&&response.ok)await cache.put(event.request,response.clone());
       return response;
-    }).catch(()=>caches.match("/index.html")))
-  );
+    }catch(error){
+      return (await cache.match("/index.html"));
+    }
+  })());
 });
