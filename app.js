@@ -83,7 +83,7 @@ function renderQuestion(){
 }
 function renderResult(){
  const total=activeQuiz.questions.length,key=Object.keys(quizSets).find(k=>quizSets[k]===activeQuiz);
- const graded=activeQuiz.questions.filter(q=>q.mode!=="reflection"&&!q.noScore);
+ const graded=activeQuiz.questions.filter(q=>q.mode!=="reflection"&&!activeQuiz.noScore&&!q.noScore);
  const score=graded.reduce((sum,q)=>sum+(answers[activeQuiz.questions.indexOf(q)]===q.correct?1:0),0);
  const pct=graded.length?Math.round(score/graded.length*100):null;
  if(graded.length)recordQuizResult(key,score,graded.length);
