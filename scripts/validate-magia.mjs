@@ -9,7 +9,7 @@ const start=app.indexOf("const quizSets="),end=app.indexOf("\n};",start)+3,bank=
 const ia=bank.slice(bank.indexOf("ia:"),bank.indexOf("bullying:"));
 const bullying=bank.slice(bank.indexOf("bullying:"),bank.indexOf("identidade:"));
 const pankara=bank.slice(bank.indexOf("identidade:"));
-const count=(value)=>(value.match(/^\\[/gm)||[]).length;
+const count=(value)=>value.split("\n").filter(line=>line.startsWith("[")).length;
 check("approved IA bank retains twelve discovery questions",count(ia)===12);
 check("approved bullying bank retains twelve discovery questions",count(bullying)===12);
 check("approved PANKARÁ bank retains twelve discovery questions",count(pankara)===12);
