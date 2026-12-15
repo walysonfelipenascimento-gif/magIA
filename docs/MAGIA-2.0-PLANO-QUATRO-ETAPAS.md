@@ -197,3 +197,11 @@ Continuação executada na branch `feat/magia-2-stage-3-discovery-quizzes`, sem 
 - Adicionado `.github/workflows/magia-validation.yml` para executar a validação em pull requests e pushes da branch de trabalho/produção, além de permitir acionamento manual.
 - A automação executou no GitHub Actions: a validação estática passou no commit `0d757d8caa4385a507f6b05cc44545f9daa097f4` (execução push nº 4). A execução associada ao pull request também concluiu a etapa de validação com sucesso; o fechamento do job estava em andamento na última consulta.
 - Nenhum merge, alteração na `main` ou deploy no Render foi realizado.
+
+
+## Atualização IA-012 — 15/12/2026
+- Identificado que o fluxo IA separado usava 8 etapas e referências `iaQuestions`/`iaSources` sem declaração, enquanto `quizSets.ia` já continha 12 perguntas. Corrigida a fonte única: 12 questões existentes derivadas de `quizSets.ia`.
+- Estrutura alinhada ao UNESCO AI Competency Framework for Students (2024): mentalidade centrada no ser humano, ética da IA, técnicas e aplicações, projeto de sistemas de IA. Três questões por dimensão.
+- Nova tela inicial e telas de pergunta com identidade visual por dimensão, progresso 12/12, contexto Você Sabia?, cérebro holográfico e feedback educativo sem rótulo imediato de certo/errado.
+- Relatório final com indicador geral, quatro barras/dimensões, escolhas reais, explicações, recomendações de aprendizagem e fontes primárias da UNESCO.
+- Limite metodológico explícito: atividade educativa autoral, rubrica de 12 itens, não é teste psicológico/psicométrico validado nem diagnóstico ou medida de personalidade.
