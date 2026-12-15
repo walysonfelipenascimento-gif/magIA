@@ -145,3 +145,25 @@ function renderIAResult(){
  $("#iaRestart").addEventListener("click",()=>{iaStep=0;iaAnswers=[];renderIAIntro();});
  $("#iaFinish").addEventListener("click",iaClose);
 }
+
+// Liga os cartões da página inicial às experiências correspondentes.
+// A delegação mantém o clique funcional mesmo quando o conteúdo interno do
+// cartão é atualizado ou o usuário toca em qualquer área do próprio cartão.
+document.addEventListener("click", event => {
+  const target = event.target;
+  if (!(target instanceof Element)) return;
+  const card = target.closest("[data-quiz]");
+  if (!card) return;
+
+  const quizId = card.getAttribute("data-quiz");
+  if (!quizId || !quizSets[quizId]) return;
+
+  event.preventDefault();
+  if (quizId === "ia") {
+    renderIAIntro();
+    if (!quizDialog.open) quizDialog.showModal();
+    return;
+  }
+
+  openQuiz(quizId);
+});
