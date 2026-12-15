@@ -1116,3 +1116,7 @@ body.quiz-dialog-fallback{overflow:hidden}
 .quiz-theme-ia .quiz-discovery-card{border-color:rgba(111,205,255,.3);background:linear-gradient(115deg,rgba(36,111,166,.16),rgba(91,69,169,.16))}
 .quiz-theme-ia .quiz-discovery-card>span{color:#8ddcff}
 @media(max-width:700px){.magia-report-v3 .magia-dimension-grid{grid-template-columns:1fr}.magia-report-v3 .magia-dimension-card{padding:14px}.magia-report-v3 .magia-full-answer{grid-template-columns:27px minmax(0,1fr);gap:9px}}
+
+.magia-report-v3 .magia-choice-distribution{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0 2px}
+.magia-report-v3 .magia-choice-distribution span{display:inline-flex;align-items:center;gap:5px;padding:4px 7px;border:1px solid color-mix(in srgb,var(--choice) 35%,transparent);border-radius:8px;color:var(--choice);font-size:.65rem;font-weight:800}
+.magia-report-v3 .magia-choice-distribution b{color:#eef5ff;font-size:.68rem}
