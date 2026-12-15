@@ -225,3 +225,5 @@ Critérios ainda obrigatórios antes de declarar pronto para a feira:
 - revisão visual em celular e computador, incluindo transições, gráficos, fontes e fechamento/reinício;
 - confirmação do commit exato como LIVE no Render;
 - validação do conteúdo cultural PANKARÁ por educadores ou representantes da comunidade antes de apresentar informações culturais específicas.
+
+A execução da CI #70 identificou que a remoção do check-in também havia retirado o renderizador da etapa prática final. O fluxo `renderApproachAction` foi restaurado separadamente e a validação agora verifica explicitamente a presença dessa etapa.
