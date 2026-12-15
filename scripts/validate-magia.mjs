@@ -31,7 +31,7 @@ check("HTML loads app.js v18",html.includes("app.js?v=18"));
 const coreStart=sw.indexOf("const CORE=[")+12,coreEnd=sw.indexOf("];",coreStart);
 assert.ok(coreStart>=12&&coreEnd>coreStart,"service worker core list exists");
 for(const item of JSON.parse("["+sw.slice(coreStart,coreEnd)+"]")){
- const path=item==="/"?"../index.html":"../"+item.replace(/^\\//,"");
+ const path=item==="/"?"../index.html":"../"+item.slice(1);
  assert.ok(existsSync(new URL(path,import.meta.url)),"Missing Service Worker asset: "+item);
 }
 check("service worker cache is v18",sw.includes("magia-shell-v18"));
