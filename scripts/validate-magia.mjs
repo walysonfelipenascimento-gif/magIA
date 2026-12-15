@@ -76,7 +76,7 @@ for (const item of core) {
   assert.ok(existsSync(new URL(path, import.meta.url)), "Missing Service Worker asset: " + item);
 }
 check("all Service Worker core assets exist", true);
-check("Service Worker cache version is updated", /const CACHE="magia-shell-v12"/.test(sw));
+check("Service Worker cache version is updated", /const CACHE="magia-shell-v13"/.test(sw));
 
 const externalUrls = [...app.matchAll(/url:"(https?:\/\/[^"]+)"/g)].map((match) => match[1]);
 check("quiz source URLs use HTTPS", externalUrls.length > 0 && externalUrls.every((url) => url.startsWith("https://")));
@@ -84,5 +84,16 @@ check("quiz source URLs use HTTPS", externalUrls.length > 0 && externalUrls.ever
 console.log("magIA static validation completed.");
 
 check("all quiz journeys use the shared panel frame", app.includes("quiz-shared-panel") && app.includes("quiz-magnetor-experience"));
-check("AI quiz no longer forces a separate fullscreen experience", app.includes("const isFullscreen=false;"));
+check("AI quiz uses the same shared flow as the other themes", app.includes('activeQuiz.questions=iaQuestions.map') && app.includes('quizDialog.classList.remove("is-fullscreen")'));
 check("shared AI panel has compact mobile and landscape layouts", css.includes(".quiz-shared-panel .ia-question-cosmos-grid") && css.includes("orientation:landscape") && css.includes("max-width:680px"));
+
+check("all three quizzes use one shared question and report renderer",
+  app.includes('activeQuiz.questions=iaQuestions.map') &&
+  app.includes('function renderQuestion(){') &&
+  app.includes('function renderResult(){') &&
+  app.includes('quiz-reflection-section'));
+check("the three quiz journeys have eight narrative questions each",
+  (app.match(/topic:"/g)||[]).length >= 24);
+check("shared quiz interface includes story context and reflective prompts",
+  app.includes('quiz-story-card') && app.includes('PISTAS PARA AUTOCONHECIMENTO') &&
+  css.includes('.quiz-story-card') && css.includes('.quiz-reflection-card'));

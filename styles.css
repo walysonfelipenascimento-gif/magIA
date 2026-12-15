@@ -868,3 +868,15 @@ img,svg,video,canvas{max-width:100%}
 @keyframes magnetor-orb{0%,100%{transform:scale(.88);box-shadow:0 0 12px #65dfff33}50%{transform:scale(1.08);box-shadow:0 0 24px #65dfff88}}
 @media(max-width:620px){.magnetor-holographic{grid-template-columns:100px minmax(0,1fr);gap:10px;min-height:145px;padding:10px 12px;border-radius:16px}.magnetor-brain-visual{height:125px}.magnetor-brain-visual .ia-hologram{height:125px}.magnetor-brain-visual .ia-holo-node{display:none}.magnetor-brain-visual .ia-holo-caption{font-size:4px;letter-spacing:.4px}.magnetor-guide-copy .magnetor-guide-label{font-size:7px;margin-bottom:7px}.magnetor-guide-copy strong{font-size:12px}.magnetor-guide-copy small{font-size:6px;margin-top:8px}.magnetor-status-orb{display:none}.magnetor-data-stream{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){.magnetor-data-stream i,.magnetor-status-orb{animation:none!important}}
+
+/* Unified investigative quiz narrative and reflection cards */
+.quiz-story-card{position:relative;margin:18px 0 22px;padding:17px 19px;border:1px solid rgba(111,224,238,.22);border-radius:15px;background:linear-gradient(115deg,rgba(69,184,204,.10),rgba(128,88,225,.10));overflow:hidden}
+.quiz-story-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#62e8ee,#9a77ff)}
+.quiz-story-card>span,.quiz-reflection-card>span{font-size:9px;font-weight:800;letter-spacing:1.5px;color:#80eaf0}
+.quiz-story-card p{margin:9px 0 0;color:#d8d4e8;font-size:13px;line-height:1.75}
+.quiz-reflection-section{margin:28px 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.1)}
+.quiz-reflection-intro{max-width:760px;color:#aaa5bb;font-size:12px;line-height:1.7}
+.quiz-reflection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.quiz-reflection-card{padding:16px;border:1px solid rgba(174,151,255,.18);border-radius:13px;background:rgba(36,31,60,.72)}
+.quiz-reflection-card p{margin:9px 0 0;color:#d2cde0;font-size:12px;line-height:1.65}
+@media(max-width:640px){.quiz-story-card{padding:14px;margin:14px 0 18px}.quiz-story-card p{font-size:12px}.quiz-reflection-grid{grid-template-columns:1fr}}
