@@ -1428,3 +1428,79 @@ p,h1,h2,h3,h4,small,strong,b,span{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){
  .ambient-one,.ambient-two,.hero-art-ai .orbit-a,.hero-art-ai .orbit-b,.hero-art-ai .spark,.hero-art-ai .art-glow,.ia-cosmos .ia-holo-grid:after{animation:none!important}
 }
+
+
+/* FIX ESTRUTURAL — a investigação de IA precisa rolar a tela inteira, nunca cortar o conteúdo. */
+#quizDialog.is-fullscreen{
+  position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;
+  margin:0;padding:0;border:0;border-radius:0;overflow-x:hidden;overflow-y:auto;
+  overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;
+}
+#quizDialog.is-fullscreen .quiz-shell{
+  display:block;width:100%;height:auto;min-height:100%;min-height:100dvh;
+  max-height:none;padding:0;overflow:visible;
+}
+#quizDialog.is-fullscreen .ia-app{
+  display:flex;width:100%;height:auto;min-height:100%;min-height:100dvh;
+  max-height:none;flex-direction:column;overflow:visible;overflow-wrap:anywhere;
+}
+#quizDialog.is-fullscreen .ia-topline{flex:0 0 72px}
+#quizDialog.is-fullscreen .ia-question-cosmos-grid{
+  width:min(100%,1250px);min-width:0;grid-template-columns:minmax(220px,.72fr) minmax(0,1.28fr);
+  align-items:start;padding-bottom:max(36px,env(safe-area-inset-bottom));
+}
+#quizDialog.is-fullscreen .ia-question-companion,
+#quizDialog.is-fullscreen .ia-question-main,
+#quizDialog.is-fullscreen .ia-question-card,
+#quizDialog.is-fullscreen .ia-answer-list,
+#quizDialog.is-fullscreen .ia-answer{min-width:0;max-width:100%}
+#quizDialog.is-fullscreen .ia-question-companion{position:relative;top:auto}
+#quizDialog.is-fullscreen .ia-question-card h1,
+#quizDialog.is-fullscreen .ia-answer,
+#quizDialog.is-fullscreen .ia-answer span{overflow-wrap:anywhere;word-break:normal}
+#quizDialog.is-fullscreen .ia-answer{white-space:normal;height:auto;min-height:72px}
+#quizDialog.is-fullscreen .ia-question-footer{flex-wrap:wrap}
+#quizDialog.is-fullscreen .ia-primary{max-width:100%;white-space:normal}
+@media(max-width:900px){
+  #quizDialog.is-fullscreen .ia-question-cosmos-grid{
+    grid-template-columns:minmax(0,1fr);gap:16px;padding:18px 20px 38px;
+  }
+  #quizDialog.is-fullscreen .ia-question-companion{
+    display:grid;grid-template-columns:minmax(112px, .38fr) minmax(0,1fr);
+    align-items:center;gap:10px;padding:12px;
+  }
+  #quizDialog.is-fullscreen .ia-companion-heading{grid-column:1/-1}
+  #quizDialog.is-fullscreen .ia-question-companion .ia-hologram{
+    grid-column:1;grid-row:span 3;height:clamp(120px,22vw,175px);min-height:120px;margin:0;
+  }
+  #quizDialog.is-fullscreen .ia-question-companion .ia-companion-message{grid-column:2}
+  #quizDialog.is-fullscreen .ia-question-companion .mentor-stage{grid-column:2;margin:0;min-height:0}
+  #quizDialog.is-fullscreen .ia-companion-meta{grid-column:1/-1;margin-top:2px}
+  #quizDialog.is-fullscreen .ia-question-main{width:100%}
+}
+@media(max-width:560px){
+  #quizDialog.is-fullscreen .ia-topline{height:60px;min-height:60px;flex-basis:60px;padding-left:12px;padding-right:10px}
+  #quizDialog.is-fullscreen .ia-brand small{display:none}
+  #quizDialog.is-fullscreen .ia-top-status{max-width:36%;font-size:6px}
+  #quizDialog.is-fullscreen .ia-progress-head{padding:13px 14px 9px;flex-wrap:wrap}
+  #quizDialog.is-fullscreen .ia-progress-track{margin:0 14px}
+  #quizDialog.is-fullscreen .ia-v2-dimension-banner{margin:12px 14px;padding:12px}
+  #quizDialog.is-fullscreen .ia-question-cosmos-grid{padding:12px 12px 30px;gap:12px}
+  #quizDialog.is-fullscreen .ia-question-companion{grid-template-columns:92px minmax(0,1fr);gap:8px;padding:9px}
+  #quizDialog.is-fullscreen .ia-question-companion .ia-hologram{height:112px;min-height:112px}
+  #quizDialog.is-fullscreen .ia-question-companion .mentor-stage{grid-template-columns:48px minmax(0,1fr);padding:7px;gap:6px}
+  #quizDialog.is-fullscreen .ia-question-companion .mentor-head{width:46px;height:46px}
+  #quizDialog.is-fullscreen .ia-question-companion .mentor-head svg{width:40px;height:40px}
+  #quizDialog.is-fullscreen .ia-cosmos .ia-question-card{padding:17px 13px}
+  #quizDialog.is-fullscreen .ia-cosmos .ia-question-card h1{font-size:clamp(20px,6vw,27px);line-height:1.2;margin-bottom:15px}
+  #quizDialog.is-fullscreen .ia-cosmos .ia-answer-list{grid-template-columns:minmax(0,1fr);gap:9px}
+  #quizDialog.is-fullscreen .ia-cosmos .ia-answer{min-height:58px;padding:11px;font-size:12px}
+  #quizDialog.is-fullscreen .ia-v2-prompt{font-size:11px;line-height:1.6}
+  #quizDialog.is-fullscreen .ia-question-footer{align-items:stretch;flex-direction:column;gap:12px}
+  #quizDialog.is-fullscreen .ia-question-footer .ia-primary{width:100%;min-height:48px}
+}
+@media(orientation:landscape) and (max-height:520px){
+  #quizDialog.is-fullscreen .ia-question-cosmos-grid{grid-template-columns:minmax(150px,.42fr) minmax(0,1.58fr)}
+  #quizDialog.is-fullscreen .ia-question-companion{position:relative;top:auto}
+  #quizDialog.is-fullscreen .ia-question-companion .ia-hologram{height:105px;min-height:105px}
+}
