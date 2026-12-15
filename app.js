@@ -408,11 +408,13 @@ function renderResult(){
   const rows=g.questions.map((idx,ri)=>{
    const q=activeQuiz.questions[idx],choice=answers[idx],answer=choice===undefined?"Não respondida":q.a[choice];
    const color=colors[(idx+gi)%colors.length];
-   return '<div class="magia-evidence-row"><span class="magia-evidence-dot" style="--evidence:'+color+'"></span><div><small>ETAPA '+String(idx+1).padStart(2,"0")+' · '+magiaEscape(q.topic||g.name)+'</small><b>'+magiaEscape(q.q)+'</b><p>'+magiaEscape(answer)+'</p><em>'+magiaEscape(q.readingPrompt||q.why||q.fact||"Consulte a referência indicada para aprofundar esta descoberta.")+'</em></div></div>';
+   return '<div class="magia-evidence-row"><span class="magia-evidence-dot" style="--evidence:'+color+'"></span><div><small>ETAPA '+String(idx+1).padStart(2,"0")+' · '+magiaEscape(q.topic||g.name)+'</small><b>'+magiaEscape(q.q)+'</b><p>'+magiaEscape(answer)+'</p><em>'+magiaEscape(q.why||q.readingPrompt||q.fact||"Consulte a referência indicada para aprofundar esta descoberta.")+'</em></div></div>';
   }).join("");
   const picked=g.questions.filter(i=>answers[i]!==undefined).length;
-  const conic=g.questions.map((idx,i)=>colors[(idx+gi)%colors.length]+" "+(i*100/Math.max(g.questions.length,1))+"% "+((i+1)*100/Math.max(g.questions.length,1))+"%").join(",");
-  return '<article class="magia-dimension-card"><div class="magia-dimension-head"><div><small>DIMENSÃO 0'+(gi+1)+'</small><h3>'+magiaEscape(g.name)+'</h3><p>'+magiaEscape(g.subtitle)+'</p></div><div class="magia-mini-donut" style="--donut:conic-gradient('+conic+')"><span>'+picked+'/'+g.questions.length+'</span></div></div><div class="magia-evidence-list">'+rows+'</div></article>';
+  const conic=g.questions.map((idx,i)=>{const color=answers[idx]===undefined?"#39435c":colors[answers[idx]];return color+" "+(i*100/Math.max(g.questions.length,1))+"% "+((i+1)*100/Math.max(g.questions.length,1))+"%";}).join(",");
+  const counts=[0,0,0,0];g.questions.forEach(idx=>{if(answers[idx]!==undefined)counts[answers[idx]]++;});
+  const distribution=counts.map((n,i)=>'<span style="--choice:'+colors[i]+'">'+String.fromCharCode(65+i)+' <b>'+n+'</b></span>').join("");
+  return '<article class="magia-dimension-card"><div class="magia-dimension-head"><div><small>DIMENSÃO 0'+(gi+1)+'</small><h3>'+magiaEscape(g.name)+'</h3><p>'+magiaEscape(g.subtitle)+'</p></div><div class="magia-mini-donut" style="--donut:conic-gradient('+conic+')"><span>'+picked+'/'+g.questions.length+'</span></div></div><div class="magia-choice-distribution">'+distribution+'</div><div class="magia-evidence-list">'+rows+'</div></article>';
  }).join("");
  const chosenApproach=(key==="bullying"?["Interromper uma situação com segurança","Acolher sem julgar","Procurar um adulto de confiança e a escola","Não compartilhar exposição e ajudar a proteger"]:key==="identidade"?["Escutar memórias e fontes comunitárias","Participar de ações culturais com respeito","Conhecer direitos e fortalecer a participação","Valorizar a história sem expor conhecimentos restritos"]:["Verificar informações em fontes confiáveis","Usar IA como apoio e manter autoria própria","Proteger dados pessoais e privacidade","Avaliar impactos ouvindo pessoas afetadas"])[closingChoice]||"Refletir e agir com responsabilidade";
  const overview=key==="bullying"?"Este mapa organiza respostas sobre reconhecimento, experiências, participação e proteção. As escolhas podem apontar situações que merecem atenção, mas não comprovam que alguém seja vítima ou agressor.":key==="identidade"?"Este mapa organiza temas de memória, território, direitos e participação. Não mede identidade, pertencimento ou autenticidade PANKARÁ.": "Este mapa organiza suas escolhas sobre funcionamento, ética, aprendizagem e impactos da inteligência artificial. Não mede inteligência ou capacidade pessoal.";
@@ -499,6 +501,7 @@ function magiaBullyingSignalMarkup(){
  const victim=[6,7].map(i=>b[i].signalMap?.[answers[i]]).filter(Boolean);
  const participation=[8,9].map(i=>b[i].signalMap?.[answers[i]]).filter(Boolean);
  const witness=answers[10]!==undefined?answers[10]:null;
+ const witnessMarkup=witness===0?'<article class="magia-signal-card"><b>POSTURA DE TESTEMUNHA</b><p>Você escolheu apoiar a pessoa e buscar ajuda segura. Essa é uma resposta protetiva para a situação apresentada.</p></article>':witness===1?'<article class="magia-signal-card signal-reflect"><b>POSTURA DE TESTEMUNHA A APROFUNDAR</b><p>Você escolheu não se envolver. Se isso acontecer na realidade, ainda é possível apoiar a pessoa em particular e comunicar um adulto de confiança, sem se colocar em risco.</p></article>':witness===2?'<article class="magia-signal-card signal-reflect"><b>ATENÇÃO AO COMPARTILHAMENTO</b><p>Gravar e compartilhar pode ampliar a exposição. Não repasse conteúdo humilhante; procure ajuda de forma reservada.</p></article>':witness===3?'<article class="magia-signal-card signal-reflect"><b>SEGURANÇA DE QUEM AJUDA</b><p>Não é necessário enfrentar um grupo sozinho. Procure apoio de um adulto e priorize a segurança.</p></article>':"";
  const victimCount=victim.filter(x=>x==="victim").length;
  const participationCount=participation.filter(x=>x==="participation"||x==="boundary").length;
  const concern=participation.filter(x=>x==="minimization").length;
@@ -506,6 +509,28 @@ function magiaBullyingSignalMarkup(){
  if(victimCount)cards.push('<article class="magia-signal-card signal-care"><b>SINAIS DE POSSÍVEL VITIMIZAÇÃO</b><p>Suas respostas indicam experiências repetidas de humilhação ou afastamento. Isso merece acolhimento e conversa privada com um adulto de confiança. Não é uma confirmação automática de bullying.</p></article>');
  if(participationCount||concern)cards.push('<article class="magia-signal-card signal-reflect"><b>RESPOSTAS SOBRE PARTICIPAÇÃO EM AGRESSÕES</b><p>Você relatou situações que podem envolver participação, minimização do incômodo ou dificuldade em respeitar limites. Isso não define sua identidade: interromper a conduta, não retaliar e buscar orientação são passos importantes.</p></article>');
  if(!victimCount&&!participationCount&&!concern)cards.push('<article class="magia-signal-card"><b>LEITURA SEM RÓTULOS</b><p>Suas respostas não apontaram autorrelatos repetidos nos itens pessoais. Isso não prova que não exista uma situação; você pode procurar apoio mesmo sem preencher um padrão.</p></article>');
+ if(witnessMarkup)cards.push(witnessMarkup);
  cards.push('<p class="magia-signal-note">Este mapa depende de autorrelato e não identifica culpados, não confirma fatos e não substitui escuta protegida e avaliação responsável pela escola.</p>');
  return '<section class="magia-bullying-signals"><div class="shared-report-intro"><span>LEITURA DE EXPERIÊNCIAS</span><b>INDICADORES DE ATENÇÃO</b></div>'+cards.join("")+'</section>';
 }
+
+// Testemunho e procura de apoio continuam explícitos no fechamento da jornada.
+(function(){
+ const b=quizSets.bullying.questions;
+ Object.assign(b[10],{
+  topic:"QUEM PRESENCIA · POSTURA DE TESTEMUNHA",
+  discovery:"Quem presencia uma intimidação pode reforçá-la, ignorá-la ou ajudar a interrompê-la. Apoiar a pessoa e buscar ajuda segura costuma ser mais protetivo do que expor ou enfrentar o grupo sozinho.",
+  q:"Você presencia um colega sendo humilhado repetidamente. Qual atitude escolheria para ajudar sem aumentar o risco?",
+  a:["Apoiar a pessoa e procurar um adulto de confiança","Fingir que não viu para evitar envolvimento","Gravar e compartilhar para mostrar aos outros","Enfrentar o grupo sozinho, mesmo sem se sentir seguro"],
+  why:"Apoiar sem expor, não compartilhar a humilhação e procurar um adulto confiável são caminhos de proteção. Você não precisa resolver a situação sozinho.",
+  fact:"Lei nº 13.185/2015 — ações de prevenção e combate à intimidação sistemática."
+ });
+ Object.assign(b[11],{
+  topic:"PROTEÇÃO · ONDE BUSCAR AJUDA",
+  discovery:"A proteção pode envolver professores, equipe gestora, responsáveis e serviços de garantia de direitos. Pedir ajuda não é dedurar: é buscar segurança e interromper uma situação que pode continuar prejudicando alguém.",
+  q:"Se uma situação de intimidação continua ou você não se sente seguro, qual caminho é mais adequado?",
+  a:["Guardar segredo e esperar que passe","Procurar um adulto de confiança, professor ou equipe gestora e explicar o que acontece","Responder com a mesma agressividade","Publicar nomes e dados dos envolvidos"],
+  why:"Procure um adulto confiável e explique o que está acontecendo. Se o primeiro adulto não ajudar, tente outro responsável ou serviço de proteção. Preserve sua segurança e a privacidade de quem foi atingido.",
+  fact:"Estatuto da Criança e do Adolescente — Lei nº 8.069/1990; Lei nº 14.811/2024."
+ });
+})();
