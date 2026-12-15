@@ -81,6 +81,6 @@ check("IA question bank is divided into three questions per dimension", app.incl
 check("IA intro and progress use 12 questions, not the legacy eight-step flow", app.includes("12 QUESTÕES") && app.includes(" / 12") && !app.includes(" / 08"));
 check("IA report includes four dimension-specific results and learning recommendations", app.includes("ia-v2-dimension-results") && app.includes("INDICADOR DE APRENDIZAGEM") && app.includes("PRÓXIMA FRONTEIRA DE APRENDIZAGEM"));
 check("IA includes a separate practical action choice before its report", app.includes("function renderIAApproach()") && app.includes("Qual atitude você pretende colocar em prática?") && app.includes("renderIAApproach();"));
-check("IA report discloses that it is not a validated psychological instrument", app.includes("não é avaliação psicológica") && app.includes("instrumento psicométrico validado"));
+check("IA report discloses that it is not a validated psychological instrument", app.includes("Não é avaliação psicológica") && app.includes("instrumento psicométrico validado"));
 check("IA quiz cites the official UNESCO 2024 student competency framework", app.includes("AI Competency Framework for Students (2024)") && app.includes("ai-competency-framework-students"));
 console.log("magIA discovery validation completed.");
