@@ -58,6 +58,27 @@ const $=s=>document.querySelector(s);
 const quizDialog=$("#quizDialog"),profileDialog=$("#profileDialog"),quizContent=$("#quizContent");
 $("#year").textContent=new Date().getFullYear();
 
+function showQuizDialog(fullscreen=false){
+ if(fullscreen)quizDialog.classList.add("is-fullscreen");
+ else quizDialog.classList.remove("is-fullscreen");
+ if(quizDialog.open)return;
+ if(typeof quizDialog.showModal==="function")quizDialog.showModal();
+ else{
+  quizDialog.setAttribute("open","");
+  quizDialog.classList.add("dialog-fallback-open");
+  document.body.classList.add("quiz-dialog-fallback");
+ }
+}
+function closeQuizDialog(){
+ if(typeof quizDialog.close==="function"&&quizDialog.open)quizDialog.close();
+ else{
+  quizDialog.removeAttribute("open");
+  quizDialog.classList.remove("dialog-fallback-open","is-fullscreen");
+  document.body.classList.remove("quiz-dialog-fallback");
+ }
+}
+$("#quizClose").addEventListener("click",closeQuizDialog);
+
 function mentorMarkup(mood, message, label){
  return '<div class="mentor-stage mentor-'+mood+'" role="status" aria-live="polite"><div class="mentor-orbit orbit-one"></div><div class="mentor-orbit orbit-two"></div><div class="mentor-aura"></div><div class="mentor-head"><svg viewBox="0 0 120 120" role="img" aria-label="Personagem holográfico da magIA"><defs><linearGradient id="mentorFace" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b7ffff"/><stop offset=".48" stop-color="#7f8dff"/><stop offset="1" stop-color="#b65bff"/></linearGradient></defs><path d="M26 55c0-25 14-39 34-39s34 14 34 39v13c0 21-15 37-34 37S26 89 26 68V55Z" fill="#17163b" stroke="url(#mentorFace)" stroke-width="3"/><path d="M31 48c11-2 20-10 25-21 10 12 22 18 34 18" fill="none" stroke="#aafaff" stroke-width="4" stroke-linecap="round"/><path class="mentor-eye" d="M42 63h10m16 0h10" stroke="#eaffff" stroke-width="6" stroke-linecap="round"/><path d="M53 78q7 7 14 0" fill="none" stroke="#8ffaff" stroke-width="3" stroke-linecap="round"/><path d="M18 61q-8 0-8 12t13 16m79-28q8 0 8 12t-13 16" fill="none" stroke="#8b70ff" stroke-width="4"/><path d="M60 7v8m-4-4h8" stroke="#b7ffff" stroke-width="2" stroke-linecap="round"/></svg><i class="mentor-spark">✦</i></div><div class="mentor-copy"><span class="mentor-label">'+label+'</span><b>'+message+'</b><span class="mentor-subtitle">MAGIA · NÚCLEO DE DESCOBERTAS</span></div><div class="mentor-signal"><i></i><i></i><i></i><i></i><i></i></div></div>';
 }
@@ -95,19 +116,25 @@ function renderResult(){
  const approach=key==="bullying"?["Interromper com segurança","Acolher sem julgar","Buscar apoio na escola","Proteger sem compartilhar"][closingChoice]:key==="identidade"?["Escutar a memória comunitária","Participar com respeito","Conhecer direitos","Valorizar sem expor saberes"][closingChoice]:["Verificar antes de compartilhar","Usar IA com pensamento próprio","Proteger dados pessoais","Avaliar impactos com outras pessoas"][closingChoice];
  const practical=key==="bullying"?"Se houver intimidação, priorize a segurança, acolha sem culpabilizar, não espalhe a exposição e procure um adulto confiável ou a equipe escolar. Não é necessário enfrentar alguém sozinho. A Lei nº 13.185/2015 orienta ações de prevenção e combate à intimidação sistemática; a Lei nº 14.811/2024 reforça a proteção de crianças e adolescentes.":key==="identidade"?"Autorreconhecimento não é uma prova nem algo que um quiz possa conceder. Aprofundar vínculos com história, comunidade e território deve acontecer com respeito e participação PANKARÁ. A Constituição Federal, artigo 231, reconhece direitos indígenas; a Lei nº 11.645/2008 inclui história e culturas indígenas no currículo escolar. O conteúdo cultural específico deve ser validado pela própria comunidade.":"Use IA como apoio, confira informações, proteja dados pessoais e mantenha responsabilidade humana pelas decisões. A UNESCO recomenda abordagem centrada nas pessoas, com proteção de direitos, privacidade, transparência e pensamento crítico.";
  quizContent.innerHTML='<div class="quiz-experience quiz-result-experience quiz-magnetor-result quiz-theme-'+key+'"><div class="quiz-experience-top"><span class="quiz-kicker">RELATÓRIO DE DESCOBERTAS E ESCOLHAS</span><span class="quiz-live"><i></i> JORNADA CONCLUÍDA</span></div><section class="quiz-result-hero">'+magnetorMarkup('celebrating','Este relatório mostra suas escolhas, não define quem você é.','MAGNETOR · SUA JORNADA')+'<div class="insight-summary"><div class="insight-donut" style="background:conic-gradient('+seg+')"><div><b>'+total+'</b><small>ESCOLHAS</small></div></div><div class="insight-legend">'+legend+'</div></div><h2>O que suas escolhas mostram nesta jornada</h2><p>O gráfico organiza as alternativas marcadas em grupos de reflexão. Ele descreve somente este questionário: não é teste psicológico, diagnóstico ou retrato definitivo da personalidade.</p></section><section class="quiz-result-details"><div class="quiz-closing-choice"><span>✦ SUA ABORDAGEM ESCOLHIDA</span><h3>'+approach+'</h3><p>'+practical+'</p></div><div class="quiz-question-label"><span>✦ SUAS RESPOSTAS E CONTEXTO</span><span>'+total+' ETAPAS</span></div>'+details+'<section class="quiz-source-section"><div class="quiz-question-label"><span>✦ UNIVERSIDADES, PESQUISAS E LEIS</span><span>FONTES PARA APROFUNDAR</span></div>'+sources+'</section><div class="quiz-learning-note magnetor-closing-note"><b>UMA ABORDAGEM PARA A VIDA REAL</b><p>Informação ajuda a compreender uma situação. Atitudes responsáveis consideram o contexto, a dignidade das pessoas, os direitos e a busca de apoio confiável.</p></div><button class="primary-button quiz-next" id="quizAgain">Refazer jornada <span>↻</span></button><button class="skip-button" id="quizDone">Voltar para a página inicial</button></section></div>';
- $("#quizAgain").addEventListener("click",()=>openQuiz(key));$("#quizDone").addEventListener("click",()=>quizDialog.close());
+ $("#quizAgain").addEventListener("click",()=>openQuiz(key));$("#quizDone").addEventListener("click",closeQuizDialog);
 }
 function openQuiz(id){
  activeQuiz=quizSets[id];if(!activeQuiz)return;
  questionIndex=0;answers=[];closingChoice=null;
  quizDialog.classList.remove("is-fullscreen");
  renderQuestion();
- if(!quizDialog.open)quizDialog.showModal();
+ showQuizDialog(false);
  const initialHeading=quizContent.querySelector(".quiz-question");
  if(initialHeading){initialHeading.setAttribute("tabindex","-1");initialHeading.focus();}
 }
-quizDialog.addEventListener("close",()=>quizDialog.classList.remove("is-fullscreen"));
-function iaClose(){quizDialog.close();}
+quizDialog.addEventListener("close",()=>{
+ quizDialog.classList.remove("is-fullscreen","dialog-fallback-open");
+ document.body.classList.remove("quiz-dialog-fallback");
+});
+quizDialog.addEventListener("click",event=>{
+ if(event.target===quizDialog)closeQuizDialog();
+});
+function iaClose(){closeQuizDialog();}
 function iaHologramMarkup(state,caption){
  return '<div class="ia-hologram ia-hologram-'+state+'" role="img" aria-label="Cérebro holográfico da magIA: '+caption+'"><div class="ia-holo-grid"></div><div class="ia-holo-orbit ia-holo-orbit-a"></div><div class="ia-holo-orbit ia-holo-orbit-b"></div><div class="ia-holo-core"><svg viewBox="0 0 320 250" aria-hidden="true"><defs><linearGradient id="brainGlow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9ffcff"/><stop offset=".48" stop-color="#7c8cff"/><stop offset="1" stop-color="#d18bff"/></linearGradient><filter id="brainBlur"><feGaussianBlur stdDeviation="5"/></filter></defs><g fill="none" stroke="url(#brainGlow)" stroke-linecap="round" stroke-linejoin="round"><path d="M157 42c-22-27-62-14-65 15-26-5-45 17-36 41-25 16-22 52 2 64-9 29 12 53 40 49 11 25 42 27 59 8V42Z" stroke-width="4"/><path d="M163 42c22-27 62-14 65 15 26-5 45 17 36 41 25 16 22 52-2 64 9 29-12 53-40 49-11 25-42 27-59 8V42Z" stroke-width="4"/><path d="M157 42v177M91 76q31 2 31 31t-28 33m-31-42q26-3 35 19m-38 36q34-13 45 19m-25 22q20-22 39-9m81-109q-31 2-31 31t28 33m31-42q-26-3-35 19m38 36q-34-13-45 19m25 22q-20-22-39-9" stroke-width="3"/><path d="M105 58l17 17 25-7 10 18m55-28-17 17-25-7-10 18M76 119l22 8 4 24-17 16m159-48-22 8-4 24 17 16M112 197l20-16 25 10m51 6-20-16-25 10" stroke-width="2" opacity=".85"/><g fill="#c8ffff" stroke="none"><circle cx="105" cy="58" r="4"/><circle cx="147" cy="88" r="4"/><circle cx="215" cy="58" r="4"/><circle cx="173" cy="88" r="4"/><circle cx="76" cy="119" r="4"/><circle cx="244" cy="119" r="4"/><circle cx="112" cy="197" r="4"/><circle cx="208" cy="197" r="4"/><circle cx="157" cy="42" r="4"/></g></g><path d="M65 224q95 33 190 0" fill="none" stroke="#65eaff" stroke-width="2" opacity=".7"/></svg><div class="ia-brain-pulse"></div></div><div class="ia-holo-hands"><span></span><span></span></div><div class="ia-holo-caption"><i></i>'+caption+'</div><span class="ia-holo-node node-one">NEURAL LINK <b>●</b></span><span class="ia-holo-node node-two">MAGIA CORE <b>✧</b></span></div>';
 }
@@ -149,6 +176,10 @@ function renderIAResult(){
 // Liga os cartões da página inicial às experiências correspondentes.
 // A delegação mantém o clique funcional mesmo quando o conteúdo interno do
 // cartão é atualizado ou o usuário toca em qualquer área do próprio cartão.
+if(typeof navigator!=="undefined"&&"serviceWorker" in navigator){
+ navigator.serviceWorker.register("/sw.js").catch(()=>{});
+}
+
 document.addEventListener("click", event => {
   const target = event.target;
   if (!(target instanceof Element)) return;
@@ -161,7 +192,7 @@ document.addEventListener("click", event => {
   event.preventDefault();
   if (quizId === "ia") {
     renderIAIntro();
-    if (!quizDialog.open) quizDialog.showModal();
+    showQuizDialog(true);
     return;
   }
 
