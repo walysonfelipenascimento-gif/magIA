@@ -25,6 +25,11 @@ const genericEnd = app.indexOf("function renderResult(){", genericStart);
 const genericFlow = app.slice(genericStart, genericEnd);
 check("Bullying and Identity use Magnetor, not the AI companion",
   genericFlow.includes("magnetorMarkup(") && !genericFlow.includes("mentorMarkup("));
+check("Magnetor reuses the animated holographic brain visual",
+  app.includes("iaHologramMarkup(state===") &&
+  app.includes("magnetor-holographic") &&
+  css.includes(".magnetor-holographic") &&
+  css.includes(".magnetor-brain-visual .ia-hologram"));
 
 const aiFlowStart = app.indexOf("function renderIAQuestion(){");
 const aiFlowEnd = app.indexOf("function renderIAResult(){", aiFlowStart);
@@ -71,7 +76,7 @@ for (const item of core) {
   assert.ok(existsSync(new URL(path, import.meta.url)), "Missing Service Worker asset: " + item);
 }
 check("all Service Worker core assets exist", true);
-check("Service Worker cache version is updated", /const CACHE="magia-shell-v11"/.test(sw));
+check("Service Worker cache version is updated", /const CACHE="magia-shell-v12"/.test(sw));
 
 const externalUrls = [...app.matchAll(/url:"(https?:\/\/[^"]+)"/g)].map((match) => match[1]);
 check("quiz source URLs use HTTPS", externalUrls.length > 0 && externalUrls.every((url) => url.startsWith("https://")));

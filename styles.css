@@ -834,3 +834,37 @@ img,svg,video,canvas{max-width:100%}
 .ia-question-screen .ia-primary{background:linear-gradient(100deg,#0ebeea,#586bff 55%,#a45bff);box-shadow:0 8px 24px rgba(52,135,255,.28);transition:transform .22s,filter .22s,box-shadow .22s}
 .ia-question-screen .ia-primary:not(:disabled):hover{transform:translateY(-2px);filter:brightness(1.13);box-shadow:0 12px 30px rgba(75,137,255,.4)}
 @media(prefers-reduced-motion:reduce){.ia-question-screen.quiz-flow-enter *,.ia-question-screen .ia-answer{animation:none!important;transition:none!important}}
+
+
+/* Magnetor holographic core — visual language aligned with the AI brain experience. */
+.magnetor-holographic{--magnetor-cyan:#79f5ff;--magnetor-violet:#a77bff;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr) 28px;align-items:center;gap:18px;min-height:188px;width:min(100%,680px);padding:15px 20px;border:1px solid #79eaff38;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 20% 50%,#3467a733,transparent 47%),linear-gradient(125deg,#101d3bdc,#1b1740e8 60%,#16152fe8);box-shadow:0 18px 48px #05081766,inset 0 1px #ffffff18}
+.magnetor-holographic:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.3;background:linear-gradient(90deg,transparent 49.8%,#82eaff16 50%,transparent 50.2%),linear-gradient(transparent 49.8%,#82eaff16 50%,transparent 50.2%);background-size:24px 24px;mask-image:linear-gradient(90deg,#000,transparent 75%)}
+.magnetor-brain-visual{position:relative;min-width:0;height:155px;display:grid;place-items:center;overflow:hidden}
+.magnetor-brain-visual .ia-hologram{width:100%;height:155px;min-height:0;overflow:visible}
+.magnetor-brain-visual .ia-holo-grid{inset:20% 0 -5%;background-size:17px 17px;opacity:.45}
+.magnetor-brain-visual .ia-holo-core{width:76%;max-width:190px;filter:drop-shadow(0 0 12px #6ceeff9c)}
+.magnetor-brain-visual .ia-holo-orbit{width:80%;height:27%}
+.magnetor-brain-visual .ia-holo-orbit-b{width:90%;height:37%}
+.magnetor-brain-visual .ia-holo-hands{display:none}
+.magnetor-brain-visual .ia-holo-caption{bottom:0;font-size:5px;letter-spacing:1px;white-space:nowrap}
+.magnetor-brain-visual .ia-holo-node{font-size:5px;padding:5px 6px;letter-spacing:.6px}
+.magnetor-brain-visual .ia-holo-node.node-one{top:8%;left:-2%}
+.magnetor-brain-visual .ia-holo-node.node-two{right:-3%;bottom:23%}
+.magnetor-brain-ring{position:absolute;inset:17% 12%;border:1px solid #78edff35;border-radius:50%;transform:rotate(-28deg);pointer-events:none}
+.magnetor-brain-ring.ring-b{inset:8% 22%;border-color:#bd8bff35;transform:rotate(52deg)}
+.magnetor-guide-copy{position:relative;z-index:2;min-width:0;text-align:left}
+.magnetor-guide-copy .magnetor-guide-label{display:block;color:#8fefff;font-size:8px;font-weight:800;letter-spacing:1.5px;margin-bottom:10px}
+.magnetor-guide-copy strong{display:block;color:#f3f4ff;font:600 clamp(13px,1.5vw,17px)/1.45 var(--display)}
+.magnetor-guide-copy small{display:block;margin-top:11px;color:#8294c2;font-size:7px;letter-spacing:1.3px}
+.magnetor-data-stream{display:flex;gap:4px;align-items:center;margin-top:12px}
+.magnetor-data-stream i{display:block;width:15px;height:3px;border-radius:5px;background:linear-gradient(90deg,#65eaff,#9c7dff);animation:magnetor-data 1.2s ease-in-out infinite}
+.magnetor-data-stream i:nth-child(2){animation-delay:.12s}.magnetor-data-stream i:nth-child(3){animation-delay:.24s}.magnetor-data-stream i:nth-child(4){animation-delay:.36s}.magnetor-data-stream i:nth-child(5){animation-delay:.48s}
+.magnetor-status-orb{width:26px;height:26px;border:1px solid #7deeff66;border-radius:50%;display:grid;place-items:center;color:#a7f8ff;background:#55dfff13;box-shadow:0 0 20px #65dfff44;animation:magnetor-orb 2.8s ease-in-out infinite}
+.magnetor-bullying .magnetor-brain-visual{filter:hue-rotate(-8deg) saturate(1.05)}
+.magnetor-identidade .magnetor-brain-visual{filter:hue-rotate(15deg) saturate(1.12)}
+.magnetor-reacting .magnetor-status-orb{background:#5fffd522;box-shadow:0 0 25px #5fffd577}
+.magnetor-celebrating .magnetor-brain-visual{filter:brightness(1.2) saturate(1.2)}
+@keyframes magnetor-data{0%,100%{transform:scaleX(.45);opacity:.45;transform-origin:left}50%{transform:scaleX(1);opacity:1}}
+@keyframes magnetor-orb{0%,100%{transform:scale(.88);box-shadow:0 0 12px #65dfff33}50%{transform:scale(1.08);box-shadow:0 0 24px #65dfff88}}
+@media(max-width:620px){.magnetor-holographic{grid-template-columns:100px minmax(0,1fr);gap:10px;min-height:145px;padding:10px 12px;border-radius:16px}.magnetor-brain-visual{height:125px}.magnetor-brain-visual .ia-hologram{height:125px}.magnetor-brain-visual .ia-holo-node{display:none}.magnetor-brain-visual .ia-holo-caption{font-size:4px;letter-spacing:.4px}.magnetor-guide-copy .magnetor-guide-label{font-size:7px;margin-bottom:7px}.magnetor-guide-copy strong{font-size:12px}.magnetor-guide-copy small{font-size:6px;margin-top:8px}.magnetor-status-orb{display:none}.magnetor-data-stream{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.magnetor-data-stream i,.magnetor-status-orb{animation:none!important}}

@@ -38,9 +38,10 @@ function mentorMarkup(mood, message, label){
 
 function magnetorMarkup(state, message, label){
  const quizKey=Object.keys(quizSets).find(key=>quizSets[key]===activeQuiz);
- const mascot=quizKey==="bullying"?"/assets/mascot-bullying.gif":"/assets/mascot-identity.gif";
- const alt=quizKey==="bullying"?"Mascote animado da trilha de convivência": "Mascote animado da trilha de identidade";
- return '<div class="magnetor-guide magnetor-'+state+' mascot-guide mascot-'+quizKey+'" role="status" aria-live="polite"><div class="mascot-visual"><span class="mascot-halo"></span><img class="quiz-mascot-gif" src="'+mascot+'" alt="'+alt+'" width="180" height="180" loading="eager" decoding="async" fetchpriority="high" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="mascot-fallback" hidden aria-hidden="true">✦</span></div><div class="magnetor-guide-copy"><span class="magnetor-guide-label">'+label+'</span><strong>'+message+'</strong><small>MAGNETOR · JORNADA DE DESCOBERTAS</small></div><div class="magnetor-guide-signal" aria-hidden="true"><i></i><i></i><i></i></div></div>';
+ const identity=quizKey==="identidade";
+ const caption=identity?"IDENTIDADE · CONEXÕES E RESPEITO":"CONVIVÊNCIA · REDE DE APOIO";
+ const brain=iaHologramMarkup(state==="reacting"?"celebrating":state==="thinking"?"curious":"listening",caption);
+ return '<div class="magnetor-guide magnetor-'+state+' magnetor-holographic magnetor-'+quizKey+'" role="status" aria-live="polite"><div class="magnetor-brain-visual">'+brain+'<span class="magnetor-brain-ring ring-a"></span><span class="magnetor-brain-ring ring-b"></span></div><div class="magnetor-guide-copy"><span class="magnetor-guide-label">'+label+'</span><strong>'+message+'</strong><small>MAGNETOR · NÚCLEO DE DESCOBERTAS</small><div class="magnetor-data-stream" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div><span class="magnetor-status-orb" aria-hidden="true">✦</span></div>';
 }
 function renderQuestion(){
  const q=activeQuiz.questions[questionIndex],chosen=answers[questionIndex],total=activeQuiz.questions.length;
