@@ -1120,3 +1120,14 @@ body.quiz-dialog-fallback{overflow:hidden}
 .magia-report-v3 .magia-choice-distribution{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0 2px}
 .magia-report-v3 .magia-choice-distribution span{display:inline-flex;align-items:center;gap:5px;padding:4px 7px;border:1px solid color-mix(in srgb,var(--choice) 35%,transparent);border-radius:8px;color:var(--choice);font-size:.65rem;font-weight:800}
 .magia-report-v3 .magia-choice-distribution b{color:#eef5ff;font-size:.68rem}
+
+/* Check-in opcional de bullying — separado das 12 descobertas aprovadas. */
+.magia-private-checkin .quiz-kicker{color:#ffacd0}
+.magia-private-checkin .quiz-discovery-card{border-color:rgba(255,155,198,.3);background:linear-gradient(115deg,rgba(137,51,103,.18),rgba(57,54,112,.18))}
+.magia-private-checkin .quiz-discovery-card>span{color:#ffb6d6}
+.magia-checkin-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap}
+.magia-checkin-results{display:grid;gap:8px;margin:16px 0}
+.magia-checkin-result-row{padding:10px 12px;border:1px solid rgba(153,183,220,.14);border-radius:10px;background:rgba(19,31,55,.55)}
+.magia-checkin-result-row b{display:block;color:#a9dfea;font-size:.65rem;letter-spacing:.08em}
+.magia-checkin-result-row p{margin:5px 0 0;color:#e3e9f5;font-size:.76rem;line-height:1.5}
+@media(max-width:620px){.magia-checkin-actions{align-items:stretch}.magia-checkin-actions button{flex:1}}
