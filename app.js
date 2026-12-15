@@ -259,6 +259,93 @@ function renderIAResult(){
 }
 
 
+
+/* Relatórios revisados: preservam integralmente as perguntas e analisam as escolhas
+   como evidências de reflexão, sem gabarito, nota de personalidade ou diagnóstico. */
+const reportDimensionSets={
+ ia:[
+  {id:"tech",name:"Técnicas e aplicações",subtitle:"Funcionamento, limites, verificação e informação",questions:[0,2,8]},
+  {id:"human",name:"Pessoas no centro",subtitle:"Aprendizagem, acesso e necessidades da comunidade",questions:[1,6,9]},
+  {id:"ethics",name:"Ética e responsabilidade",subtitle:"Vieses, privacidade e impactos",questions:[3,4,10]},
+  {id:"design",name:"Autoria e criação",subtitle:"Aprendizagem ativa, autoria e futuro",questions:[5,7,11]}
+ ],
+ bullying:quizReportDimensions.bullying,
+ identidade:quizReportDimensions.identidade
+};
+const reportColors=["#72e6ed","#a78bfa","#f2a6ce","#e7c58f"];
+function reportEscape(value){
+ return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function reportDimensionMarkup(questions,answers,dimensions,noScore){
+ return dimensions.map((d,i)=>{
+  const rows=d.questions.map(index=>{
+   const q=questions[index],answer=answers[index];
+   if(!q)return "";
+   const selected=answer===undefined?"Não respondida":q.a[answer];
+   return '<div class="report-evidence-row"><span class="report-evidence-index">'+String(index+1).padStart(2,"0")+'</span><div><b>'+reportEscape(q.topic||d.name)+'</b><p>'+reportEscape(selected)+'</p><small>Escolha registrada nesta dimensão</small></div></div>';
+  }).join("");
+  return '<article class="shared-dimension-card report-dimension-evidence" style="--dimension:'+reportColors[i]+'"><div class="shared-dimension-head"><span>0'+(i+1)+' · DIMENSÃO</span><strong>'+d.questions.length+' QUESTÕES</strong></div><h3>'+reportEscape(d.name)+'</h3><p>'+reportEscape(d.subtitle)+'</p><div class="report-evidence-list">'+rows+'</div></article>';
+ }).join("");
+}
+function renderResult(){
+ const total=activeQuiz.questions.length,key=Object.keys(quizSets).find(k=>quizSets[k]===activeQuiz),noScore=!!activeQuiz.noScore;
+ const dimensions=reportDimensionSets[key]||[];
+ const sources=(activeQuiz.sources||[]).map(s=>'<a class="quiz-source-link shared-source" href="'+reportEscape(s.url)+'" target="_blank" rel="noopener noreferrer"><span>↗</span><div><b>'+reportEscape(s.name)+'</b><small>'+reportEscape(s.detail)+'</small></div></a>').join("");
+ const details=activeQuiz.questions.map((q,i)=>{
+  const selected=q.a[answers[i]]??"Não respondida";
+  const dimension=dimensions.find(d=>d.questions.includes(i));
+  return '<article class="quiz-result-row shared-answer-row"><span class="shared-answer-index">'+String(i+1).padStart(2,"0")+'</span><div class="quiz-result-copy"><b>'+reportEscape(dimension?.name||"JORNADA")+'</b><h3>'+reportEscape(q.q)+'</h3><div class="quiz-review-answer"><small>SUA ESCOLHA</small><p>'+reportEscape(selected)+'</p></div><p class="quiz-result-explanation">'+reportEscape(q.why||"")+'</p>'+(q.fact?'<div class="quiz-result-fact"><small>✦ CONTEXTO</small><p>'+reportEscape(q.fact)+'</p></div>':'')+'</div></article>';
+ }).join("");
+ const choices={
+  ia:["Conferir informações em fontes confiáveis antes de compartilhar","Usar IA como apoio e revisar com pensamento próprio","Proteger dados pessoais e respeitar a privacidade","Ouvir pessoas afetadas e avaliar impactos antes de decidir"],
+  bullying:["Interromper a situação com segurança, sem humilhar ninguém","Acolher quem foi atingido e ouvir sem julgar","Procurar um adulto de confiança e a equipe da escola","Não compartilhar a exposição e ajudar a proteger a pessoa"],
+  identidade:["Ouvir os mais velhos e aprender com as memórias da comunidade","Participar de ações culturais e escolares com respeito","Pesquisar direitos e fortalecer a participação coletiva","Valorizar a história PANKARÁ sem divulgar conhecimentos restritos"]
+ };
+ const approach=choices[key]?.[closingChoice]||"Refletir e agir com responsabilidade";
+ const practical=key==="bullying"
+  ?"Se houver intimidação, priorize a segurança, acolha sem culpabilizar, não amplie a exposição e procure um adulto confiável ou a equipe escolar. A prevenção é coletiva e não exige que um estudante enfrente a situação sozinho. Referências legais: Lei nº 13.185/2015, Lei nº 14.811/2024 e ECA."
+  :key==="identidade"
+  ?"Este mapa não define identidade nem pertencimento. Para aprofundar história, memória e território, priorize materiais e orientações do próprio povo PANKARÁ, com validação comunitária e respeito aos conhecimentos que não devem ser divulgados. Referências gerais: Constituição Federal, art. 231, e Lei nº 11.645/2008."
+  :"Use ferramentas como apoio, verifique informações, proteja dados pessoais e mantenha responsabilidade humana nas decisões. As dimensões seguem como referência educativa o Framework de Competências em IA para Estudantes da UNESCO (2024), sem transformar esta atividade em teste psicológico.";
+ const summary=key==="ia"
+  ?"Uma leitura das suas escolhas sobre tecnologia, ética, aprendizagem e participação humana."
+  :key==="bullying"
+  ?"Uma leitura das suas escolhas sobre reconhecimento, respeito, acolhimento e prevenção."
+  :"Um mapa de temas explorados sobre memória, território, direitos e participação PANKARÁ.";
+ const overview=noScore
+  ?'<div class="shared-map-overview"><div class="shared-map-ring" style="background:conic-gradient(#72e6ed 0 25%,#a78bfa 25% 50%,#f2a6ce 50% 75%,#e7c58f 75% 100%)"><div><b>12</b><small>REFLEXÕES</small></div></div><div><span>MAPA DE TEMAS</span><h2>Quatro eixos para aprofundar a memória, o território e a participação.</h2><p>Os segmentos identificam os temas percorridos. Não representam nota, pertencimento ou autenticidade indígena.</p></div></div>'
+  :'<div class="shared-map-overview"><div class="shared-map-ring" style="background:conic-gradient(#72e6ed 0 25%,#a78bfa 25% 50%,#f2a6ce 50% 75%,#e7c58f 75% 100%)"><div><b>12</b><small>ESCOLHAS</small></div></div><div><span>SÍNTESE DA JORNADA</span><h2>12 escolhas distribuídas em quatro dimensões de aprendizagem.</h2><p>O gráfico representa a estrutura temática das perguntas, não uma nota nem um percentual de acertos.</p></div></div>';
+ const dimensionCards=reportDimensionMarkup(activeQuiz.questions,answers,dimensions,noScore);
+ const nextStep=noScore
+  ?"Continue a jornada com educadores e pessoas da comunidade PANKARÁ. Consulte fontes próprias e respeite as orientações comunitárias sobre registros e divulgação."
+  :"Use as escolhas registradas como ponto de partida: retome os contextos, compare as fontes e converse sobre situações reais com educadores ou pessoas de confiança.";
+ const hero=magnetorMarkup("celebrating",noScore?"Este mapa organiza temas e reflexões, sem avaliar identidades.":"Este relatório organiza suas escolhas e os conhecimentos explorados.","MAGNETOR · SUA JORNADA");
+ quizContent.innerHTML='<div class="quiz-experience quiz-result-experience quiz-magnetor-result quiz-theme-'+key+' shared-report-experience"><div class="quiz-experience-top"><span class="quiz-kicker">RELATÓRIO DE DESCOBERTAS E APRENDIZAGEM</span><span class="quiz-live"><i></i> JORNADA CONCLUÍDA</span></div><section class="quiz-result-hero">'+hero+'<h2>Seu mapa de aprendizagem</h2><p>'+summary+'</p></section><section class="quiz-result-details"><div class="shared-report-intro"><span>01 / VISÃO GERAL</span><b>12 QUESTÕES · 4 DIMENSÕES</b></div>'+overview+'<div class="shared-report-intro"><span>02 / DIMENSÕES E EVIDÊNCIAS</span><b>SUAS ESCOLHAS REAIS</b></div><div class="shared-dimension-grid">'+dimensionCards+'</div><section class="shared-next-step"><span>03 / PRÓXIMO PASSO</span><h2>Como aprofundar esta jornada</h2><p>'+nextStep+'</p></section><div class="quiz-closing-choice"><span>✦ SUA ABORDAGEM ESCOLHIDA</span><h3>'+reportEscape(approach)+'</h3><p>'+practical+'</p></div><div class="shared-report-intro"><span>04 / TRILHA COMPLETA</span><b>12 PERGUNTAS E EXPLICAÇÕES</b></div>'+details+'<section class="quiz-source-section"><div class="shared-report-intro"><span>05 / PESQUISA, LEGISLAÇÃO E FONTES</span><b>PARA APROFUNDAR</b></div><p class="shared-sources-note">'+(noScore?"As referências gerais apoiam o estudo de direitos e educação; conhecimentos culturais específicos devem ser confirmados com a comunidade PANKARÁ.":"As fontes fundamentam os temas educativos. Consulte os textos originais para conhecer seu contexto e seus limites.")+'</p>'+sources+'</section><div class="shared-report-disclaimer"><b>Como interpretar:</b> este relatório descreve as alternativas escolhidas nesta sessão. Não apresenta gabarito, não classifica pessoas, não mede personalidade e não é instrumento psicológico ou psicométrico validado. '+(noScore?"A identidade e o pertencimento PANKARÁ não são avaliados por questionários.":"As dimensões organizam assuntos das perguntas; não representam um diagnóstico nem uma medida individual validada.")+'</div><button class="primary-button quiz-next" id="quizAgain">Refazer jornada <span>↻</span></button><button class="skip-button" id="quizDone">Voltar para a página inicial</button></section></div>';
+ $("#quizAgain").addEventListener("click",()=>openQuiz(key));$("#quizDone").addEventListener("click",closeQuizDialog);
+}
+function renderIAResult(){
+ const total=iaQuestions.length;
+ const dimensions=iaDimensions.map(dim=>{
+  const items=iaQuestions.map((q,i)=>({q,answer:iaAnswers[i],index:i})).filter(x=>x.q.dimension.id===dim.id);
+  return {...dim,items,total:items.length};
+ });
+ const rows=iaQuestions.map((q,i)=>{
+  const picked=q.a[iaAnswers[i]]??"Não respondida";
+  return '<article class="ia-report-row ia-v2-report-row"><span class="ia-v2-row-number">'+String(i+1).padStart(2,"0")+'</span><div class="ia-report-row-content"><b>'+reportEscape(q.dimension.short)+' · '+reportEscape(q.topic)+'</b><h3>'+reportEscape(q.q)+'</h3><div class="ia-review-answer"><small>SUA ESCOLHA</small><span>'+reportEscape(picked)+'</span></div><p>'+reportEscape(q.why)+'</p><div class="ia-fact"><b>CONTEXTO DA DESCOBERTA</b> '+reportEscape(q.fact)+'</div></div></article>';
+ }).join("");
+ const dimensionRows=dimensions.map((d,i)=>{
+  const evidence=d.items.map(item=>'<div class="report-evidence-row"><span class="report-evidence-index">'+String(item.index+1).padStart(2,"0")+'</span><div><b>'+reportEscape(item.q.topic)+'</b><p>'+reportEscape(item.q.a[item.answer]??"Não respondida")+'</p><small>Alternativa selecionada</small></div></div>').join("");
+  return '<article class="ia-v2-result-dimension dim-'+d.id+'"><div class="ia-v2-result-dim-head"><span>0'+(i+1)+' · '+d.icon+'</span><b>'+reportEscape(d.name)+'</b><strong>'+d.total+' QUESTÕES</strong></div><p>'+reportEscape(d.description)+'</p><div class="report-evidence-list">'+evidence+'</div></article>';
+ }).join("");
+ const approachNames=["Conferir informações em fontes confiáveis antes de compartilhar","Usar IA como apoio e revisar com pensamento próprio","Proteger dados pessoais e respeitar a privacidade","Ouvir pessoas afetadas e avaliar impactos antes de decidir"];
+ const sources=iaSources.map(s=>'<a class="ia-source" href="'+reportEscape(s.url)+'" target="_blank" rel="noopener noreferrer"><span class="ia-source-icon">↗</span><span><b>'+reportEscape(s.name)+'</b><small>'+reportEscape(s.detail)+'</small></span></a>').join("");
+ const reportBrain=iaHologramMarkup("celebrating","MAPA DE APRENDIZAGEM · 12 QUESTÕES");
+ quizContent.innerHTML='<div class="ia-app quiz-shared-panel ia-report-app ia-redesigned ia-v2-report"><header class="ia-topline"><div class="ia-brand"><span class="ia-brand-symbol">m✳</span><span>magIA <small>RELATÓRIO DE APRENDIZAGEM</small></span></div><div class="ia-top-status"><i></i> ANÁLISE CONCLUÍDA</div><button class="ia-close" id="iaClose" aria-label="Fechar relatório">×</button></header><div class="ia-report-wrap">'+reportBrain+mentorMarkup("celebrating","Sua jornada terminou. Agora, transforme descobertas em conhecimento.","MAGIA · NÚCLEO DE APRENDIZAGEM")+'<div class="ia-report-head"><div><div class="ia-eyebrow">DOSSIÊ IA-012 · SÍNTESE EDUCATIVA</div><h1>Seu mapa de<br><span>aprendizagem em IA.</span></h1><p>Doze situações analisadas em quatro dimensões de competência. O relatório organiza suas escolhas e mostra os contextos para continuar aprendendo.</p></div><div class="ia-report-stamp">MAGIA<br><b>12 QUESTÕES</b><small>4 DIMENSÕES</small></div></div><section class="ia-v2-overview"><div class="ia-v2-score-ring" style="--score:270deg"><div><strong>12</strong><small>ESCOLHAS</small></div></div><div><span>VISÃO GERAL</span><h2>12 escolhas em quatro dimensões de aprendizagem</h2><p>Este gráfico apresenta a estrutura da investigação, não uma pontuação de acertos ou uma medida de capacidade.</p></div></section><section class="ia-report-section"><div class="ia-section-heading"><span>01 / MAPA DAS QUATRO DIMENSÕES</span><b>ESCOLHAS E EVIDÊNCIAS</b></div><div class="ia-v2-dimension-results">'+dimensionRows+'</div></section><section class="ia-v2-insight"><div class="ia-eyebrow">02 / CONTINUIDADE DA APRENDIZAGEM</div><h2>Transforme suas escolhas em investigação.</h2><p>Retome as explicações das questões, compare as fontes indicadas e converse sobre aplicações reais da IA, seus limites e seus impactos.</p></section><section class="ia-awareness"><div class="ia-awareness-icon">✳</div><div><div class="ia-section-heading"><span>03 / ESCOLHA PARA A VIDA REAL</span></div><h2>Como você pretende aplicar esse conhecimento?</h2><p>Sua abordagem escolhida: '+reportEscape(approachNames[closingChoice??1])+'. A IA pode apoiar ideias e processos, mas decisões e responsabilidades continuam envolvendo pessoas.</p></div></section><section class="ia-report-section"><div class="ia-section-heading"><span>04 / TRILHA COMPLETA</span><b>12 PERGUNTAS E EXPLICAÇÕES</b></div><div class="ia-report-rows">'+rows+'</div></section><section class="ia-report-section"><div class="ia-section-heading"><span>05 / BASE EDUCACIONAL E PESQUISA</span><b>FONTES PRIMÁRIAS</b></div><p class="ia-sources-intro">As quatro dimensões dialogam com o Framework de Competências em IA para Estudantes da UNESCO (2024). As perguntas são uma adaptação didática desta experiência, não uma reprodução integral do instrumento.</p><div class="ia-sources">'+sources+'</div></section><div class="ia-report-disclaimer"><b>Como interpretar:</b> este relatório descreve as escolhas feitas nesta sessão e organiza temas educativos. Não é avaliação psicológica, diagnóstico, teste de personalidade nem instrumento psicométrico validado; não produz rótulos ou comparações entre estudantes.</div><div class="ia-report-actions"><button class="ia-primary" id="iaRestart">REFAZER INVESTIGAÇÃO <span>↻</span></button><button class="ia-secondary" id="iaFinish">VOLTAR À magIA <span>↗</span></button></div><div class="ia-report-footer"><span>MAGIA · CONHECIMENTO QUE TRANSFORMA</span><span>DOSSIÊ IA-012 · ENCERRADO</span></div></div></div>';
+ $("#iaClose").addEventListener("click",iaClose);
+ $("#iaRestart").addEventListener("click",()=>{iaStep=0;iaAnswers=[];closingChoice=null;renderIAIntro();});
+ $("#iaFinish").addEventListener("click",iaClose);
+}
+
 // Liga os cartões da página inicial às experiências correspondentes.
 // A delegação mantém o clique funcional mesmo quando o conteúdo interno do
 // cartão é atualizado ou o usuário toca em qualquer área do próprio cartão.
