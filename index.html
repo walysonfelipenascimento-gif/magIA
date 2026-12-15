@@ -96,7 +96,7 @@
       <div class="learning-summary">
         <article class="learning-summary-card"><span>TRILHAS CONCLUÍDAS</span><strong id="learningCompleted">00</strong><small>de 03 disponíveis</small></article>
         <article class="learning-summary-card"><span>JORNADAS REALIZADAS</span><strong id="learningAttempts">00</strong><small>quizzes concluídos</small></article>
-        <article class="learning-summary-card"><span>APROVEITAMENTO</span><strong id="learningAverage">—</strong><small>média das respostas</small></article>
+        <article class="learning-summary-card"><span>RESPOSTAS REGISTRADAS</span><strong id="learningResponses">00</strong><small>em jornadas concluídas</small></article>
       </div>
       <div class="learning-stats-panel">
         <div class="learning-panel-heading"><div><span class="eyebrow">VISÃO POR TEMA</span><h3>Seu progresso</h3></div><span class="learning-private"><i></i> SALVO NESTE DISPOSITIVO</span></div>
@@ -124,7 +124,7 @@
   <footer><a class="brand footer-brand" href="/"><span class="brand-mark">m<span>✳</span></span><span>mag<span class="brand-ai">IA</span></span></a><span>Conhecimento que transforma.</span><span>© <span id="year"></span> magIA</span></footer>
 
   <dialog class="quiz-dialog" id="quizDialog"><div class="quiz-shell"><button class="dialog-close" id="quizClose" aria-label="Fechar">×</button><div id="quizContent"></div></div></dialog>
-  <dialog class="profile-dialog" id="profileDialog"><form method="dialog" class="profile-form"><button class="dialog-close" aria-label="Fechar">×</button><span class="eyebrow">ANTES DE COMEÇAR</span><h2>Como podemos<br><span>te chamar?</span></h2><p>É opcional. Você pode continuar sem informar nada.</p><label for="visitorName">Seu nome ou apelido</label><input id="visitorName" maxlength="32" placeholder="Como prefere ser chamado?"><label for="visitorSchool">Sua escola <small>(opcional)</small></label><input id="visitorSchool" maxlength="80" placeholder="Nome da escola"><button class="primary-button" id="saveProfile" type="button">Continuar <span>→</span></button><button class="skip-button" id="skipProfile" type="button">Pular por enquanto</button></form></dialog>
+  <dialog class="profile-dialog" id="profileDialog"><form id="profileForm" class="profile-form"><button class="dialog-close" id="profileClose" type="button" aria-label="Fechar">×</button><span class="eyebrow">ANTES DE COMEÇAR</span><h2>Como podemos<br><span>te chamar?</span></h2><p>É opcional. Nome e escola ficam apenas nesta sessão; nada é enviado.</p><label for="visitorName">Seu nome ou apelido</label><input id="visitorName" maxlength="32" placeholder="Como prefere ser chamado?"><label for="visitorSchool">Sua escola <small>(opcional)</small></label><input id="visitorSchool" maxlength="80" placeholder="Nome da escola"><button class="primary-button" id="saveProfile" type="submit">Continuar <span>→</span></button><button class="skip-button" id="skipProfile" type="button">Pular por enquanto</button></form></dialog>
   <script src="/app.js?v=19" defer></script>
 </body>
 </html>
