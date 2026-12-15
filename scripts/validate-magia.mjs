@@ -22,7 +22,7 @@ check("discovery and theme styles exist", css.includes(".quiz-discovery-card") &
 const m=sw.match(/const CORE=\[([\s\S]*?)\];/);
 check("service worker core assets exist", !!m && JSON.parse("["+m[1]+"]").every(x=>existsSync(new URL(x==="/"?"../index.html":"../"+x.replace(/^\//,""),import.meta.url))));
 check("service worker cache is v17", sw.includes("magia-shell-v17"));
-check("HTML loads a versioned deferred app script", /app\.js\?v=16[^"]*["][^>]*defer/.test(html));
+check("HTML loads the current versioned deferred app script", /app\.js\?v=17[^"]*["][^>]*defer/.test(html));
 check("quiz dialog has native and fallback open paths", app.includes("showQuizDialog(fullscreen=false)") && app.includes("dialog-fallback-open"));
 check("IA quiz opens the full-screen dialog", app.includes("showQuizDialog(true)"));
 check("quiz close control is wired", app.includes('$("#quizClose").addEventListener("click",closeQuizDialog)'));
@@ -70,8 +70,16 @@ function runQuizClickSmoke(quizId,expectedText){
  assert.equal(dialog.open,true,quizId+" click should open quiz dialog");
  assert.ok(content.innerHTML.includes(expectedText),quizId+" should render its own quiz screen");
 }
-runQuizClickSmoke("ia","Explore o universo da");
+runQuizClickSmoke("ia","Entenda a IA.");
 runQuizClickSmoke("bullying","O bullying é uma intimidação sistemática");
 runQuizClickSmoke("identidade","A identidade de um povo indígena");
 console.log("PASS runtime click smoke test for IA, Bullying and PANKARÁ");
+
+check("IA quiz uses one 12-question source derived from quizSets", app.includes("const iaQuestions=quizSets.ia.questions.map") && app.includes("let iaStep=0,iaAnswers=[];"));
+check("IA investigation defines exactly four UNESCO competency dimensions", ["human","ethics","tech","design"].every(id=>app.includes('id:"'+id+'"')) && app.includes("const iaQuestionDimension="));
+check("IA question bank is divided into three questions per dimension", app.includes('["tech","tech","tech","ethics","ethics","design","human","design","tech","human","ethics","design"]'));
+check("IA intro and progress use 12 questions, not the legacy eight-step flow", app.includes("12 QUESTÕES") && app.includes(" / 12") && !app.includes(" / 08"));
+check("IA report includes four dimension-specific results and learning recommendations", app.includes("ia-v2-dimension-results") && app.includes("INDICADOR DE APRENDIZAGEM") && app.includes("PRÓXIMA FRONTEIRA DE APRENDIZAGEM"));
+check("IA report discloses that it is not a validated psychological instrument", app.includes("não é avaliação psicológica") && app.includes("instrumento psicométrico validado"));
+check("IA quiz cites the official UNESCO 2024 student competency framework", app.includes("AI Competency Framework for Students (2024)") && app.includes("ai-competency-framework-students"));
 console.log("magIA discovery validation completed.");
