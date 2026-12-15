@@ -21,7 +21,7 @@ check("PANKARÁ card has dedicated title and community-led framing", html.includ
 check("discovery and theme styles exist", css.includes(".quiz-discovery-card") && css.includes(".quiz-theme-identidade") && css.includes(".quiz-theme-bullying"));
 const m=sw.match(/const CORE=\[([\s\S]*?)\];/);
 check("service worker core assets exist", !!m && JSON.parse("["+m[1]+"]").every(x=>existsSync(new URL(x==="/"?"../index.html":"../"+x.replace(/^\//,""),import.meta.url))));
-check("service worker cache is v17", sw.includes("magia-shell-v17"));
+check("service worker cache is v17", sw.includes("magia-shell-v18"));
 check("HTML loads the current versioned deferred app script", /app\.js\?v=17[^"]*["][^>]*defer/.test(html));
 check("quiz dialog has native and fallback open paths", app.includes("showQuizDialog(fullscreen=false)") && app.includes("dialog-fallback-open"));
 check("IA quiz opens the full-screen dialog", app.includes("showQuizDialog(true)"));
@@ -84,3 +84,8 @@ check("IA includes a separate practical action choice before its report", app.in
 check("IA report discloses that it is not a validated psychological instrument", app.includes("Não é avaliação psicológica") && app.includes("instrumento psicométrico validado"));
 check("IA quiz cites the official UNESCO 2024 student competency framework", app.includes("AI Competency Framework for Students (2024)") && app.includes("ai-competency-framework-students"));
 console.log("magIA discovery validation completed.");
+
+check("Bullying and PANKARÁ use dimension-based research reports", app.includes("const quizReportDimensions=") && app.includes("shared-dimension-grid") && app.includes("shared-report-disclaimer"));
+check("Bullying report scores knowledge by the answer key, not keyword guesses", app.includes("answers[i]===q.correct") && !app.includes("let g=\"Conhecimento e participação\""));
+check("PANKARÁ report explicitly avoids identity scoring and classification", app.includes("esta atividade não pontua identidade") && app.includes("sem pontuação ou classificação"));
+check("All generic quiz reports include selected approach, question review, and sources", app.includes("SUA ABORDAGEM ESCOLHIDA") && app.includes("TRILHA COMPLETA") && app.includes("PESQUISA, LEGISLAÇÃO E FONTES"));
