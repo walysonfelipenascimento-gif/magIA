@@ -21,7 +21,7 @@ const magnetor=app.slice(app.indexOf("function magnetorMarkup("),app.indexOf("fu
 check("Magnetor on non-AI journeys does not reuse the IA holographic brain",magnetor.length>0&&!magnetor.includes("iaHologramMarkup"));
 check("PANKARÁ journey is never scored or used to classify identity",bank.includes("noScore:true")&&/não mede identidade, pertencimento ou autenticidade PANKARÁ/i.test(app));
 check("all three quizzes use answer-choice distribution reports",app.includes("magia-choice-distribution")&&app.includes("counts=[0,0,0,0]")&&app.includes("recordQuizCompletion(key,total)"));
-check("bullying personal check-in is not part of the public exhibition flow",!app.includes("CHECK-IN PRIVADO")&&!app.includes("magiaBullyingSignalMarkup"));
+check("public exhibition flow contains no personal bullying check-in",!app.includes("function magiaBullyingSignalMarkup")&&!app.includes("CHECK-IN PRIVADO")&&!app.includes("magiaBullyingSignalMarkup"));
 check("public quizzes retain their final practical action step",app.includes("function renderApproach(){renderApproachAction();}")&&app.includes("function renderApproachAction(){")&&app.includes("approachNext"));
 check("curiosity cards are populated from the approved quiz content",app.includes("function renderCuriosities()")&&app.includes('$("#curiosityGrid")')&&app.includes("CONSULTAR REFERÊNCIA"));
 check("learning dashboard records aggregate-only completion counts",app.includes("MAGIA_STATS_KEY")&&app.includes("function recordQuizCompletion")&&app.includes('$("#learningResponses")')&&app.includes("localStorage.setItem(MAGIA_STATS_KEY"));
