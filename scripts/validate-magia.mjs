@@ -77,9 +77,10 @@ console.log("PASS runtime click smoke test for IA, Bullying and PANKARÁ");
 
 check("IA quiz uses one 12-question source derived from quizSets", app.includes("const iaQuestions=quizSets.ia.questions.map") && app.includes("let iaStep=0,iaAnswers=[];"));
 check("IA investigation defines exactly four UNESCO competency dimensions", ["human","ethics","tech","design"].every(id=>app.includes('id:"'+id+'"')) && app.includes("const iaQuestionDimension="));
-check("IA question bank is divided into three questions per dimension", app.includes('["tech","tech","tech","ethics","ethics","design","human","design","tech","human","ethics","design"]'));
+check("IA question bank is divided into three questions per dimension", app.includes('["tech","human","tech","ethics","ethics","design","human","design","tech","human","ethics","design"]'));
 check("IA intro and progress use 12 questions, not the legacy eight-step flow", app.includes("12 QUESTÕES") && app.includes(" / 12") && !app.includes(" / 08"));
 check("IA report includes four dimension-specific results and learning recommendations", app.includes("ia-v2-dimension-results") && app.includes("INDICADOR DE APRENDIZAGEM") && app.includes("PRÓXIMA FRONTEIRA DE APRENDIZAGEM"));
+check("IA includes a separate practical action choice before its report", app.includes("function renderIAApproach()") && app.includes("Qual atitude você pretende colocar em prática?") && app.includes("renderIAApproach();"));
 check("IA report discloses that it is not a validated psychological instrument", app.includes("não é avaliação psicológica") && app.includes("instrumento psicométrico validado"));
 check("IA quiz cites the official UNESCO 2024 student competency framework", app.includes("AI Competency Framework for Students (2024)") && app.includes("ai-competency-framework-students"));
 console.log("magIA discovery validation completed.");
