@@ -12,8 +12,8 @@ check("all themes use the shared Magnetor brain and question renderer", app.incl
 check("Você Sabia discovery appears before each question", app.includes("quiz-discovery-card") && app.includes("VOCÊ SABIA?"));
 check("PANKARÁ journey is not scored or used to classify identity", app.includes('category:"POVO PANKARÁ"') && app.includes("noScore:true") && app.includes("Autorreconhecimento não é uma prova"));
 check("quiz no longer marks answers right or wrong", app.includes("function renderApproach(){") && app.includes("SUA ESCOLHA") && !app.includes("RESPOSTA CORRETA"));
-check("results include animated circular choice chart and final real-world approach", app.includes("insight-donut") && app.includes("quiz-closing-choice") && app.includes("UMA ABORDAGEM PARA A VIDA REAL"));
-check("all quizzes include a final action-choice step", app.includes("Interromper a situação com segurança") && app.includes("Ouvir os mais velhos") && app.includes("Conferir informações em fontes confiáveis"));
+check("all quiz results include circular charts, dimension maps, and a real-world next step", app.includes("shared-map-ring") && app.includes("shared-dimension-grid") && app.includes("shared-next-step") && app.includes("quiz-closing-choice"));
+check("all three quizzes include a final action-choice step", app.includes("Interromper a situação com segurança") && app.includes("Ouvir os mais velhos") && app.includes("Conferir informações em fontes confiáveis") && app.includes("renderIAApproach"));
 check("PANKARÁ journey cites constitutional and Indigenous education references", app.includes("Constituição Federal, artigo 231") && app.includes("Lei nº 11.645/2008"));
 check("bullying journey cites Brazilian legislation", app.includes("Lei nº 13.185/2015") && app.includes("Lei nº 14.811/2024"));
 check("all three cards show 12 discoveries", (html.match(/12 descobertas/g)||[]).length===3);
@@ -21,8 +21,8 @@ check("PANKARÁ card has dedicated title and community-led framing", html.includ
 check("discovery and theme styles exist", css.includes(".quiz-discovery-card") && css.includes(".quiz-theme-identidade") && css.includes(".quiz-theme-bullying"));
 const m=sw.match(/const CORE=\[([\s\S]*?)\];/);
 check("service worker core assets exist", !!m && JSON.parse("["+m[1]+"]").every(x=>existsSync(new URL(x==="/"?"../index.html":"../"+x.replace(/^\//,""),import.meta.url))));
-check("service worker cache is v17", sw.includes("magia-shell-v17"));
-check("HTML loads the current versioned deferred app script", /app\.js\?v=17[^"]*["][^>]*defer/.test(html));
+check("service worker cache is v18", sw.includes("magia-shell-v18"));
+check("HTML loads the current versioned deferred app script", /app\.js\?v=18[^"]*["][^>]*defer/.test(html));
 check("quiz dialog has native and fallback open paths", app.includes("showQuizDialog(fullscreen=false)") && app.includes("dialog-fallback-open"));
 check("IA quiz opens the full-screen dialog", app.includes("showQuizDialog(true)"));
 check("quiz close control is wired", app.includes('$("#quizClose").addEventListener("click",closeQuizDialog)'));
@@ -84,3 +84,8 @@ check("IA includes a separate practical action choice before its report", app.in
 check("IA report discloses that it is not a validated psychological instrument", app.includes("Não é avaliação psicológica") && app.includes("instrumento psicométrico validado"));
 check("IA quiz cites the official UNESCO 2024 student competency framework", app.includes("AI Competency Framework for Students (2024)") && app.includes("ai-competency-framework-students"));
 console.log("magIA discovery validation completed.");
+
+check("Bullying and PANKARÁ use dimension-based research reports", app.includes("const quizReportDimensions=") && app.includes("shared-dimension-grid") && app.includes("shared-report-disclaimer"));
+check("Bullying report scores knowledge by the answer key, not keyword guesses", app.includes("answers[i]===q.correct") && !app.includes("let g=\"Conhecimento e participação\""));
+check("PANKARÁ report explicitly avoids identity scoring and classification", app.includes("esta atividade não pontua identidade") && app.includes("sem pontuação ou classificação"));
+check("All generic quiz reports include selected approach, question review, and sources", app.includes("SUA ABORDAGEM ESCOLHIDA") && app.includes("TRILHA COMPLETA") && app.includes("PESQUISA, LEGISLAÇÃO E FONTES"));

@@ -1019,3 +1019,49 @@ body.quiz-dialog-fallback{overflow:hidden}
  .ia-v2-dimension-results{grid-template-columns:1fr}
  .ia-v2-result-dim-head>b{font-size:.73rem}
 }
+
+/* Shared research-based learning reports for Bullying and PANKARÁ. */
+.shared-report-experience .quiz-result-hero{max-width:850px}
+.shared-report-experience .quiz-result-hero h2{margin:16px 0 8px}
+.shared-report-intro{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:26px 0 12px;padding-bottom:10px;border-bottom:1px solid rgba(160,190,230,.18)}
+.shared-report-intro span{font-size:.68rem;letter-spacing:.13em;color:#a5eaf4}
+.shared-report-intro b{font-size:.62rem;letter-spacing:.1em;color:#aab8d2;text-align:right}
+.shared-map-overview{display:grid;grid-template-columns:155px 1fr;gap:22px;align-items:center;margin:14px 0 25px;padding:22px;border:1px solid rgba(143,215,245,.2);border-radius:22px;background:linear-gradient(120deg,rgba(26,45,87,.72),rgba(57,36,91,.5))}
+.shared-map-ring{width:142px;height:142px;display:grid;place-items:center;position:relative;border-radius:50%}
+.shared-map-ring:before{content:"";position:absolute;inset:10px;border-radius:50%;background:#14152b}
+.shared-map-ring>div{z-index:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.shared-map-ring b{font-size:1.8rem;color:#e3fbff}
+.shared-map-ring small{font-size:.68rem;color:#aabbd8}
+.shared-score-ring{background:conic-gradient(#7deaf1 var(--score),rgba(130,155,199,.16) 0)}
+.shared-map-overview>div:last-child>span{font-size:.64rem;letter-spacing:.14em;color:#8fe8f5}
+.shared-map-overview h2{font-size:1.1rem;line-height:1.4;color:#fff;margin:8px 0}
+.shared-map-overview p{font-size:.77rem;line-height:1.6;color:#b3c2db;margin:0}
+.shared-dimension-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.shared-dimension-card{padding:17px;border:1px solid color-mix(in srgb,var(--dimension) 28%,transparent);border-radius:17px;background:linear-gradient(145deg,rgba(21,31,62,.9),rgba(18,23,45,.78))}
+.shared-dimension-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.shared-dimension-head span{font-size:.62rem;letter-spacing:.1em;color:var(--dimension)}
+.shared-dimension-head strong{font-size:1.15rem;color:var(--dimension)}
+.shared-dimension-head>b{font-size:.62rem;color:var(--dimension)}
+.shared-dimension-card h3{font-size:.93rem;color:#f4f5ff;margin:13px 0 5px}
+.shared-dimension-card p{font-size:.74rem;line-height:1.5;color:#b5c3dd;margin:0 0 12px}
+.shared-dimension-card small{font-size:.64rem;line-height:1.5;color:#95a9cb}
+.shared-dimension-track,.shared-theme-track{height:7px;border-radius:20px;background:rgba(153,178,220,.15);margin:12px 0 9px;overflow:hidden}
+.shared-dimension-track i{display:block;height:100%;border-radius:20px;background:var(--dimension);animation:sharedBarIn .9s ease both}
+.shared-theme-track i{display:block;width:100%;height:100%;background:var(--dimension);opacity:.7}
+@keyframes sharedBarIn{from{width:0}}
+.shared-next-step{margin:22px 0;padding:20px;border:1px solid rgba(185,144,255,.24);border-radius:18px;background:linear-gradient(115deg,rgba(48,40,91,.5),rgba(26,46,80,.48))}
+.shared-next-step>span{font-size:.65rem;letter-spacing:.13em;color:#c1aaff}
+.shared-next-step h2{font-size:1.15rem;color:#fff;margin:9px 0}
+.shared-next-step p{font-size:.8rem;line-height:1.65;color:#bdc8df}
+.shared-answer-row{align-items:flex-start}
+.shared-answer-index{display:grid;place-items:center;width:31px;height:31px;flex:0 0 31px;border:1px solid rgba(128,224,246,.25);border-radius:9px;color:#a7f6ff;font-size:.68rem}
+.shared-answer-row .quiz-result-copy{min-width:0;flex:1}
+.shared-alignment{display:inline-block;margin-top:8px;padding:5px 8px;border:1px solid rgba(242,197,132,.25);border-radius:7px;color:#e8c995;font-size:.59rem;letter-spacing:.07em}
+.shared-alignment.is-aligned{border-color:rgba(111,222,201,.25);color:#8ce4ce}
+.shared-knowledge-key{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(102,137,201,.1)}
+.shared-knowledge-key b{font-size:.6rem;letter-spacing:.1em;color:#9cebf3}
+.shared-knowledge-key p{margin:5px 0 0;color:#e0e9fa}
+.shared-sources-note{font-size:.75rem;line-height:1.6;color:#aebbd3}
+.shared-report-disclaimer{margin:22px 0;padding:14px 16px;border:1px solid rgba(164,179,209,.2);border-radius:13px;background:rgba(15,24,47,.55);font-size:.72rem;line-height:1.65;color:#aebbd3}
+.shared-report-disclaimer b{color:#e0eaff}
+@media(max-width:650px){.shared-map-overview{grid-template-columns:1fr;justify-items:center;text-align:center;padding:18px}.shared-map-overview>div:last-child{max-width:500px}.shared-dimension-grid{grid-template-columns:1fr}.shared-report-intro{align-items:flex-start;flex-direction:column}.shared-report-intro b{text-align:left}.shared-answer-row{gap:9px}.shared-dimension-card{padding:15px}}
