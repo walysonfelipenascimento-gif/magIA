@@ -53,7 +53,7 @@ identidade:{title:"Autorreconhecimento PANKARÁ: memória, território e futuro"
 {name:"Diretrizes Curriculares Nacionais para a Educação Escolar Indígena",detail:"Resolução CNE/CEB nº 5/2012.",url:"http://portal.mec.gov.br/index.php?option=com_docman&view=download&alias=11074-rceb005-12-pdf&category_slug=junho-2012-pdf&Itemid=30192"}
 ]}
 };
-let activeQuiz=null,questionIndex=0,answers=[],visitor={name:"",school:""};
+let activeQuiz=null,questionIndex=0,answers=[],closingChoice=null,visitor={name:"",school:""};
 const $=s=>document.querySelector(s);
 const quizDialog=$("#quizDialog"),profileDialog=$("#profileDialog"),quizContent=$("#quizContent");
 $("#year").textContent=new Date().getFullYear();
