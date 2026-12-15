@@ -926,3 +926,17 @@ img,svg,video,canvas{max-width:100%}
 .quiz-theme-identidade .quiz-discovery-card>span{color:#e8c994}
 .quiz-theme-identidade .quiz-learning-note{border-color:rgba(222,187,128,.36);background:linear-gradient(110deg,rgba(125,91,48,.18),rgba(43,103,82,.15))}
 @media(max-width:620px){.quiz-discovery-card{padding:14px 15px;margin-bottom:17px}.quiz-discovery-card p{font-size:12px;line-height:1.65}}
+
+
+/* Relatório de escolhas — gráfico circular e abordagem final */
+.insight-summary{display:flex;align-items:center;justify-content:center;gap:28px;margin:26px auto;padding:22px;max-width:680px;border:1px solid rgba(150,145,220,.2);border-radius:20px;background:rgba(25,23,52,.48)}
+.insight-donut{width:174px;height:174px;flex:0 0 174px;border-radius:50%;display:grid;place-items:center;animation:insightReveal 1.15s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 0 32px rgba(119,124,230,.16)}
+.insight-donut>div{width:116px;height:116px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#17152b;border:1px solid rgba(255,255,255,.08)}
+.insight-donut b{font:700 32px 'Space Grotesk',sans-serif;color:#fff}.insight-donut small{font-size:9px;letter-spacing:1.5px;color:#b8b6d1}
+.insight-legend{display:grid;gap:13px;min-width:190px}.insight-legend-item{display:grid;grid-template-columns:10px 1fr auto;align-items:center;gap:9px;font-size:12px;color:#d8d5eb}.insight-legend-item i{width:9px;height:9px;border-radius:50%}.insight-legend-item b{font-variant-numeric:tabular-nums;color:#fff}
+.quiz-closing-choice{margin:22px 0;padding:20px;border:1px solid rgba(119,220,224,.28);border-radius:16px;background:linear-gradient(120deg,rgba(68,158,164,.13),rgba(125,95,177,.12))}
+.quiz-closing-choice>span{font-size:10px;letter-spacing:1.4px;font-weight:800;color:#8ce8e7}.quiz-closing-choice h3{margin:10px 0;color:#fff;font:600 21px 'Space Grotesk',sans-serif}.quiz-closing-choice p{margin:0;color:#d1cee2;line-height:1.7;font-size:13px}
+.quiz-result-row{border-left:2px solid rgba(133,202,210,.32);padding:15px 18px;margin:12px 0;background:rgba(255,255,255,.025);border-radius:0 12px 12px 0}
+@keyframes insightReveal{from{transform:scale(.7) rotate(-35deg);opacity:.2}to{transform:scale(1) rotate(0);opacity:1}}
+@media(max-width:620px){.insight-summary{gap:16px;padding:15px;flex-direction:column}.insight-donut{width:148px;height:148px;flex-basis:148px}.insight-donut>div{width:98px;height:98px}.insight-legend{width:100%;min-width:0}.quiz-closing-choice{padding:16px}}
+@media(prefers-reduced-motion:reduce){.insight-donut{animation:none}}
