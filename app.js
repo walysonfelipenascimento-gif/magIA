@@ -384,6 +384,15 @@ function renderResult(){
  $("#quizAgain").addEventListener("click",()=>openQuiz(key));$("#quizDone").addEventListener("click",closeQuizDialog);
 }
 
+function renderApproachAction(){
+ const key=Object.keys(quizSets).find(k=>quizSets[k]===activeQuiz);
+ const choices=key==="bullying"?["Interromper uma situação com segurança, sem humilhar ninguém","Acolher quem foi atingido e ouvir sem julgar","Procurar um adulto de confiança e a equipe da escola","Não compartilhar a exposição e ajudar a proteger a pessoa"]:key==="identidade"?["Ouvir os mais velhos e aprender com as memórias da comunidade","Participar de ações culturais e escolares com respeito","Pesquisar direitos e fortalecer a participação coletiva","Valorizar a história PANKARÁ sem divulgar conhecimentos restritos"]:["Conferir informações em fontes confiáveis antes de compartilhar","Usar IA como apoio e revisar com pensamento próprio","Proteger dados pessoais e respeitar a privacidade","Ouvir pessoas afetadas e avaliar impactos antes de decidir"];
+ const opts=choices.map((v,i)=>'<button class="answer-option '+(closingChoice===i?'selected':'')+'" data-approach="'+i+'" aria-pressed="'+(closingChoice===i)+'"><span class="letter">'+String.fromCharCode(65+i)+'</span><span class="answer-text">'+magiaEscape(v)+'</span><span class="answer-chevron">'+(closingChoice===i?'✓':'＋')+'</span></button>').join("");
+ quizContent.innerHTML='<div class="quiz-experience quiz-shared-panel quiz-magnetor-experience quiz-theme-'+key+'"><div class="quiz-experience-top"><span class="quiz-kicker">SUA ESCOLHA NA VIDA REAL</span><span class="quiz-live"><i></i> ÚLTIMA ETAPA</span></div><div class="quiz-experience-grid"><aside class="quiz-side-orb"><div class="quiz-orb magnetor-side-emblem"><span>M✦</span></div><b>ALÉM DO<br>CONHECIMENTO</b><small>REFLEXÃO E ATITUDE</small></aside><section class="quiz-main-panel">'+magnetorMarkup("thinking","Conhecer é importante. Pensar em como agir também.","MAGNETOR · ESCOLHAS REAIS")+'<div class="quiz-discovery-card"><span>✦ E AGORA?</span><p>Imagine uma situação real relacionada a esta jornada. Não existe uma opção que defina quem você é. Escolha uma abordagem que gostaria de colocar em prática.</p></div><h2 class="quiz-question quiz-question-stage">Qual caminho você escolheria?</h2><p class="quiz-hint">Sua escolha será apresentada como reflexão, nunca como nota ou diagnóstico.</p><div class="answer-list">'+opts+'</div><div class="quiz-question-actions"><span>UMA ESCOLHA PARA REFLETIR</span><button class="primary-button quiz-next" id="approachNext" '+(closingChoice===null?'disabled':'')+'>Ver meu relatório <span>→</span></button></div></section></div></div>';
+ quizContent.querySelectorAll("[data-approach]").forEach(b=>b.addEventListener("click",()=>{closingChoice=Number(b.dataset.approach);renderApproachAction();}));
+ $("#approachNext").addEventListener("click",()=>{if(closingChoice!==null)renderResult();});
+}
+function renderApproach(){renderApproachAction();}
 const MAGIA_STATS_KEY="magia-learning-stats-v1";
 const MAGIA_TRACKS=[
  {id:"ia",name:"Inteligência artificial"},
