@@ -21,8 +21,8 @@ check("PANKARÁ card has dedicated title and community-led framing", html.includ
 check("discovery and theme styles exist", css.includes(".quiz-discovery-card") && css.includes(".quiz-theme-identidade") && css.includes(".quiz-theme-bullying"));
 const m=sw.match(/const CORE=\[([\s\S]*?)\];/);
 check("service worker core assets exist", !!m && JSON.parse("["+m[1]+"]").every(x=>existsSync(new URL(x==="/"?"../index.html":"../"+x.replace(/^\//,""),import.meta.url))));
-check("service worker cache is v17", sw.includes("magia-shell-v18"));
-check("HTML loads the current versioned deferred app script", /app\.js\?v=17[^"]*["][^>]*defer/.test(html));
+check("service worker cache is v18", sw.includes("magia-shell-v18"));
+check("HTML loads the current versioned deferred app script", /app\.js\?v=18[^"]*["][^>]*defer/.test(html));
 check("quiz dialog has native and fallback open paths", app.includes("showQuizDialog(fullscreen=false)") && app.includes("dialog-fallback-open"));
 check("IA quiz opens the full-screen dialog", app.includes("showQuizDialog(true)"));
 check("quiz close control is wired", app.includes('$("#quizClose").addEventListener("click",closeQuizDialog)'));
