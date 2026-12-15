@@ -78,16 +78,16 @@ function renderApproach(){
 }
 const quizReportDimensions={
  bullying:[
-  {id:"recognition",name:"Reconhecer e compreender",subtitle:"Identificar padrões, limites e formas de intimidação",questions:[0,1,2]},
-  {id:"impact",name:"Impacto e respeito",subtitle:"Compreender discriminação, exposição e dignidade",questions:[3,4,5]},
-  {id:"support",name:"Acolhimento e proteção",subtitle:"Apoiar com segurança e buscar ajuda",questions:[6,7,8]},
-  {id:"prevention",name:"Prevenção e comunidade",subtitle:"Construir respostas coletivas e ambientes seguros",questions:[9,10,11]}
+  {id:"recognition",name:"Reconhecer padrões e limites",subtitle:"Repetição, brincadeiras, exclusão e contexto",questions:[0,1,2]},
+  {id:"impact",name:"Impacto e dignidade",subtitle:"Ambiente digital, conflitos e discriminação",questions:[3,4,5]},
+  {id:"support",name:"Acolhimento e responsabilidade",subtitle:"Testemunhas, escuta e mudança de atitude",questions:[6,7,8]},
+  {id:"prevention",name:"Proteção e prevenção",subtitle:"Ação escolar, direitos e privacidade",questions:[9,10,11]}
  ],
  identidade:[
-  {id:"memory",name:"Identidade e memória",subtitle:"História, pertencimento e memória entre gerações",questions:[0,1,3]},
-  {id:"territory",name:"Território e direitos",subtitle:"Relações com território, direitos e garantias",questions:[2,8,9]},
-  {id:"culture",name:"Cultura viva e continuidade",subtitle:"Educação, transformação e participação das gerações",questions:[4,5,7]},
-  {id:"community",name:"Respeito e autoria comunitária",subtitle:"Consentimento, fontes próprias e validação coletiva",questions:[6,10,11]}
+  {id:"memory",name:"Identidade e memória",subtitle:"Pertencimento, memória oral e território",questions:[0,1,2]},
+  {id:"history",name:"História e educação",subtitle:"Narrativa própria, saberes e escola indígena",questions:[3,4,5]},
+  {id:"culture",name:"Cultura viva e respeito",subtitle:"Transformação, consentimento e conhecimentos",questions:[6,7,8]},
+  {id:"rights",name:"Direitos e continuidade",subtitle:"Autonomia, juventude e futuro comunitário",questions:[9,10,11]}
  ]
 };
 function renderResult(){
@@ -330,10 +330,10 @@ function magiaEscape(value){
 }
 function magiaQuestionGroups(key){
  if(key==="ia") return [
-  {name:"Compreender a tecnologia",subtitle:"Funcionamento, capacidades e limites",questions:[0,1,2]},
-  {name:"Ética, privacidade e justiça",subtitle:"Dados, vieses e proteção",questions:[3,4,10]},
-  {name:"Aprendizagem e autoria",subtitle:"Uso consciente e autonomia",questions:[5,7,8]},
-  {name:"Pessoas e futuro",subtitle:"Acesso, comunidade e participação",questions:[6,9,11]}
+  {name:"Fundamentos e confiabilidade",subtitle:"Padrões, erros e qualidade das informações",questions:[0,1,2]},
+  {name:"Ética, direitos e proteção",subtitle:"Conteúdo sintético, vieses e privacidade",questions:[3,4,5]},
+  {name:"Aprendizagem e inclusão",subtitle:"Autonomia, acesso e diversidade de perspectivas",questions:[6,7,8]},
+  {name:"Autoria e responsabilidade",subtitle:"Transparência, participação e supervisão humana",questions:[9,10,11]}
  ];
  return (quizReportDimensions[key]||[]).map(d=>({name:d.name,subtitle:d.subtitle,questions:d.questions}));
 }
