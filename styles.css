@@ -1138,3 +1138,15 @@ body.quiz-dialog-fallback{overflow:hidden}
 .magia-report-v3 .magia-choice-distribution small{font-size:.58rem;color:#d8e8f7;opacity:.9}
 .magia-report-v3 .magia-report-explainer{max-width:760px}
 @media(prefers-reduced-motion:reduce){.magia-report-v3 .magia-mini-donut{animation:none}}
+
+/* magIA · acabamento pré-exposição: núcleo IA exclusivo e relatório responsivo */
+.ia-report-guide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:14px;min-height:190px;margin:0 0 22px;padding:12px 16px;border:1px solid #83dfff2b;border-radius:18px;background:radial-gradient(ellipse at 25% 45%,#39458a55,transparent 60%),linear-gradient(130deg,#101a36,#1c1740)}
+.ia-report-guide .ia-cosmos-visual{min-height:180px}
+.ia-report-guide .ia-hologram{height:180px}
+.ia-report-guide .mentor-stage{min-height:145px;margin:0}
+@media(max-width:620px){
+ .ia-report-guide{grid-template-columns:1fr;gap:4px;padding:10px}
+ .ia-report-guide .ia-cosmos-visual{min-height:145px}
+ .ia-report-guide .ia-hologram{height:145px}
+ .ia-report-guide .mentor-stage{min-height:125px}
+}

@@ -54,12 +54,11 @@ function mentorMarkup(mood, message, label){
  return '<div class="mentor-stage mentor-'+mood+'" role="status" aria-live="polite"><div class="mentor-orbit orbit-one"></div><div class="mentor-orbit orbit-two"></div><div class="mentor-aura"></div><div class="mentor-head"><svg viewBox="0 0 120 120" role="img" aria-label="Personagem holográfico da magIA"><defs><linearGradient id="mentorFace" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b7ffff"/><stop offset=".48" stop-color="#7f8dff"/><stop offset="1" stop-color="#b65bff"/></linearGradient></defs><path d="M26 55c0-25 14-39 34-39s34 14 34 39v13c0 21-15 37-34 37S26 89 26 68V55Z" fill="#17163b" stroke="url(#mentorFace)" stroke-width="3"/><path d="M31 48c11-2 20-10 25-21 10 12 22 18 34 18" fill="none" stroke="#aafaff" stroke-width="4" stroke-linecap="round"/><path class="mentor-eye" d="M42 63h10m16 0h10" stroke="#eaffff" stroke-width="6" stroke-linecap="round"/><path d="M53 78q7 7 14 0" fill="none" stroke="#8ffaff" stroke-width="3" stroke-linecap="round"/><path d="M18 61q-8 0-8 12t13 16m79-28q8 0 8 12t-13 16" fill="none" stroke="#8b70ff" stroke-width="4"/><path d="M60 7v8m-4-4h8" stroke="#b7ffff" stroke-width="2" stroke-linecap="round"/></svg><i class="mentor-spark">✦</i></div><div class="mentor-copy"><span class="mentor-label">'+label+'</span><b>'+message+'</b><span class="mentor-subtitle">MAGIA · NÚCLEO DE DESCOBERTAS</span></div><div class="mentor-signal"><i></i><i></i><i></i><i></i><i></i></div></div>';
 }
 
-function magnetorMarkup(state, message, label){
+function magnetorMarkup(state,message,label){
  const quizKey=Object.keys(quizSets).find(key=>quizSets[key]===activeQuiz);
  const identity=quizKey==="identidade";
- const caption=quizKey==="ia"?"TECNOLOGIA · PENSAMENTO CRÍTICO":identity?"POVO PANKARÁ · MEMÓRIA E TERRITÓRIO":"BULLYING · RESPEITO E ACOLHIMENTO";
- const brain=iaHologramMarkup(state==="reacting"?"celebrating":state==="thinking"?"curious":"listening",caption);
- return '<div class="magnetor-guide magnetor-'+state+' magnetor-holographic magnetor-'+quizKey+'" role="status" aria-live="polite"><div class="magnetor-brain-visual">'+brain+'<span class="magnetor-brain-ring ring-a"></span><span class="magnetor-brain-ring ring-b"></span></div><div class="magnetor-guide-copy"><span class="magnetor-guide-label">'+label+'</span><strong>'+message+'</strong><small>MAGNETOR · NÚCLEO DE DESCOBERTAS</small><div class="magnetor-data-stream" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div><span class="magnetor-status-orb" aria-hidden="true">✦</span></div>';
+ const caption=identity?"POVO PANKARÁ · MEMÓRIA E TERRITÓRIO":"BULLYING · RESPEITO E ACOLHIMENTO";
+ return '<div class="magnetor-guide magnetor-'+state+' magnetor-'+quizKey+'" role="status" aria-live="polite"><div class="magnetor-emblem" aria-hidden="true"><span>M</span><i>✦</i><b></b></div><div class="magnetor-guide-copy"><span class="magnetor-guide-label">'+label+'</span><strong>'+message+'</strong><small>MAGNETOR · '+caption+'</small></div><div class="magnetor-guide-signal" aria-hidden="true"><i></i><i></i><i></i></div></div>';
 }
 function renderQuestion(){
  const q=activeQuiz.questions[questionIndex],chosen=answers[questionIndex],total=activeQuiz.questions.length,key=Object.keys(quizSets).find(k=>quizSets[k]===activeQuiz),progress=Math.round((questionIndex+1)/total*100);
@@ -127,6 +126,12 @@ function renderResult(){
 function openQuiz(id){
  activeQuiz=quizSets[id];if(!activeQuiz)return;
  questionIndex=0;answers=[];closingChoice=null;
+ if(id==="ia"){
+  iaStep=0;iaAnswers=[];
+  renderIAIntro();
+  showQuizDialog(true);
+  return;
+ }
  quizDialog.classList.remove("is-fullscreen");
  renderQuestion();
  showQuizDialog(false);
@@ -338,7 +343,7 @@ function magiaQuestionGroups(key){
  return (quizReportDimensions[key]||[]).map(d=>({name:d.name,subtitle:d.subtitle,questions:d.questions}));
 }
 function renderQuestion(){
- const key=Object.keys(quizSets).find(k=>quizSets[k]===activeQuiz),q=activeQuiz.questions[questionIndex],chosen=answers[questionIndex],total=activeQuiz.questions.length;
+ const key=Object.keys(quizSets).find(k=>quizSets[k]===activeQuiz);if(key==="ia"){renderIAQuestion();return;}const q=activeQuiz.questions[questionIndex],chosen=answers[questionIndex],total=activeQuiz.questions.length;
  const progress=Math.round((questionIndex+1)/total*100),opts=q.a.map((answer,i)=>'<button class="answer-option '+(chosen===i?'selected':'')+'" data-answer="'+i+'" aria-pressed="'+(chosen===i)+'"><span class="letter">'+String.fromCharCode(65+i)+'</span><span class="answer-text">'+magiaEscape(answer)+'</span><span class="answer-chevron">'+(chosen===i?'✓':'＋')+'</span></button>').join("");
  const discovery=q.discovery||q.story||"Leia o contexto antes de responder.";
  const feedback=chosen===undefined?"":'<div class="magia-choice-reading"><b>ESCOLHA REGISTRADA</b><p>'+magiaEscape(q.a[chosen])+'</p><small>'+magiaEscape(q.why||"Sua resposta será considerada no relatório junto com o contexto desta descoberta.")+'</small></div>';
@@ -347,11 +352,14 @@ function renderQuestion(){
  quizContent.querySelectorAll("[data-answer]").forEach(b=>b.addEventListener("click",()=>{answers[questionIndex]=Number(b.dataset.answer);renderQuestion();}));
  $("#quizNext").addEventListener("click",()=>{if(answers[questionIndex]===undefined)return;if(questionIndex<total-1){questionIndex++;renderQuestion();}else renderApproach();});
 }
-function renderIAIntro(){openQuiz("ia");}
-function renderIAQuestion(){renderQuestion();}
-function renderIAResult(){renderResult();}
+function renderIAResult(){
+ activeQuiz=quizSets.ia;
+ answers=iaAnswers.slice();
+ renderResult();
+}
 function renderResult(){
  const key=Object.keys(quizSets).find(k=>quizSets[k]===activeQuiz),groups=magiaQuestionGroups(key),total=activeQuiz.questions.length;
+  recordQuizCompletion(key,total);
  const colors=["#62dce8","#a78bfa","#f19bc5","#e6bd79"];
  const sourceLinks=(activeQuiz.sources||[]).map(s=>'<a class="quiz-source-link shared-source" href="'+magiaEscape(s.url)+'" target="_blank" rel="noopener noreferrer"><span>↗</span><div><b>'+magiaEscape(s.name)+'</b><small>'+magiaEscape(s.detail)+'</small></div></a>').join("");
  const groupCards=groups.map((g,gi)=>{
@@ -371,50 +379,90 @@ function renderResult(){
  const practical=key==="bullying"?"Se você estiver passando por intimidação ou presenciar uma situação, procure um adulto de confiança, professor ou equipe gestora. Não enfrente a situação sozinho, não espalhe conteúdo humilhante e priorize a segurança. Em risco imediato, procure ajuda de um responsável ou serviço de emergência.":key==="identidade"?"Aprofunde o conhecimento com educadores e fontes reconhecidas pela comunidade PANKARÁ. Registros e divulgações de conhecimentos comunitários devem respeitar consentimento e orientações locais.":"Confira informações em fontes independentes, proteja dados pessoais, compreenda os limites da ferramenta e siga as orientações da escola ao usar IA em atividades.";
  const reportTitle=key==="ia"?"Mapa de compreensão da inteligência artificial":key==="bullying"?"Mapa de convivência, sinais e proteção":"Mapa de memória, território e participação PANKARÁ";
  const details=activeQuiz.questions.map((q,i)=>'<article class="magia-full-answer"><span>'+String(i+1).padStart(2,"0")+'</span><div><b>'+magiaEscape(q.topic||"DESCOBERTA")+'</b><h3>'+magiaEscape(q.q)+'</h3><small>SUA ESCOLHA</small><p>'+magiaEscape(q.a[answers[i]]??"Não respondida")+'</p><em>'+magiaEscape(q.why||q.readingPrompt||"")+'</em>'+(q.fact?'<blockquote>'+magiaEscape(q.fact)+'</blockquote>':"")+'</div></article>').join("");
- quizContent.innerHTML='<div class="quiz-experience quiz-result-experience quiz-magnetor-result quiz-theme-'+key+' shared-report-experience magia-report-v3"><div class="quiz-experience-top"><span class="quiz-kicker">RELATÓRIO DE DESCOBERTAS E EVIDÊNCIAS</span><span class="quiz-live"><i></i> JORNADA CONCLUÍDA</span></div><section class="quiz-result-hero">'+magnetorMarkup("celebrating","Relatório construído a partir das escolhas registradas.","MAGIA · SÍNTESE EDUCATIVA")+'<h2>'+magiaEscape(reportTitle)+'</h2><p>'+magiaEscape(overview)+'</p></section><section class="quiz-result-details"><div class="shared-report-intro"><span>01 / VISÃO GERAL</span><b>'+total+' ETAPAS ANALISADAS</b></div><p class="magia-report-explainer">Cada gráfico representa as escolhas registradas nas perguntas daquela dimensão. A, B, C e D indicam somente a posição da alternativa escolhida em cada pergunta; não são notas, traços de personalidade nem comparação entre estudantes.</p><div class="magia-dimension-grid">'+groupCards+'</div>'+(key==="bullying"?magiaBullyingSignalMarkup():"")+'<section class="shared-next-step"><span>02 / SUA ESCOLHA PARA A VIDA REAL</span><h2>'+magiaEscape(chosenApproach)+'</h2><p>'+magiaEscape(practical)+'</p></section><div class="shared-report-intro"><span>03 / ANÁLISE COMPLETA</span><b>RESPOSTAS E CONTEXTOS</b></div>'+details+'<section class="quiz-source-section"><div class="shared-report-intro"><span>04 / FONTES E REFERÊNCIAS</span><b>PARA APROFUNDAR</b></div><p class="shared-sources-note">As fontes sustentam conceitos e orientações gerais. No conteúdo PANKARÁ, informações culturais específicas devem ser validadas pela própria comunidade.</p>'+sourceLinks+'</section><div class="shared-report-disclaimer"><b>Limites:</b> '+(key==="bullying"?"este relatório educativo não diagnostica, não confirma vitimização ou autoria de bullying e não substitui a escuta e a avaliação responsável de adultos e da escola.":key==="identidade"?"esta jornada não pontua, classifica ou determina identidade, pertencimento ou autenticidade PANKARÁ.": "esta atividade educativa não é teste psicológico, avaliação de inteligência ou instrumento psicométrico validado.")+' As respostas descrevem apenas esta sessão e não devem ser usadas para rotular ou comparar estudantes.</div><button class="primary-button quiz-next" id="quizAgain">Refazer jornada <span>↻</span></button><button class="skip-button" id="quizDone">Voltar para a página inicial</button></section></div>';
+ const guide=key==="ia"?'<div class="ia-cosmos ia-report-guide"><div class="ia-cosmos-visual">'+iaHologramMarkup("celebrating","MAPA DE APRENDIZAGEM · 12 QUESTÕES")+'</div>'+mentorMarkup("celebrating","Relatório construído a partir das escolhas registradas.","MAGIA · NÚCLEO DE APRENDIZAGEM")+'</div>':magnetorMarkup("celebrating","Relatório construído a partir das escolhas registradas.","MAGNETOR · SÍNTESE EDUCATIVA");
+ quizContent.innerHTML='<div class="quiz-experience quiz-result-experience quiz-magnetor-result quiz-theme-'+key+' shared-report-experience magia-report-v3"><div class="quiz-experience-top"><span class="quiz-kicker">RELATÓRIO DE DESCOBERTAS E EVIDÊNCIAS</span><span class="quiz-live"><i></i> JORNADA CONCLUÍDA</span></div><section class="quiz-result-hero">'+guide+'<h2>'+magiaEscape(reportTitle)+'</h2><p>'+magiaEscape(overview)+'</p></section><section class="quiz-result-details"><div class="shared-report-intro"><span>01 / VISÃO GERAL</span><b>'+total+' ETAPAS ANALISADAS</b></div><p class="magia-report-explainer">Cada gráfico representa as escolhas registradas nas perguntas daquela dimensão. A, B, C e D indicam somente a posição da alternativa escolhida em cada pergunta; não são notas, traços de personalidade nem comparação entre estudantes.</p><div class="magia-dimension-grid">'+groupCards+'</div><section class="shared-next-step"><span>02 / SUA ESCOLHA PARA A VIDA REAL</span><h2>'+magiaEscape(chosenApproach)+'</h2><p>'+magiaEscape(practical)+'</p></section><div class="shared-report-intro"><span>03 / ANÁLISE COMPLETA</span><b>RESPOSTAS E CONTEXTOS</b></div>'+details+'<section class="quiz-source-section"><div class="shared-report-intro"><span>04 / FONTES E REFERÊNCIAS</span><b>PARA APROFUNDAR</b></div><p class="shared-sources-note">As fontes sustentam conceitos e orientações gerais. No conteúdo PANKARÁ, informações culturais específicas devem ser validadas pela própria comunidade.</p>'+sourceLinks+'</section><div class="shared-report-disclaimer"><b>Limites:</b> '+(key==="bullying"?"este relatório educativo não diagnostica, não confirma vitimização ou autoria de bullying e não substitui a escuta e a avaliação responsável de adultos e da escola.":key==="identidade"?"esta jornada não pontua, classifica ou determina identidade, pertencimento ou autenticidade PANKARÁ.": "esta atividade educativa não é teste psicológico, avaliação de inteligência ou instrumento psicométrico validado.")+' As respostas descrevem apenas esta sessão e não devem ser usadas para rotular ou comparar estudantes.</div><button class="primary-button quiz-next" id="quizAgain">Refazer jornada <span>↻</span></button><button class="skip-button" id="quizDone">Voltar para a página inicial</button></section></div>';
  $("#quizAgain").addEventListener("click",()=>openQuiz(key));$("#quizDone").addEventListener("click",closeQuizDialog);
 }
 
-
-
-/* Check-in opcional e privado — separado das 12 perguntas educativas aprovadas. */
-let magiaBullyingCheckinAnswers=[null,null,null,null];
-let magiaBullyingCheckinStep=0;
-const magiaBullyingCheckinQuestions=[
- {topic:"EXPERIÊNCIA PESSOAL · POSSÍVEL VITIMIZAÇÃO",discovery:"Esta etapa é diferente das descobertas anteriores: pergunta sobre experiências que podem estar acontecendo com você. Não escreva nomes nem detalhes que identifiquem outras pessoas. Você pode pular ou preferir não responder.",q:"Nas últimas semanas, alguém ou algum grupo repetiu humilhações, apelidos ofensivos ou exclusões contra você, mesmo sabendo que isso te incomodava?",a:["Não aconteceu comigo","Aconteceu uma vez","Aconteceu repetidamente ou continua acontecendo","Prefiro não responder"]},
- {topic:"EXPERIÊNCIA PESSOAL · SEGURANÇA",discovery:"A intimidação pode afetar a participação em atividades e a sensação de segurança. Isso merece acolhimento, sem culpabilizar quem relata.",q:"Por causa dessas atitudes, você deixou de participar de atividades, evitou espaços ou sentiu insegurança na escola?",a:["Não","Sim, uma vez","Sim, mais de uma vez ou ainda acontece","Prefiro não responder"]},
- {topic:"AUTORRELATO · PARTICIPAÇÃO EM AGRESSÕES",discovery:"Reconhecer uma atitude prejudicial permite interrompê-la. Participar de apelidos, exclusões ou compartilhamentos que constrangem alguém também pode reforçar a violência.",q:"Você já participou de apelidos, comentários, exclusões ou compartilhamentos que tinham o objetivo ou o efeito de constranger um colega?",a:["Não me lembro de ter participado","Aconteceu uma vez","Aconteceu mais de uma vez","Não tenho certeza ou prefiro não responder"]},
- {topic:"AUTORRELATO · RESPEITO A LIMITES",discovery:"Uma atitude pode continuar prejudicando alguém mesmo quando quem a pratica diz que não teve intenção. O comportamento muda quando a pessoa respeita o limite comunicado.",q:"Quando alguém demonstra que uma brincadeira ou comentário seu a deixou desconfortável, como você costuma reagir?",a:["Paro, escuto e procuro entender o impacto","Peço desculpas e evito repetir","Às vezes digo que era brincadeira e minimizo o incômodo","Já continuei mesmo depois de pedirem para parar","Prefiro não responder"]}
+const MAGIA_STATS_KEY="magia-learning-stats-v1";
+const MAGIA_TRACKS=[
+ {id:"ia",name:"Inteligência artificial"},
+ {id:"bullying",name:"Bullying e convivência"},
+ {id:"identidade",name:"Identidade PANKARÁ"}
 ];
-function renderBullyingCheckin(){
- const q=magiaBullyingCheckinQuestions[magiaBullyingCheckinStep],chosen=magiaBullyingCheckinAnswers[magiaBullyingCheckinStep],pct=Math.round((magiaBullyingCheckinStep+1)/4*100);
- const opts=q.a.map((answer,i)=>'<button class="answer-option '+(chosen===i?'selected':'')+'" data-checkin-answer="'+i+'" aria-pressed="'+(chosen===i)+'"><span class="letter">'+String.fromCharCode(65+i)+'</span><span class="answer-text">'+magiaEscape(answer)+'</span><span class="answer-chevron">'+(chosen===i?'✓':'＋')+'</span></button>').join("");
- quizContent.innerHTML='<div class="quiz-experience quiz-shared-panel quiz-magnetor-experience quiz-theme-bullying magia-private-checkin"><div class="quiz-experience-top"><div><span class="quiz-kicker">CHECK-IN PRIVADO · NÃO É UMA DESCOBERTA</span><small>REFLEXÃO '+String(magiaBullyingCheckinStep+1).padStart(2,"0")+' DE 04</small></div><span class="quiz-live"><i></i> OPCIONAL</span></div><div class="quiz-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><span style="width:'+pct+'%"></span></div><div class="quiz-experience-grid"><aside class="quiz-side-orb"><div class="quiz-orb magnetor-side-emblem"><span>M✦</span></div><b>ESPAÇO DE<br>ACOLHIMENTO</b><small>SEM NOMES · SEM JULGAMENTO</small></aside><section class="quiz-main-panel">'+magnetorMarkup("thinking","Responda somente se quiser. Você pode pular esta etapa sem perder o relatório das 12 descobertas.","MAGNETOR · CHECK-IN PRIVADO")+'<div class="quiz-discovery-card"><span>✦ ANTES DE RESPONDER</span><p>'+magiaEscape(q.discovery)+'</p></div><div class="quiz-question-label"><span>✦ '+magiaEscape(q.topic)+'</span><span>RESPOSTA OPCIONAL</span></div><h2 class="quiz-question quiz-question-stage" tabindex="-1">'+magiaEscape(q.q)+'</h2><div class="answer-list quiz-answer-stagger">'+opts+'</div><div class="magia-checkin-actions"><button class="skip-button" id="checkinSkip">Pular check-in</button><button class="primary-button quiz-next" id="checkinNext" '+(chosen===null?'disabled':'')+'>'+(magiaBullyingCheckinStep===3?'Continuar':'Próxima pergunta')+' <span>→</span></button></div></section></div></div>';
- quizContent.querySelectorAll("[data-checkin-answer]").forEach(btn=>btn.addEventListener("click",()=>{magiaBullyingCheckinAnswers[magiaBullyingCheckinStep]=Number(btn.dataset.checkinAnswer);renderBullyingCheckin();}));
- $("#checkinSkip").addEventListener("click",()=>{magiaBullyingCheckinAnswers=[null,null,null,null];renderApproachAction();});
- $("#checkinNext").addEventListener("click",()=>{if(chosen===null)return;if(magiaBullyingCheckinStep<3){magiaBullyingCheckinStep++;renderBullyingCheckin();}else renderApproachAction();});
+function readLearningStats(){
+ const empty={attempts:0,responses:0,byTrack:{ia:0,bullying:0,identidade:0}};
+ try{
+  const stored=JSON.parse(localStorage.getItem(MAGIA_STATS_KEY)||"null");
+  if(!stored||typeof stored!=="object")return empty;
+  empty.attempts=Number.isFinite(stored.attempts)?Math.max(0,Math.floor(stored.attempts)):0;
+  empty.responses=Number.isFinite(stored.responses)?Math.max(0,Math.floor(stored.responses)):0;
+  MAGIA_TRACKS.forEach(track=>{
+   const value=Number(stored.byTrack?.[track.id]);
+   empty.byTrack[track.id]=Number.isFinite(value)?Math.max(0,Math.floor(value)):0;
+  });
+ }catch(error){}
+ return empty;
 }
-function renderApproach(){
- const key=Object.keys(quizSets).find(k=>quizSets[k]===activeQuiz);
- if(key==="bullying"){magiaBullyingCheckinAnswers=[null,null,null,null];magiaBullyingCheckinStep=0;renderBullyingCheckin();return;}
- renderApproachAction();
+function renderLearningDashboard(){
+ const stats=readLearningStats();
+ const completed=MAGIA_TRACKS.filter(track=>stats.byTrack[track.id]>0).length;
+ $("#learningCompleted").textContent=String(completed).padStart(2,"0");
+ $("#learningAttempts").textContent=String(stats.attempts).padStart(2,"0");
+ $("#learningResponses").textContent=String(stats.responses).padStart(2,"0");
+ const grid=$("#learningStatsGrid");
+ if(!grid)return;
+ grid.innerHTML=MAGIA_TRACKS.map(track=>{
+  const count=stats.byTrack[track.id],width=stats.attempts?Math.round(count/stats.attempts*100):0;
+  return '<article class="learning-stat-row"><div class="learning-stat-top"><div><i class="learning-stat-dot '+track.id+'"></i><b>'+track.name+'</b></div><small>'+count+' jornada(s)</small></div><div class="learning-stat-track"><span style="width:'+width+'%"></span></div><div class="learning-stat-bottom"><span>'+(count?"Jornadas concluídas":"Nenhuma jornada concluída")+'</span><span>'+width+'% do total</span></div></article>';
+ }).join("");
 }
-function renderApproachAction(){
- const key=Object.keys(quizSets).find(k=>quizSets[k]===activeQuiz);
- const choices=key==="bullying"?["Interromper uma situação com segurança, sem humilhar ninguém","Acolher quem foi atingido e ouvir sem julgar","Procurar um adulto de confiança e a equipe da escola","Não compartilhar a exposição e ajudar a proteger a pessoa"]:key==="identidade"?["Ouvir os mais velhos e aprender com as memórias da comunidade","Participar de ações culturais e escolares com respeito","Pesquisar direitos e fortalecer a participação coletiva","Valorizar a história PANKARÁ sem divulgar conhecimentos restritos"]:["Conferir informações em fontes confiáveis antes de compartilhar","Usar IA como apoio e revisar com pensamento próprio","Proteger dados pessoais e respeitar a privacidade","Ouvir pessoas afetadas e avaliar impactos antes de decidir"];
- const opts=choices.map((v,i)=>'<button class="answer-option '+(closingChoice===i?'selected':'')+'" data-approach="'+i+'" aria-pressed="'+(closingChoice===i)+'"><span class="letter">'+String.fromCharCode(65+i)+'</span><span class="answer-text">'+magiaEscape(v)+'</span><span class="answer-chevron">'+(closingChoice===i?'✓':'＋')+'</span></button>').join("");
- quizContent.innerHTML='<div class="quiz-experience quiz-shared-panel quiz-magnetor-experience quiz-theme-'+key+'"><div class="quiz-experience-top"><span class="quiz-kicker">SUA ESCOLHA NA VIDA REAL</span><span class="quiz-live"><i></i> ÚLTIMA ETAPA</span></div><div class="quiz-experience-grid"><aside class="quiz-side-orb"><div class="quiz-orb magnetor-side-emblem"><span>M✦</span></div><b>ALÉM DO<br>CONHECIMENTO</b><small>REFLEXÃO E ATITUDE</small></aside><section class="quiz-main-panel">'+magnetorMarkup("thinking","Conhecer é importante. Pensar em como agir também.","MAGNETOR · ESCOLHAS REAIS")+'<div class="quiz-discovery-card"><span>✦ E AGORA?</span><p>Imagine uma situação real relacionada a esta jornada. Não existe uma opção que defina quem você é. Escolha uma abordagem que gostaria de colocar em prática.</p></div><h2 class="quiz-question quiz-question-stage">Qual caminho você escolheria?</h2><p class="quiz-hint">Sua escolha será apresentada como reflexão, nunca como nota ou diagnóstico.</p><div class="answer-list">'+opts+'</div><div class="quiz-question-actions"><span>UMA ESCOLHA PARA REFLETIR</span><button class="primary-button quiz-next" id="approachNext" '+(closingChoice===null?'disabled':'')+'>Ver meu relatório <span>→</span></button></div></section></div></div>';
- quizContent.querySelectorAll("[data-approach]").forEach(b=>b.addEventListener("click",()=>{closingChoice=Number(b.dataset.approach);renderApproachAction();}));
- $("#approachNext").addEventListener("click",()=>{if(closingChoice!==null)renderResult();});
+function recordQuizCompletion(key,total){
+ const stats=readLearningStats();
+ if(!Object.prototype.hasOwnProperty.call(stats.byTrack,key))return;
+ stats.attempts+=1;stats.responses+=total;stats.byTrack[key]+=1;
+ try{localStorage.setItem(MAGIA_STATS_KEY,JSON.stringify(stats));}catch(error){}
+ renderLearningDashboard();
 }
-function magiaBullyingSignalMarkup(){
- const a=magiaBullyingCheckinAnswers, victimRepeated=[a[0]===2,a[1]===2].filter(Boolean).length, victimOnce=[a[0]===1,a[1]===1].filter(Boolean).length;
- const participation=a[2]===1||a[2]===2,limitConcern=a[3]===2||a[3]===3;
- const responses=magiaBullyingCheckinQuestions.map((q,i)=>'<div class="magia-checkin-result-row"><b>'+magiaEscape(q.topic)+'</b><p>'+magiaEscape(a[i]===null?"Etapa pulada":q.a[a[i]])+'</p></div>').join("");
- const cards=[];
- if(victimRepeated)cards.push('<article class="magia-signal-card signal-care"><b>SINAIS DE POSSÍVEL VITIMIZAÇÃO</b><p>Você relatou experiências repetidas de humilhação ou afastamento. Isso merece acolhimento e uma conversa privada com um adulto de confiança. O check-in não confirma, sozinho, que houve bullying.</p></article>');
- else if(victimOnce)cards.push('<article class="magia-signal-card signal-care"><b>EXPERIÊNCIA PONTUAL RELATADA</b><p>Você indicou que uma situação aconteceu uma vez. Mesmo um episódio isolado merece atenção e apoio se causou medo, constrangimento ou insegurança.</p></article>');
- if(participation||limitConcern)cards.push('<article class="magia-signal-card signal-reflect"><b>RESPOSTAS SOBRE PARTICIPAÇÃO EM AGRESSÕES</b><p>Você relatou participação em uma ou mais situações que podem constranger alguém, ou dificuldade em respeitar um limite. Isso não define quem você é. Interromper a atitude, não repetir, reconhecer o impacto e procurar orientação são passos importantes.</p></article>');
- if(!victimRepeated&&!victimOnce&&!participation&&!limitConcern)cards.push('<article class="magia-signal-card"><b>SEM SINAL REPETIDO NESTE CHECK-IN</b><p>Suas respostas não registraram experiências repetidas ou participação nos itens perguntados. Isso não prova que nenhuma situação exista; você pode procurar apoio mesmo sem preencher um padrão.</p></article>');
- return '<section class="magia-bullying-signals"><div class="shared-report-intro"><span>CHECK-IN OPCIONAL · RESPOSTAS PESSOAIS</span><b>INDICADORES DE ATENÇÃO</b></div>'+cards.join("")+'<div class="magia-checkin-results">'+responses+'</div><p class="magia-signal-note">Este check-in é opcional, educativo e baseado no autorrelato. Não identifica culpados, não confirma fatos, não é diagnóstico e não substitui escuta protegida e avaliação responsável pela escola. Não informe nomes ou dados de outras pessoas.</p></section>';
+function renderCuriosities(){
+ const grid=$("#curiosityGrid");
+ if(!grid)return;
+ const entries=[
+  {label:"INTELIGÊNCIA ARTIFICIAL",icon:"✳",question:quizSets.ia.questions[0],source:quizSets.ia.sources[0]},
+  {label:"CONVIVÊNCIA E PROTEÇÃO",icon:"◎",question:quizSets.bullying.questions[0],source:quizSets.bullying.sources[0]},
+  {label:"POVO PANKARÁ",icon:"✦",question:quizSets.identidade.questions[0],source:quizSets.identidade.sources[0]}
+ ];
+ grid.innerHTML=entries.map(entry=>'<article class="curiosity-card"><div class="curiosity-card-top"><span>'+magiaEscape(entry.label)+'</span><i aria-hidden="true">'+entry.icon+'</i></div><h3>'+magiaEscape(entry.question.topic)+'</h3><p>'+magiaEscape(entry.question.discovery)+'</p><a href="'+magiaEscape(entry.source.url)+'" target="_blank" rel="noopener noreferrer">CONSULTAR REFERÊNCIA · '+magiaEscape(entry.source.name)+' ↗</a></article>').join("");
 }
+function openVisitorProfile(){
+ $("#visitorName").value=visitor.name;
+ $("#visitorSchool").value=visitor.school;
+ if(typeof profileDialog.showModal==="function")profileDialog.showModal();
+ else profileDialog.setAttribute("open","");
+}
+function closeVisitorProfile(){
+ if(typeof profileDialog.close==="function"&&profileDialog.open)profileDialog.close();
+ else profileDialog.removeAttribute("open");
+}
+function saveVisitorProfile(){
+ visitor.name=$("#visitorName").value.trim().slice(0,32);
+ visitor.school=$("#visitorSchool").value.trim().slice(0,80);
+ $("#profileOpen span:nth-child(2)").textContent=visitor.name?"Olá, "+visitor.name.split(" ")[0]:"Começar";
+ closeVisitorProfile();
+ $("#explorar").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("#profileOpen").addEventListener("click",openVisitorProfile);
+$("#profileForm").addEventListener("submit",event=>{event.preventDefault();saveVisitorProfile();});
+$("#profileClose").addEventListener("click",closeVisitorProfile);
+$("#skipProfile").addEventListener("click",()=>{
+ visitor={name:"",school:""};
+ $("#profileOpen span:nth-child(2)").textContent="Começar";
+ closeVisitorProfile();
+ $("#explorar").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("#clearLearningStats").addEventListener("click",()=>{
+ try{localStorage.removeItem(MAGIA_STATS_KEY);}catch(error){}
+ renderLearningDashboard();
+});
+renderCuriosities();
+renderLearningDashboard();
