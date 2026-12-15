@@ -996,8 +996,8 @@ body.quiz-dialog-fallback{overflow:hidden}
 .ia-v2-result-dim-head>b{font-size:.78rem;line-height:1.35;color:#f1f5ff}
 .ia-v2-result-dim-head>strong{font-size:1.05rem;color:var(--dim)}
 .ia-v2-result-track{height:7px;border-radius:20px;background:rgba(153,178,220,.15);margin:13px 0 10px;overflow:hidden}
-.ia-v2-result-track i{display:block;height:100%;border-radius:20px;background:var(--dim);animation:iaDimensionGrow 1.1s ease both}
-@keyframes iaDimensionGrow{from{width:0}to{width:var(--target-width,100%)}}
+.ia-v2-result-track i{display:block;height:100%;border-radius:20px;background:var(--dim);transform:scaleX(0);transform-origin:left;animation:iaDimensionGrow 1.1s ease forwards}
+@keyframes iaDimensionGrow{to{transform:scaleX(1)}}
 .ia-v2-result-dimension p{font-size:.72rem;line-height:1.5;color:#c0cce2;margin:0 0 8px}
 .ia-v2-result-dimension small{font-size:.64rem;color:#8fa4c9}
 .ia-v2-insight{margin:20px 0;padding:22px;border:1px solid rgba(185,144,255,.24);border-radius:18px;background:linear-gradient(115deg,rgba(48,40,91,.55),rgba(26,46,80,.55))}
