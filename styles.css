@@ -1150,3 +1150,103 @@ body.quiz-dialog-fallback{overflow:hidden}
  .ia-report-guide .ia-hologram{height:145px}
  .ia-report-guide .mentor-stage{min-height:125px}
 }
+
+
+/* =========================================================
+   magIA · correção final de viewport e conteúdo sem cortes
+   Notebook, tablet e celular — preservar rolagem e proporção.
+   ========================================================= */
+html,body{width:100%;max-width:100%;min-width:0}
+body{overflow-x:clip}
+main,header,footer,section,article,dialog{min-width:0}
+img,video,canvas,svg{max-width:100%}
+button,a,input,textarea,select{max-width:100%}
+p,h1,h2,h3,h4,small,strong,b,span{overflow-wrap:anywhere}
+.category-grid,.category-card,.card-content,.section-heading,.hero-copy,
+.manifesto,.manifesto-copy,.sources-strip,.source-logos,.final-cta,
+.ia-intro-wrap,.ia-question-layout,.ia-question-cosmos-grid,
+.ia-question-main,.ia-question-companion,.ia-cosmos-hero,.ia-cosmos-copy,
+.ia-cosmos-visual,.ia-report-wrap,.ia-report-head,.ia-report-rows,
+.ia-score-card,.ia-awareness,.ia-v2-overview,.ia-v2-dimension-results,
+.quiz-experience,.quiz-experience-grid,.quiz-main-panel,.quiz-dialog,
+.quiz-shell{min-width:0;max-width:100%}
+.category-card{grid-template-columns:minmax(0,38%) minmax(0,62%)}
+.card-content{overflow-wrap:anywhere}
+.card-content h3,.card-content p,.card-link{max-width:100%;overflow-wrap:anywhere}
+.ia-cosmos{width:100%;max-width:100%;min-width:0}
+.ia-cosmos-hero{width:min(100%,1320px);grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.ia-question-cosmos-grid{width:min(100%,1250px);grid-template-columns:minmax(0,.78fr) minmax(0,1.35fr)}
+.ia-question-card,.ia-report-app,.ia-report-wrap,.ia-report-row-content{min-width:0;max-width:100%}
+.ia-cosmos .ia-answer,.ia-answer,.answer-option{min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+.ia-report-rows,.ia-v2-dimension-results{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ia-report-row-content,.ia-report-guide>*,.ia-v2-result-dimension>*{min-width:0}
+#quizDialog.is-fullscreen{inset:0;width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;overflow:hidden}
+#quizDialog.is-fullscreen .quiz-shell{width:100%;height:100%;max-height:100%;min-width:0;overflow:hidden}
+#quizDialog.is-fullscreen .ia-app{width:100%;height:100%;min-height:0;max-height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+#quizDialog.is-fullscreen .ia-cosmos{overflow:visible}
+.quiz-dialog:not(.is-fullscreen){max-width:min(900px,calc(100vw - 32px));max-height:calc(100dvh - 32px)}
+.quiz-dialog:not(.is-fullscreen) .quiz-shell{max-height:calc(100dvh - 32px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+@media(max-width:900px){
+ .ia-cosmos-hero{grid-template-columns:minmax(0,1fr);min-height:0;padding:34px clamp(16px,4vw,30px) 22px}
+ .ia-cosmos-visual{width:100%;min-height:clamp(250px,48vw,430px)}
+ .ia-question-cosmos-grid{grid-template-columns:minmax(0,1fr);padding:20px clamp(14px,3vw,26px) 38px}
+ .ia-question-companion{position:relative;top:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .ia-question-companion .ia-hologram{grid-row:span 2}
+ .ia-report-rows,.ia-v2-dimension-results{grid-template-columns:minmax(0,1fr)}
+ .ia-v2-dimensions{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+ html{scroll-padding-top:72px}
+ .category-card{grid-template-columns:minmax(0,36%) minmax(0,64%);min-height:0}
+ .card-image{min-height:190px;height:100%}
+ .card-content{padding:14px 12px}
+ .card-content h3{font-size:clamp(15px,4.5vw,19px)}
+ .card-content p{font-size:10px;line-height:1.55}
+ .ia-topline{flex-wrap:nowrap}
+ .ia-cosmos-hero{padding:26px 16px 14px;gap:8px}
+ .ia-cosmos-copy h1{font-size:clamp(32px,9vw,48px);letter-spacing:-1.5px}
+ .ia-cosmos-visual{min-height:clamp(230px,72vw,330px);margin:0;overflow:visible}
+ .ia-cosmos-visual>.ia-hologram{height:clamp(230px,72vw,330px);max-width:100%}
+ .ia-cosmos-chip{max-width:48%;padding:8px;gap:6px}
+ .ia-cosmos-chip b,.ia-cosmos-chip small{overflow-wrap:anywhere}
+ .ia-question-cosmos-grid{padding:15px 12px 30px}
+ .ia-question-companion{grid-template-columns:minmax(0,1fr);padding:12px}
+ .ia-question-companion .ia-hologram{grid-row:auto;height:clamp(145px,48vw,220px)}
+ .ia-cosmos .ia-question-card{padding:17px 13px}
+ .ia-cosmos .ia-answer-list{grid-template-columns:minmax(0,1fr)}
+ .ia-cosmos .ia-answer{min-height:56px;font-size:12px;line-height:1.5}
+ .ia-report-wrap{padding:20px 12px 30px}
+ .ia-report-head{display:flex;flex-wrap:wrap;gap:12px}
+ .ia-report-head h1{font-size:clamp(28px,8vw,36px)}
+ .ia-score-card{grid-template-columns:64px minmax(0,1fr);gap:10px}
+ .ia-score-meter{grid-column:1/-1}
+ .ia-awareness,.ia-report-guide{grid-template-columns:minmax(0,1fr)}
+ .ia-v2-overview{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:16px}
+ .ia-v2-dimensions{grid-template-columns:repeat(2,minmax(0,1fr));padding:0}
+ .ia-report-actions{flex-direction:column}
+ .ia-report-actions>*{width:100%;min-width:0}
+ #quizDialog.is-fullscreen{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+ #quizDialog.is-fullscreen .ia-app{min-height:0;height:100%;overflow-y:auto}
+}
+@media(max-width:380px){
+ .category-card{grid-template-columns:minmax(0,34%) minmax(0,66%)}
+ .card-content{padding:11px 9px}
+ .card-content h3{font-size:15px}
+ .card-link{font-size:9px}
+ .ia-cosmos-chip{font-size:6px}
+ .ia-v2-dimensions{grid-template-columns:minmax(0,1fr)}
+ .ia-score-card{grid-template-columns:minmax(0,1fr);text-align:center}
+ .ia-score-meter{justify-content:center}
+}
+@media(orientation:landscape) and (max-height:560px){
+ #quizDialog.is-fullscreen{overflow:hidden}
+ #quizDialog.is-fullscreen .quiz-shell{overflow:hidden}
+ #quizDialog.is-fullscreen .ia-app{height:100%;min-height:0;overflow-y:auto}
+ .ia-cosmos-hero{min-height:0;padding-top:18px;padding-bottom:16px}
+ .ia-cosmos-visual{min-height:250px}
+ .ia-question-cosmos-grid{padding-top:14px;padding-bottom:22px}
+ .ia-question-companion .ia-hologram{height:160px}
+}
+@media(prefers-reduced-motion:reduce){
+ #quizDialog.is-fullscreen .ia-app{scroll-behavior:auto}
+}
