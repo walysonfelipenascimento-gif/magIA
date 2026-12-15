@@ -15,7 +15,7 @@ check("Bullying journey contains twelve discovery questions",count(bullying)===1
 check("PANKARÁ journey contains twelve discovery questions",count(pankara)===12);
 check("all 36 questions have four alternatives and no answer key",count(bank)===36&&!bank.includes("correct:"));
 check("questions retain concrete Você Sabia discovery contexts",bank.includes("PADRÕES NÃO SÃO COMPREENSÃO")&&bank.includes("REPETIÇÃO E DESEQUILÍBRIO")&&bank.includes("IDENTIDADE NÃO É APARÊNCIA"));
-check("IA retains its dedicated holographic introduction and question flow",app.includes("function renderIAIntro(){\n const brain=iaHologramMarkup")&&app.includes("function renderIAQuestion(){\n  const q=iaQuestions")&&!app.includes('function renderIAIntro(){openQuiz("ia");}'));
+check("IA retains its dedicated holographic introduction and question flow",app.includes("function renderIAIntro(){\n const brain=iaHologramMarkup")&&app.includes("function renderIAQuestion(){\n const q=iaQuestions")&&!app.includes('function renderIAIntro(){openQuiz("ia");}'));
 check("IA report maps its answers into the shared evidence report",app.includes("function renderIAResult(){\n activeQuiz=quizSets.ia;\n answers=iaAnswers.slice();"));
 const magnetor=app.slice(app.indexOf("function magnetorMarkup("),app.indexOf("function renderQuestion(){",app.indexOf("function magnetorMarkup(")));
 check("Magnetor on non-AI journeys does not reuse the IA holographic brain",magnetor.length>0&&!magnetor.includes("iaHologramMarkup"));
