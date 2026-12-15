@@ -880,3 +880,30 @@ img,svg,video,canvas{max-width:100%}
 .quiz-reflection-card{padding:16px;border:1px solid rgba(174,151,255,.18);border-radius:13px;background:rgba(36,31,60,.72)}
 .quiz-reflection-card p{margin:9px 0 0;color:#d2cde0;font-size:12px;line-height:1.65}
 @media(max-width:640px){.quiz-story-card{padding:14px;margin:14px 0 18px}.quiz-story-card p{font-size:12px}.quiz-reflection-grid{grid-template-columns:1fr}}
+
+/* Magnetor shared interaction: question first, answers directly underneath */
+.quiz-magnetor-experience .quiz-story-card{display:none!important}
+.quiz-magnetor-experience .quiz-question-label{margin:24px 0 12px}
+.quiz-magnetor-experience .quiz-question-stage{font-size:clamp(25px,3vw,34px);line-height:1.2;letter-spacing:-.8px;margin:0 0 12px;max-width:760px}
+.quiz-magnetor-experience .quiz-hint{font-size:12px;line-height:1.65;margin-bottom:18px}
+.quiz-magnetor-experience .answer-list{gap:10px}
+.quiz-magnetor-experience .answer-option{min-height:58px;padding:14px 16px;border-radius:14px;font-size:13px;line-height:1.5}
+.quiz-magnetor-experience .answer-option .letter{width:30px;height:30px;min-width:30px;border-radius:10px}
+.quiz-magnetor-experience .answer-option .answer-chevron{margin-left:auto;color:var(--cyan)}
+.quiz-magnetor-experience .answer-option.answer-reflection.selected{border-color:#b99aff;background:linear-gradient(100deg,#8c65df35,#42c8d522);box-shadow:0 0 0 1px #b99aff22}
+.quiz-theme-bullying{--quiz-accent:#5ce1e8;--quiz-accent-2:#56b7d8}
+.quiz-theme-identidade{--quiz-accent:#d49cff;--quiz-accent-2:#8b9dff}
+.quiz-theme-bullying .quiz-kicker,.quiz-theme-bullying .quiz-question-label span:first-child{color:#73e7e8}
+.quiz-theme-identidade .quiz-kicker,.quiz-theme-identidade .quiz-question-label span:first-child{color:#ddaaff}
+.quiz-theme-bullying .quiz-progress span{background:linear-gradient(90deg,#36c9d7,#58a9ec)}
+.quiz-theme-identidade .quiz-progress span{background:linear-gradient(90deg,#d58aff,#858cff)}
+.quiz-theme-bullying .answer-option:hover:not(:disabled){border-color:#58dce8;background:#35b8d51c}
+.quiz-theme-identidade .answer-option:hover:not(:disabled){border-color:#d49cff;background:#b66be51c}
+.quiz-theme-identidade .quiz-learning-note.is-reflection{border-color:#c58cff55;background:linear-gradient(110deg,#7546a322,#344a9b22)}
+@media(max-width:650px){
+ .quiz-magnetor-experience .quiz-experience-grid{display:block}
+ .quiz-magnetor-experience .quiz-side-orb{display:none}
+ .quiz-magnetor-experience .quiz-main-panel{padding-top:10px}
+ .quiz-magnetor-experience .quiz-question-stage{font-size:25px}
+ .quiz-magnetor-experience .answer-option{min-height:56px;padding:13px}
+}
