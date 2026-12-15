@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import vm from "node:vm";
 import { existsSync, readFileSync } from "node:fs";
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const app = read("../app.js"), html = read("../index.html"), css = read("../styles.css"), sw = read("../sw.js");
@@ -20,6 +21,57 @@ check("PANKARÁ card has dedicated title and community-led framing", html.includ
 check("discovery and theme styles exist", css.includes(".quiz-discovery-card") && css.includes(".quiz-theme-identidade") && css.includes(".quiz-theme-bullying"));
 const m=sw.match(/const CORE=\[([\s\S]*?)\];/);
 check("service worker core assets exist", !!m && JSON.parse("["+m[1]+"]").every(x=>existsSync(new URL(x==="/"?"../index.html":"../"+x.replace(/^\//,""),import.meta.url))));
-check("service worker cache is v16", sw.includes("magia-shell-v16"));
+check("service worker cache is v17", sw.includes("magia-shell-v17"));
+check("HTML loads a versioned deferred app script", /app\\.js\\?v=16[^"]*["][^>]*defer/.test(html));
+check("quiz dialog has native and fallback open paths", app.includes("showQuizDialog(fullscreen=false)") && app.includes("dialog-fallback-open"));
+check("IA quiz opens the full-screen dialog", app.includes("showQuizDialog(true)"));
+check("quiz close control is wired", app.includes('$("#quizClose").addEventListener("click",closeQuizDialog)'));
+check("service worker is registered on supported browsers", app.includes('navigator.serviceWorker.register("/sw.js")'));
 check("responsive layout and reduced motion remain", /@media\s*\(max-width:/.test(css) && css.includes("prefers-reduced-motion"));
+// Runtime smoke test: execute the real app.js with a tiny DOM harness and
+// dispatch clicks exactly as a user would on each quiz card.
+class TestElement {
+ constructor(quizId=null){this.quizId=quizId;this.listeners={};this.textContent="";this.value="";}
+ closest(){return this;}
+ getAttribute(name){return name==="data-quiz"?this.quizId:null;}
+ addEventListener(type,fn){this.listeners[type]=fn;}
+ focus(){}
+}
+function runQuizClickSmoke(quizId,expectedText){
+ const listeners={};
+ const generic=new TestElement();
+ const content={innerHTML:"",querySelectorAll(){return[];},querySelector(){return null;}};
+ const dialog={
+  open:false,listeners:{},
+  classList:{add(){},remove(){},contains(){return false;}},
+  addEventListener(type,fn){this.listeners[type]=fn;},
+  showModal(){this.open=true;},
+  close(){this.open=false;},
+  setAttribute(){this.open=true;},
+  removeAttribute(){this.open=false;}
+ };
+ const document={
+  body:{classList:{add(){},remove(){}}},
+  querySelector(selector){
+   if(selector==="#quizDialog")return dialog;
+   if(selector==="#quizContent")return content;
+   if(selector==="#year")return generic;
+   return new TestElement();
+  },
+  addEventListener(type,fn){listeners[type]=fn;}
+ };
+ class Element extends TestElement {}
+ const navigator={};
+ vm.runInNewContext(app,{document,Element,navigator,Date,console});
+ const target=new Element(quizId);
+ let prevented=false;
+ listeners.click({target,preventDefault(){prevented=true;}});
+ assert.equal(prevented,true,quizId+" click should prevent default navigation");
+ assert.equal(dialog.open,true,quizId+" click should open quiz dialog");
+ assert.ok(content.innerHTML.includes(expectedText),quizId+" should render its own quiz screen");
+}
+runQuizClickSmoke("ia","Explore o universo da");
+runQuizClickSmoke("bullying","O bullying é uma intimidação sistemática");
+runQuizClickSmoke("identidade","A identidade de um povo indígena");
+console.log("PASS runtime click smoke test for IA, Bullying and PANKARÁ");
 console.log("magIA discovery validation completed.");
