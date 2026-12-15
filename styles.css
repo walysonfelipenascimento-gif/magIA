@@ -907,3 +907,22 @@ img,svg,video,canvas{max-width:100%}
  .quiz-magnetor-experience .quiz-question-stage{font-size:25px}
  .quiz-magnetor-experience .answer-option{min-height:56px;padding:13px}
 }
+
+
+/* Jornada Você Sabia? — descoberta antes da pergunta */
+.quiz-discovery-card{position:relative;margin:0 0 22px;padding:17px 19px 18px;border:1px solid rgba(105,220,245,.3);border-radius:15px;background:linear-gradient(115deg,rgba(45,177,201,.13),rgba(112,76,194,.13));box-shadow:inset 0 1px rgba(255,255,255,.035);overflow:hidden}
+.quiz-discovery-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#62e8ee,#9c7bff)}
+.quiz-discovery-card>span{display:block;color:#7de8f2;font-size:9px;font-weight:850;letter-spacing:1.5px}
+.quiz-discovery-card p{margin:9px 0 0;color:#e3e2f5;font-size:14px;line-height:1.7}
+.quiz-theme-bullying .quiz-discovery-card{border-color:rgba(255,135,190,.28);background:linear-gradient(115deg,rgba(178,67,133,.16),rgba(79,84,173,.14))}
+.quiz-theme-bullying .quiz-discovery-card:before{background:linear-gradient(#ff91c5,#8c8cff)}
+.quiz-theme-bullying .quiz-discovery-card>span{color:#ffacd0}
+.quiz-theme-identidade{--quiz-accent:#e2bd83;--quiz-accent-2:#7ec5a6}
+.quiz-theme-identidade .quiz-kicker,.quiz-theme-identidade .quiz-question-label span:first-child{color:#e7c58f}
+.quiz-theme-identidade .quiz-progress span{background:linear-gradient(90deg,#c99b60,#75b99b)}
+.quiz-theme-identidade .answer-option:hover:not(:disabled){border-color:#d9b77f;background:#a9854a1c}
+.quiz-theme-identidade .quiz-discovery-card{border-color:rgba(221,184,126,.34);background:linear-gradient(115deg,rgba(125,91,48,.2),rgba(43,103,82,.16))}
+.quiz-theme-identidade .quiz-discovery-card:before{background:linear-gradient(#e2bd83,#77bda0)}
+.quiz-theme-identidade .quiz-discovery-card>span{color:#e8c994}
+.quiz-theme-identidade .quiz-learning-note{border-color:rgba(222,187,128,.36);background:linear-gradient(110deg,rgba(125,91,48,.18),rgba(43,103,82,.15))}
+@media(max-width:620px){.quiz-discovery-card{padding:14px 15px;margin-bottom:17px}.quiz-discovery-card p{font-size:12px;line-height:1.65}}
