@@ -9,8 +9,8 @@ check("three quiz themes are defined", ["ia:{","bullying:{","identidade:{"].ever
 check("36 discovery entries are defined", (app.match(/^\[/gm)||[]).length >= 36);
 check("all themes use the shared Magnetor brain and question renderer", app.includes("magnetorMarkup(") && app.includes("iaHologramMarkup(") && app.includes("function renderQuestion(){"));
 check("Você Sabia discovery appears before each question", app.includes("quiz-discovery-card") && app.includes("VOCÊ SABIA?"));
-check("PANKARÁ journey is not scored or used to classify identity", app.includes('category:"POVO PANKARÁ"') && app.includes("noScore:true") && app.includes("SEM CLASSIFICAÇÃO"));
-check("quiz no longer marks answers right or wrong", app.includes("function renderApproach(){") && app.includes("function summarizeChoices(){") && app.includes("SUA ESCOLHA"));
+check("PANKARÁ journey is not scored or used to classify identity", app.includes('category:"POVO PANKARÁ"') && app.includes("noScore:true") && app.includes("Autorreconhecimento não é uma prova"));
+check("quiz no longer marks answers right or wrong", app.includes("function renderApproach(){") && app.includes("SUA ESCOLHA") && !app.includes("RESPOSTA CORRETA"));
 check("results include animated circular choice chart and final real-world approach", app.includes("insight-donut") && app.includes("quiz-closing-choice") && app.includes("UMA ABORDAGEM PARA A VIDA REAL"));
 check("all quizzes include a final action-choice step", app.includes("Interromper a situação com segurança") && app.includes("Ouvir os mais velhos") && app.includes("Conferir informações em fontes confiáveis"));
 check("PANKARÁ journey cites constitutional and Indigenous education references", app.includes("Constituição Federal de 1988") && app.includes("Lei nº 11.645/2008"));
@@ -20,6 +20,6 @@ check("PANKARÁ card has dedicated title and community-led framing", html.includ
 check("discovery and theme styles exist", css.includes(".quiz-discovery-card") && css.includes(".quiz-theme-identidade") && css.includes(".quiz-theme-bullying"));
 const m=sw.match(/const CORE=\[([\s\S]*?)\];/);
 check("service worker core assets exist", !!m && JSON.parse("["+m[1]+"]").every(x=>existsSync(new URL(x==="/"?"../index.html":"../"+x.replace(/^\//,""),import.meta.url))));
-check("service worker cache is v15", sw.includes("magia-shell-v16"));
+check("service worker cache is v16", sw.includes("magia-shell-v16"));
 check("responsive layout and reduced motion remain", /@media\s*\(max-width:/.test(css) && css.includes("prefers-reduced-motion"));
 console.log("magIA discovery validation completed.");
