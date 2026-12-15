@@ -53,147 +53,25 @@ function renderQuestion(){
  $("#quizNext").addEventListener("click",()=>{if(answers[questionIndex]===undefined)return;if(questionIndex<total-1){questionIndex++;renderQuestion();}else renderResult();});
 }
 function renderResult(){
- const total=activeQuiz.questions.length;
- const score=activeQuiz.questions.reduce((sum,q,i)=>sum+(answers[i]===q.correct?1:0),0);
- const pct=Math.round(score/total*100);
- recordQuizResult(Object.keys(quizSets).find(key=>quizSets[key]===activeQuiz),score,total);
- const title=pct===null?'Sua jornada de descobertas':score===graded.length?"Jornada brilhante!":score>=Math.ceil(graded.length/2)?"Você avançou em suas descobertas!":"Toda descoberta começa com uma pergunta.";
+ const total=activeQuiz.questions.length,key=Object.keys(quizSets).find(k=>quizSets[k]===activeQuiz);
+ const graded=activeQuiz.questions.filter(q=>q.mode!=="reflection");
+ const score=graded.reduce((sum,q)=>sum+(answers[activeQuiz.questions.indexOf(q)]===q.correct?1:0),0);
+ const pct=graded.length?Math.round(score/graded.length*100):null;
+ if(graded.length)recordQuizResult(key,score,graded.length);
+ const title=pct===null?"Sua jornada de descobertas":score===graded.length?"Jornada brilhante!":score>=Math.ceil(graded.length/2)?"Você avançou em suas descobertas!":"Toda descoberta começa com uma pergunta.";
  const sources=(activeQuiz.sources||[]).map(source=>'<a class="quiz-source-link" href="'+source.url+'" target="_blank" rel="noopener noreferrer"><span>↗</span><div><b>'+source.name+'</b><small>'+source.detail+'</small></div></a>').join('');
  const sourceSection=sources?'<section class="quiz-source-section"><div class="quiz-question-label"><span>✦ FONTES E PESQUISAS</span><span>REFERÊNCIAS OFICIAIS</span></div>'+sources+'</section>':'';
- const reflections=activeQuiz.questions.map((q,i)=>'<article class="quiz-reflection-card"><span>PISTA '+String(i+1).padStart(2,"0")+'</span><p>'+(q.reflection||"Reflita sobre o que esta situação despertou em você.")+'</p></article>').join('');
  const details=activeQuiz.questions.map((q,i)=>{
   const reflective=q.mode==="reflection",correct=!reflective&&answers[i]===q.correct;
-  return '<article class="quiz-result-row '+(correct?'result-correct':'result-review')+'"><span class="quiz-result-mark">'+(reflective?'✦':(correct?'✓':'↗'))+'</span><div class="quiz-result-copy"><b>ETAPA '+String(i+1).padStart(2,'0')+' · '+(reflective?'SUA REFLEXÃO':(correct?'RESPOSTA CORRETA':'PONTO PARA REVISAR'))+'</b><h3>'+q.q+'</h3><div class="quiz-review-answer"><small>SUA RESPOSTA</small><p>'+q.a[answers[i]]+'</p></div>'+(!reflective&&!correct?'<div class="quiz-review-answer correct-answer"><small>RESPOSTA INDICADA</small><p>'+q.a[q.correct]+'</p></div>':'')+'<p class="quiz-result-explanation">'+q.why+'</p>'+(q.reflection?'<div class="quiz-result-fact"><small>✦ PISTA PARA REFLETIR</small><p>'+q.reflection+'</p></div>':'')+(q.fact?'<div class="quiz-result-fact"><small>✦ CURIOSIDADE</small><p>'+q.fact+'</p></div>':'')+'</div></article>';
+  return '<article class="quiz-result-row '+(reflective?'result-reflection':(correct?'result-correct':'result-review'))+'"><span class="quiz-result-mark">'+(reflective?'✦':(correct?'✓':'↗'))+'</span><div class="quiz-result-copy"><b>ETAPA '+String(i+1).padStart(2,'0')+' · '+(reflective?'SUA REFLEXÃO':(correct?'RESPOSTA CORRETA':'PONTO PARA REVISAR'))+'</b><h3>'+q.q+'</h3><div class="quiz-review-answer"><small>SUA RESPOSTA</small><p>'+q.a[answers[i]]+'</p></div>'+(!reflective&&!correct?'<div class="quiz-review-answer correct-answer"><small>RESPOSTA INDICADA</small><p>'+q.a[q.correct]+'</p></div>':'')+'<p class="quiz-result-explanation">'+q.why+'</p>'+(q.reflection?'<div class="quiz-result-fact"><small>✦ PISTA PARA REFLETIR</small><p>'+q.reflection+'</p></div>':'')+(q.fact?'<div class="quiz-result-fact"><small>✦ BASE PARA SABER MAIS</small><p>'+q.fact+'</p></div>':'')+'</div></article>';
  }).join('');
- quizContent.innerHTML='<div class="quiz-experience quiz-result-experience quiz-magnetor-result"><div class="quiz-experience-top"><span class="quiz-kicker">RELATÓRIO DA SUA DESCOBERTA</span><span class="quiz-live"><i></i> JORNADA CONCLUÍDA</span></div><section class="quiz-result-hero">'+magnetorMarkup('celebrating','Você concluiu esta trilha. Leve as descobertas para além do quiz!','MAGNETOR · FIM DESTA JORNADA')+'<div class="quiz-result-score"><strong>'+score+'</strong><span>/ '+total+'</span><div><b>'+pct+'%</b><small>DE RESPOSTAS CORRETAS</small></div></div><div class="quiz-result-meter" role="progressbar" aria-label="Percentual de respostas corretas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><span style="width:'+pct+'%"></span></div><h2>'+title+'</h2><p>Este registro reúne suas respostas. Não é um teste psicológico e não define quem você é.</p></section><section class="quiz-result-details"><div class="quiz-question-label"><span>✦ REVISÃO COMPLETA</span><span>'+total+' ETAPAS ANALISADAS</span></div>'+details+'<section class="quiz-reflection-section"><div class="quiz-question-label"><span>✦ PISTAS PARA AUTOCONHECIMENTO</span><span>SEM RÓTULOS OU DIAGNÓSTICOS</span></div><p class="quiz-reflection-intro">Estas pistas retomam os temas das situações. Elas não definem sua personalidade nem permitem concluir seus objetivos; servem para continuar pensando sobre suas escolhas.</p><div class="quiz-reflection-grid">'+reflections+'</div></section>'+sourceSection+'<div class="quiz-learning-note magnetor-closing-note"><b>UMA ÚLTIMA DESCOBERTA</b><p>Conhecimento cresce quando fazemos perguntas, verificamos informações e respeitamos diferentes experiências. Continue curioso e compartilhe o que aprendeu com responsabilidade.</p></div><button class="primary-button quiz-next" id="quizAgain">Refazer jornada <span>↻</span></button><button class="skip-button" id="quizDone">Voltar para a página inicial</button></section></div>';
+ const scorePanel=pct===null?'<div class="quiz-result-score reflection-score"><strong>✦</strong><span>08</span><div><b>SEM NOTAS</b><small>JORNADA DE AUTOCONHECIMENTO</small></div></div>':'<div class="quiz-result-score"><strong>'+score+'</strong><span>/ '+graded.length+'</span><div><b>'+pct+'%</b><small>DE RESPOSTAS CORRETAS</small></div></div>';
+ const meter=pct===null?'':'<div class="quiz-result-meter" role="progressbar" aria-label="Percentual de respostas corretas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><span style="width:'+pct+'%"></span></div>';
+ quizContent.innerHTML='<div class="quiz-experience quiz-result-experience quiz-magnetor-result quiz-theme-'+key+'"><div class="quiz-experience-top"><span class="quiz-kicker">RELATÓRIO DA SUA DESCOBERTA</span><span class="quiz-live"><i></i> JORNADA CONCLUÍDA</span></div><section class="quiz-result-hero">'+magnetorMarkup('celebrating','Você concluiu esta trilha. Leve as descobertas para além do quiz!','MAGNETOR · FIM DESTA JORNADA')+scorePanel+meter+'<h2>'+title+'</h2><p>'+(pct===null?'Este registro reúne suas respostas e reflexões. Não é um teste psicológico e não define quem você é.':'Este relatório resume somente as respostas de conhecimento desta atividade.')+'</p></section><section class="quiz-result-details"><div class="quiz-question-label"><span>✦ REVISÃO COMPLETA</span><span>'+total+' ETAPAS</span></div>'+details+sourceSection+'<div class="quiz-learning-note magnetor-closing-note"><b>UMA ÚLTIMA DESCOBERTA</b><p>Conhecimento cresce quando fazemos perguntas, verificamos informações e respeitamos diferentes experiências.</p></div><button class="primary-button quiz-next" id="quizAgain">Refazer jornada <span>↻</span></button><button class="skip-button" id="quizDone">Voltar para a página inicial</button></section></div>';
  const resultHeading=quizContent.querySelector(".quiz-result-hero h2");if(resultHeading){resultHeading.setAttribute("tabindex","-1");resultHeading.focus();}
- $("#quizAgain").addEventListener("click",()=>openQuiz(Object.keys(quizSets).find(key=>quizSets[key]===activeQuiz)));
+ $("#quizAgain").addEventListener("click",()=>openQuiz(key));
  $("#quizDone").addEventListener("click",()=>quizDialog.close());
 }
-document.querySelectorAll("[data-quiz]").forEach(el=>el.addEventListener("click",event=>{event.stopPropagation();openQuiz(el.dataset.quiz);}));
-$("#quizClose").addEventListener("click",()=>quizDialog.close());
-$("#profileOpen").addEventListener("click",()=>profileDialog.showModal());
-$("#saveProfile").addEventListener("click",()=>{
- visitor.name=$("#visitorName").value.trim();
- visitor.school=$("#visitorSchool").value.trim();
- profileDialog.close();
- const profileButton=$("#profileOpen");
- const dot=document.createElement("span");
- dot.className="profile-dot";
- const label=document.createElement("span");
- label.textContent=visitor.name?("Olá, "+visitor.name):"Começar";
- const arrow=document.createElement("span");
- arrow.setAttribute("aria-hidden","true");
- arrow.textContent="↗";
- profileButton.replaceChildren(dot,label,arrow);
- document.querySelector("#explorar").scrollIntoView({behavior:"smooth"});
-});
-$("#skipProfile").addEventListener("click",()=>{profileDialog.close();document.querySelector("#explorar").scrollIntoView({behavior:"smooth"})});
-/* Adaptive device intelligence: layout follows the actual viewport and input capabilities. */
-(function initMagiaAdaptiveViewport(){
- const root=document.documentElement;
- const coarse=window.matchMedia("(pointer: coarse)");
- const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
- let frame=0;
- function update(){
-  cancelAnimationFrame(frame);
-  frame=requestAnimationFrame(()=>{
-   const viewport=window.visualViewport;
-   const width=Math.round(viewport?.width||window.innerWidth);
-   const height=Math.round(viewport?.height||window.innerHeight);
-   const layout=width<=640?"mobile":width<=1024?"tablet":"desktop";
-   root.dataset.layout=layout;
-   root.dataset.input=coarse.matches?"touch":"pointer";
-   root.dataset.motion=reduced.matches?"reduced":"full";
-   root.style.setProperty("--magia-vh",Math.max(1,height)*0.01+"px");
-   root.style.setProperty("--magia-vw",Math.max(1,width)*0.01+"px");
-  });
- }
- update();
- window.addEventListener("resize",update,{passive:true});
- window.addEventListener("orientationchange",update,{passive:true});
- window.visualViewport?.addEventListener("resize",update,{passive:true});
- coarse.addEventListener?.("change",update);
- reduced.addEventListener?.("change",update);
-})();
-
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
-
-/* IA DISCOVERY EXPERIENCE — fullscreen guided quiz */
-const iaQuestions = [
- {topic:"COMO FUNCIONA",story:"A gente ouve tanto falar em inteligência artificial que às vezes parece que ela pensa igual a gente. Mas calma: a história é um pouco diferente.",q:"Uma ferramenta responde com frases tão naturais que parece entender tudo. Qual explicação ajuda a olhar além da aparência?",a:["Pensando e entendendo o mundo exatamente como uma pessoa","Gerando conteúdo a partir de padrões aprendidos nos dados","Consultando sempre uma enciclopédia perfeita","Lendo a mente de quem fez a pergunta"],c:1,why:"Modelos generativos identificam padrões nos dados e produzem respostas prováveis. Isso não é o mesmo que compreender o mundo ou ter experiências humanas.",fact:"Uma resposta bem escrita pode soar convincente sem estar correta. Aparência de certeza não é prova."},
- {topic:"PENSAMENTO CRÍTICO",story:"Agora imagina: a IA respondeu com data, nome e explicação, tudo com muita confiança. Só que… e se estiver errado?",q:"A resposta parece perfeita e vai entrar no trabalho. Qual seria seu próximo passo antes de confiar nela?",a:["Aceitar porque parece profissional","Pedir para a própria IA confirmar e encerrar a pesquisa","Conferir em fontes confiáveis e comparar as informações","Compartilhar antes que alguém publique primeiro"],c:2,why:"Sistemas de IA podem inventar ou misturar informações. Conferir em fontes independentes é essencial, principalmente em trabalhos escolares.",fact:"Esse tipo de erro é frequentemente chamado de alucinação da IA: uma resposta fabricada ou incorreta apresentada como se fosse verdadeira."},
- {topic:"APRENDIZAGEM",story:"E se a IA fosse uma parceira de estudos? Pode ser útil — desde que você continue no comando da própria aprendizagem.",q:"Você tem meia hora para entender um assunto complicado. Qual caminho tende a fazer esse tempo valer mais?",a:["Pedir uma explicação em etapas, tirar dúvidas e depois escrever com suas próprias palavras","Pedir o trabalho completo e entregar sem ler","Solicitar respostas para todas as provas","Copiar o primeiro texto que aparecer"],c:0,why:"A IA pode apoiar a aprendizagem explicando conceitos, sugerindo exemplos e organizando ideias. A compreensão e a autoria continuam dependendo do estudante.",fact:"A ferramenta pode ajudar no caminho, mas não deve substituir o percurso de aprendizagem."},
- {topic:"VIESES E JUSTIÇA",story:"Tecnologia é feita por pessoas e aprende com dados produzidos por pessoas. E isso pode influenciar as respostas.",q:"Uma ferramenta descreve repetidamente um grupo por meio de estereótipos. Que pista essa situação oferece sobre como ela foi construída?",a:["Que a IA conhece pessoalmente esse grupo","Que respostas de IA nunca podem ser comparadas","Que dados e escolhas de desenvolvimento podem reproduzir vieses","Que o grupo merece ser representado assim"],c:2,why:"Sistemas podem refletir desequilíbrios e estereótipos presentes nos dados ou nas decisões de desenvolvimento. É importante questionar quem foi representado e quem pode ter sido prejudicado.",fact:"Tecnologia não nasce fora da sociedade: escolhas humanas e dados históricos influenciam os sistemas."},
- {topic:"PRIVACIDADE",story:"Pausa para uma dica de segurança: antes de contar qualquer coisa para uma ferramenta, vale pensar no que você está compartilhando.",q:"No meio de uma pesquisa escolar, uma ferramenta pede dados que não parecem necessários. Como você decide o que compartilhar?",a:["Enviar tudo para receber uma resposta melhor","Evitar compartilhar dados pessoais e verificar as regras da plataforma com um adulto de confiança","Mandar os dados de um colega no lugar dos seus","Publicar as informações para facilitar o acesso"],c:1,why:"Informações pessoais podem ser coletadas, armazenadas ou utilizadas conforme as regras da plataforma. Compartilhe apenas o necessário e nunca forneça senhas.",fact:"Privacidade também faz parte da educação digital. Se você não sabe como um dado será usado, não precisa fornecê-lo."},
- {topic:"CONTEÚDO DIGITAL",story:"Hoje existem ferramentas capazes de criar imagens, vozes e vídeos. Então, como separar evidência de aparência?",q:"No grupo chega um áudio atribuído a alguém conhecido, mas a mensagem parece estranha. Qual atitude combina curiosidade e cuidado?",a:["Acreditar imediatamente porque o áudio parece real","Repassar para todo mundo descobrir","Verificar a origem por outro canal confiável antes de concluir ou compartilhar","Assumir que todo áudio da internet é falso"],c:2,why:"Ferramentas podem gerar ou alterar áudio, imagem e vídeo. Um conteúdo isolado não basta para confirmar que algo aconteceu; procure a origem e outras evidências.",fact:"A pergunta importante não é só 'parece verdadeiro?', mas também 'de onde veio e quem consegue confirmar?'."},
- {topic:"RESPONSABILIDADE",story:"Uma tecnologia pode ajudar muito, mas será que ela deve tomar todas as decisões por nós?",q:"Uma escola começa a usar IA para sugerir notas e caminhos de aprendizagem. Qual princípio deveria orientar as decisões finais?",a:["Apenas o sistema de IA","Pessoas — estudantes e educadores — usando tecnologia com critérios e responsabilidade","Um algoritmo sem explicação","A primeira resposta automática"],c:1,why:"A IA pode apoiar atividades, mas não deve retirar das pessoas a responsabilidade, o diálogo e o julgamento humano em decisões educacionais.",fact:"A UNESCO defende uma abordagem centrada nas pessoas, com atenção à autonomia, à ética e à proteção dos estudantes."},
- {topic:"USO CONSCIENTE",story:"Última etapa! Vamos fechar a investigação com uma situação prática que junta tudo o que você descobriu.",q:"Você quer usar IA como apoio, mas não quer que ela pense por você. Que tipo de pedido preserva melhor sua participação?",a:["Dar contexto da matéria, pedir uma explicação e perguntas para testar o que entendeu — sem expor dados pessoais","Pedir que decida o que você deve pensar","Mandar sua senha e todos os arquivos da escola","Pedir uma resposta pronta e não conferir nada"],c:0,why:"Um pedido claro e contextualizado pode tornar a resposta mais útil. Depois, avalie o conteúdo, confira fontes e formule suas próprias conclusões.",fact:"Usar IA com responsabilidade combina curiosidade, pensamento crítico, proteção de dados e participação humana."}
-];
-const iaSources = [
- {name:"UNESCO — Guia sobre IA generativa na educação e pesquisa (2023)",detail:"Recomenda proteção de dados, validação ética e uma abordagem centrada nas pessoas.",url:"https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research"},
- {name:"UNESCO — Referencial de competências em IA para estudantes (2024)",detail:"12 competências em quatro dimensões: visão centrada no ser humano, ética, técnicas e aplicações, e concepção de sistemas.",url:"https://www.unesco.org/en/articles/ai-competency-framework-students"},
- {name:"Stanford HAI — AI Index 2025: Educação",detail:"Nos EUA, 81% dos professores de ciência da computação consultados concordaram que IA deve integrar a formação básica em computação; menos da metade se sentia preparada para ensiná-la.",url:"https://hai.stanford.edu/ai-index/2025-ai-index-report/education"}
-];
-function renderFeaturedCuriosities(){
- const host=$("#curiosityGrid");if(!host)return;
- const items=[
-  {theme:"INTELIGÊNCIA ARTIFICIAL",title:"Confiança não é comprovação",text:iaQuestions[1].fact,source:"UNESCO · Guia de IA na educação",url:iaSources[0].url,mark:"✳"},
-  {theme:"BULLYING E CONVIVÊNCIA",title:"O ambiente digital também importa",text:quizSets.bullying.questions[2].fact,source:"Lei nº 14.811/2024",url:"https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14811.htm",mark:"◎"},
-  {theme:"IDENTIDADE E RESPEITO",title:"Identidade é um direito",text:quizSets.identidade.questions[0].fact,source:"Estatuto da Criança e do Adolescente",url:"https://www.planalto.gov.br/ccivil_03/leis/l8069.htm",mark:"✦"}
- ];
- host.innerHTML=items.map(item=>'<article class="curiosity-card"><div class="curiosity-card-top"><span>'+item.theme+'</span><i>'+item.mark+'</i></div><h3>'+item.title+'</h3><p>'+item.text+'</p><a href="'+item.url+'" target="_blank" rel="noopener noreferrer">FONTE: '+item.source+' ↗</a></article>').join("");
-}
-renderFeaturedCuriosities();
-const LEARNING_STATS_KEY="magia-learning-stats-v1";
-const statTracks=$("#statTracks"),statQuestions=$("#statQuestions");
-function readLearningStats(){
- const empty={ia:{count:0,correct:0,questions:0,best:0},bullying:{count:0,correct:0,questions:0,best:0},identidade:{count:0,correct:0,questions:0,best:0}};
- try{
-  const raw=JSON.parse(localStorage.getItem(LEARNING_STATS_KEY)||"{}");
-  if(!raw||typeof raw!=="object"||Array.isArray(raw))return empty;
-  const clean={};
-  const safeCount=value=>Number.isFinite(Number(value))?Math.min(1000000000,Math.max(0,Math.floor(Number(value)))):0;
-  ["ia","bullying","identidade"].forEach(key=>{
-   const item=raw[key]&&typeof raw[key]==="object"?raw[key]:{};
-   const questions=safeCount(item.questions);
-   clean[key]={count:safeCount(item.count),correct:Math.min(questions,safeCount(item.correct)),questions,best:Math.min(100,safeCount(item.best))};
-  });
-  return clean;
- }catch{return empty;}
-}
-function renderLearningStats(){
- const host=$("#learningStatsGrid");if(!host)return;
- const stats=readLearningStats(),labels={ia:"Inteligência artificial",bullying:"Bullying e convivência",identidade:"Identidade e respeito"};
- const items=Object.keys(labels).map(key=>({key,label:labels[key],...stats[key]}));
- const attempts=items.reduce((sum,item)=>sum+item.count,0);
- const completed=items.filter(item=>item.count>0).length;
- const correct=items.reduce((sum,item)=>sum+item.correct,0);
- const questions=items.reduce((sum,item)=>sum+item.questions,0);
- const average=questions?Math.round(correct/questions*100):null;
- const completedEl=$("#learningCompleted"),attemptsEl=$("#learningAttempts"),averageEl=$("#learningAverage");
- if(completedEl)completedEl.textContent=String(completed).padStart(2,"0");
- if(attemptsEl)attemptsEl.textContent=String(attempts).padStart(2,"0");
- if(averageEl)averageEl.textContent=average===null?"—":average+"%";
- host.innerHTML=items.map(item=>{
-  const rate=item.questions?Math.round(item.correct/item.questions*100):0;
-  return '<article class="learning-stat-row"><div class="learning-stat-top"><div><span class="learning-stat-dot '+item.key+'"></span><b>'+item.label+'</b></div><small>'+item.count+' '+(item.count===1?"jornada":"jornadas")+'</small></div><div class="learning-stat-track" role="progressbar" aria-label="Aproveitamento: '+item.label+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+rate+'"><span style="width:'+rate+'%"></span></div><div class="learning-stat-bottom"><span>'+(item.questions?rate+"% de acertos":"Ainda não iniciado")+'</span><span>'+(item.count?"Melhor resultado: "+item.best+"%":"Comece quando quiser")+'</span></div></article>';
- }).join("");
-}
-function recordQuizResult(key,score,total){
- const stats=readLearningStats(),item=stats[key];
- if(!item||!Number.isFinite(score)||!Number.isFinite(total)||total<=0)return;
- item.count++;item.correct+=score;item.questions+=total;item.best=Math.max(item.best,Math.round(score/total*100));
- try{localStorage.setItem(LEARNING_STATS_KEY,JSON.stringify(stats));}catch{}
- renderLearningStats();
-}
-if(statTracks)statTracks.textContent=String(1+Object.keys(quizSets).filter(key=>key!=="ia").length).padStart(2,"0");
-if(statQuestions)statQuestions.textContent=String(iaQuestions.length+quizSets.bullying.questions.length+quizSets.identidade.questions.length);
-renderLearningStats();
-const clearLearningStats=$("#clearLearningStats");
-if(clearLearningStats)clearLearningStats.addEventListener("click",()=>{try{localStorage.removeItem(LEARNING_STATS_KEY);}catch{}renderLearningStats();});
-
-let iaStep=0,iaAnswers=[];
 function openQuiz(id){
  activeQuiz=quizSets[id];if(!activeQuiz)return;
  if(id==="ia"){
