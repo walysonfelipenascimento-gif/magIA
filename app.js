@@ -192,7 +192,7 @@ document.addEventListener("click", event => {
   event.preventDefault();
   if (quizId === "ia") {
     renderIAIntro();
-    if (!quizDialog.open) quizDialog.showModal();
+    showQuizDialog(true);
     return;
   }
 
